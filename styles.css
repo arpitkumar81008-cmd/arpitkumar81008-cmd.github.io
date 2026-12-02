@@ -2432,3 +2432,19 @@ body {
 .ledger-row:hover::before {
   transform: scaleY(1);
 }
+
+/* Fix Chromium 4096px compositor texture blank-card bug on wide marquee tracks */
+.bento-marquee__track {
+  will-change: auto;
+}
+
+.bento-marquee .project-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(253, 251, 247, 0.94);
+  transform: translateZ(0);
+}
+
+[data-theme="dark"] .bento-marquee .project-card {
+  background: rgba(34, 33, 29, 0.94);
+}

@@ -469,7 +469,7 @@ function buildCardHTML(project, { cardIdx = 0, isClone = false } = {}) {
 
   const previewMarkup =
     project.preview?.type === "image"
-      ? `<div class="project-preview"><img src="${project.preview.src}" alt="${project.preview.alt}" loading="lazy" draggable="false" /></div>`
+      ? `<div class="project-preview"><img src="${project.preview.src}" alt="${project.preview.alt}" loading="eager" decoding="async" draggable="false" /></div>`
       : "";
 
   const aiPillMarkup = project.aiPill
