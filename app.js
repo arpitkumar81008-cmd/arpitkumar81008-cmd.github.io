@@ -1080,6 +1080,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
   projectDrawer.hidden = false;
   projectDrawer.querySelector(".drawer-panel")?.scrollTo({ top: 0 });
   document.body.style.overflow = "hidden";
+  lenisInstance?.stop();
   if (updateHash) {
     try {
       history.replaceState(null, "", `#project=${encodeURIComponent(project.id)}`);
@@ -1094,7 +1095,9 @@ function openResumeModal() {
   if (!resumeModal) return;
   lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   resumeModal.hidden = false;
+  resumeModal.querySelector(".modal-panel")?.scrollTo({ top: 0 });
   document.body.style.overflow = "hidden";
+  lenisInstance?.stop();
   resumeCloseBtn?.focus({ preventScroll: true });
 }
 
@@ -1109,6 +1112,7 @@ function closeOverlays() {
   currentDrawerProjectId = null;
   closeLightbox();
   document.body.style.overflow = "";
+  lenisInstance?.start();
 
   if (window.location.hash.startsWith("#project=")) {
     try {
@@ -1248,14 +1252,46 @@ function showToast(message) {
 
 document.querySelectorAll("[data-copy-email]").forEach((btn) => {
   btn.addEventListener("click", async () => {
+    const originalText = btn.textContent;
     try {
       await navigator.clipboard.writeText(EMAIL);
+      btn.textContent = "✓ Copied";
       showToast(`Copied ${EMAIL}`);
+      setTimeout(() => {
+        btn.textContent = originalText;
+      }, 1800);
     } catch {
       showToast(EMAIL);
     }
   });
 });
+
+let lenisInstance = null;
+
+if (typeof window.Lenis === "function") {
+  lenisInstance = new window.Lenis({
+    duration: 1.05,
+    smoothWheel: true,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  });
+  function rafLenis(time) {
+    lenisInstance.raf(time);
+    requestAnimationFrame(rafLenis);
+  }
+  requestAnimationFrame(rafLenis);
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href");
+      if (!targetId || targetId === "#" || targetId.startsWith("#project=")) return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        lenisInstance.scrollTo(targetEl, { offset: -72 });
+      }
+    });
+  });
+}
 
 document.querySelectorAll("[data-send-email]").forEach((link) => {
   link.addEventListener("click", async (e) => {

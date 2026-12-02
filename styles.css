@@ -2326,3 +2326,109 @@ body {
     padding-left: 1rem !important;
   }
 }
+
+/* ==========================================================================
+   Pinpoint Upgrades: Pastel Scrolling Ribbon, Overlay Scroll Isolation &
+   Hackathons Tactile Left Accent Bar
+   ========================================================================== */
+.contrast-marquee {
+  margin-top: 1.75rem;
+  border-radius: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(
+    90deg,
+    rgba(238, 211, 194, 0.86) 0%,
+    rgba(213, 226, 217, 0.9) 50%,
+    rgba(206, 220, 234, 0.86) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #1c1b18;
+  border: 1px solid rgba(28, 27, 24, 0.14);
+  box-shadow: 0 12px 28px -18px rgba(28, 27, 24, 0.22);
+  padding: 0.9rem 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+[data-theme="dark"] .contrast-marquee {
+  background: linear-gradient(
+    90deg,
+    rgba(72, 54, 46, 0.78) 0%,
+    rgba(44, 62, 55, 0.82) 50%,
+    rgba(45, 58, 72, 0.78) 100%
+  );
+  color: #f2efe9;
+  border-color: rgba(242, 239, 233, 0.16);
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.55);
+}
+
+.contrast-marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  animation: contrastScroll 28s linear infinite;
+}
+
+.contrast-marquee:hover .contrast-marquee__track {
+  animation-play-state: paused;
+}
+
+.ticker-dot {
+  color: #a64b2a;
+  font-size: 0.62rem;
+}
+
+[data-theme="dark"] .ticker-dot {
+  color: #e09172;
+}
+
+[data-theme="dark"] .ticker-item {
+  color: #f2efe9;
+}
+
+@keyframes contrastScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.drawer-panel,
+.modal-panel {
+  overscroll-behavior: contain;
+}
+
+.ledger-row {
+  position: relative;
+  border-radius: 10px;
+}
+
+.ledger-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--accent-warm);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 260ms var(--ease);
+}
+
+.ledger-row:last-child::before {
+  background: var(--accent);
+}
+
+.ledger-row:hover::before {
+  transform: scaleY(1);
+}
