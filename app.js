@@ -275,6 +275,76 @@ const PROJECTS = [
     },
   },
   {
+    id: "techfest-mesmerize",
+    title: "Mesmerize Line Follower Bot",
+    category: "hardware",
+    bentoSize: "compact",
+    badge: "Techfest IITB Zonals",
+    aiPill: "Hardware & Embedded C/C++",
+    warmBadge: false,
+    year: "2026",
+    role: "Robotics Team Build · Techfest IIT Bombay Zonals (SAU Delhi)",
+    summary:
+      "Autonomous line-following robot built for the Mesmerize category at Techfest IIT Bombay Zonals (South Asian University, Delhi), featuring a 5-channel IR sensor array, Arduino Nano, L298N motor driver, and 3D-printed chassis.",
+    preview: {
+      type: "image",
+      src: "./assets/techfest-bot-top.jpg",
+      alt: "Top-down view of Mesmerize line follower robot with Arduino Nano, L298N driver, 5-channel IR array, and 3x 18650 battery pack",
+    },
+    leadMetric: "Techfest IIT Bombay Zonals · Mesmerize · SAU Delhi",
+    stack: ["C", "C++", "Arduino Nano", "L298N Motor Driver", "5-Ch IR Array", "Hardware Soldering"],
+    links: [
+      {
+        label: "GitHub Profile",
+        url: "https://github.com/arpitkumar81008-cmd",
+        primary: true,
+      },
+    ],
+    metrics: [
+      { label: "Competition", value: "Techfest IITB" },
+      { label: "Category", value: "Mesmerize" },
+      { label: "Venue", value: "SAU, Delhi" },
+    ],
+    architecture: [
+      "5-Channel Front IR Sensor Array ──▶ Arduino Nano (Embedded C/C++)",
+      "                                          │ (Line & Turn Tracking)",
+      "                                          ▼",
+      "                 L298N Dual H-Bridge Motor Driver (3× 18650 Pack)",
+      "                                          │",
+      "                                          ▼",
+      "                  Differential-Drive Line Follower on Competition Track",
+    ].join("\n"),
+    highlights: [
+      "Competed in the Mesmerize line-follower category at the Techfest IIT Bombay Zonals hosted at South Asian University (SAU), Delhi.",
+      "Built and wired a custom 3D-printed chassis integrating a 5-sensor front IR array, Arduino Nano on breadboard, L298N motor driver, and 3× 18650 Li-ion power supply.",
+      "Handled hands-on bench debugging—testing power continuity with dual multimeters, tuning IR sensor thresholds, and calibrating differential-drive turns with teammates.",
+    ],
+    mediaGallery: {
+      photos: [
+        {
+          src: "./assets/techfest-team-bot.jpg",
+          label: "Team with Line Follower",
+          caption: "Arpit and teammates holding our Mesmerize line follower robot at Techfest IIT Bombay Zonals (South Asian University, Delhi).",
+        },
+        {
+          src: "./assets/techfest-bot-top.jpg",
+          label: "Top-Down Hardware Layout",
+          caption: "Overhead layout showing the 3D-printed chassis, Arduino Nano, L298N motor driver, power switch, and 3× 18650 Li-ion battery pack.",
+        },
+        {
+          src: "./assets/techfest-bot-front.jpg",
+          label: "5-Ch IR Sensor Array",
+          caption: "Front close-up of the 5-channel infrared sensor bar wired to the breadboard controller for line tracking.",
+        },
+        {
+          src: "./assets/techfest-team-bench.jpg",
+          label: "Hardware Debugging Bench",
+          caption: "Team at the SAU Delhi workbench with dual digital multimeters, wire strippers, and the assembled robot.",
+        },
+      ],
+    },
+  },
+  {
     id: "researchmesh",
     title: "ResearchMesh",
     category: "ai",
@@ -375,7 +445,7 @@ const SKILL_GROUPS = [
   },
   {
     title: "AI Workflow & Hardware",
-    skills: ["Antigravity (AI)", "ESP32-S3", "INMP441 I2S", "Hardware Soldering", "Git & GitHub"],
+    skills: ["Antigravity (AI)", "ESP32-S3", "Arduino Nano", "INMP441 I2S", "Hardware Soldering", "Git & GitHub"],
   },
   {
     title: "Web Stacks (Made with Antigravity)",
