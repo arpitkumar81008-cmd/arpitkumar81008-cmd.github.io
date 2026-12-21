@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- SHELL:HEAD-THEME -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("arpit-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+        var bgMotion = localStorage.getItem("arpit-bg-motion");
+        if (bgMotion === "paused" || bgMotion === "running") {
+          document.documentElement.setAttribute("data-bg-motion", bgMotion);
+        }
+      } catch (e) {}
+      var p = 22000;
+      document.documentElement.style.setProperty("--ot-phase", (-((Date.now() % p) / 1000)).toFixed(3) + "s");
+    })();
+  </script>
+  <!-- /SHELL:HEAD-THEME -->
+  <title>Selected Work &amp; Hackathons — Arpit Kumar Gupta</title>
+  <meta name="description" content="Selected projects and hackathon builds by Arpit Kumar Gupta combining C, C++, Java, HTML, and ESP32-S3 hardware with AI-assisted development in Antigravity — 2× 1st Place &amp; SIH 2026 Top 6." />
+  <link rel="canonical" href="https://arpitkumar81008-cmd.github.io/work.html" />
+  <meta name="theme-color" content="#f4f1ea" id="meta-theme-color" />
+
+  <!-- Editorial Monogram Favicon & Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+
+  <!-- Open Graph & X Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arpitkumar81008-cmd.github.io/work.html" />
+  <meta property="og:title" content="Selected Work &amp; Hackathons — Arpit Kumar Gupta" />
+  <meta property="og:description" content="Center-snapping project showcase, live Meridian burnout demo, SIH 2026 ESP32-S3 hardware rig, and 11 competition proof photos." />
+  <meta property="og:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Arpit_omil" />
+  <meta name="twitter:title" content="Selected Work &amp; Hackathons — Arpit Kumar Gupta" />
+  <meta name="twitter:description" content="2× 1st Place Hackathons &amp; SIH 2026 Top 6 · Core CS (C, C++, Java, HTML), hardware &amp; AI in Antigravity." />
+  <meta name="twitter:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=15" />
+</head>
+<body data-active-page="work">
+  <!-- SHELL:BG -->
+  <div id="bg-tech-tree" class="ot-bg" aria-hidden="true">
+    <svg class="ot-svg ot-svg--landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g class="ot-layer ot-layer--ghost">
+        <path class="ot-trunk" vector-effect="non-scaling-stroke" d="M 1620 110 H 1410 V 210 H 1240 V 310 H 1040 V 420 H 820 V 520 H 590 V 630 H 370 V 730 H 170 V 820 H -20" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 1480 110 V 45 H 1290 V 105 H 1160" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 1410 185 H 1535 V 370 H 1430 V 490" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 1240 245 H 1090 V 140 H 900 V 80" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 1160 310 V 470 H 1290 V 620 H 1210" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 1040 355 H 880 V 230 H 670 V 150" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 910 420 V 590 H 1050 V 740 H 940" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 690 520 V 360 H 460 V 260 H 290" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 590 585 H 730 V 755 H 580 V 865" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 450 630 V 480 H 230 V 390 H 90" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 260 730 V 840 H 410 V 910" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1360 45 V 15 H 1210" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1290 78 H 1345 V 155" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1535 275 H 1585 V 430" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1485 370 V 440 H 1545" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1090 185 H 990 V 245" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 970 140 V 50 H 810" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1160 410 H 1090 V 515" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1290 545 H 1380 V 680" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 880 285 H 770 V 345" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 750 230 V 120 H 560" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 910 520 H 835 V 630" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 1050 675 H 1140 V 795" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 560 360 V 430 H 380" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 460 305 H 535 V 195" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 730 670 H 820 V 780" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 650 755 V 825 H 740" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 330 480 V 555 H 160" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 230 430 H 305 V 315" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 260 795 H 190 V 880" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 340 840 V 785 H 470" />
+      </g>
+      <g class="ot-layer ot-layer--wave-a" style="--s:0">
+        <path class="ot-trunk" pathLength="1" vector-effect="non-scaling-stroke" d="M 1620 110 H 1410 V 210 H 1240 V 310 H 1040 V 420 H 820 V 520 H 590 V 630 H 370 V 730 H 170 V 820 H -20" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.06" d="M 1480 110 V 45 H 1290 V 105 H 1160" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.12" d="M 1410 185 H 1535 V 370 H 1430 V 490" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.22" d="M 1240 245 H 1090 V 140 H 900 V 80" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.28" d="M 1160 310 V 470 H 1290 V 620 H 1210" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.35" d="M 1040 355 H 880 V 230 H 670 V 150" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.43" d="M 910 420 V 590 H 1050 V 740 H 940" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.57" d="M 690 520 V 360 H 460 V 260 H 290" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.64" d="M 590 585 H 730 V 755 H 580 V 865" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.72" d="M 450 630 V 480 H 230 V 390 H 90" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.84" d="M 260 730 V 840 H 410 V 910" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.16" d="M 1360 45 V 15 H 1210" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.21" d="M 1290 78 H 1345 V 155" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.22" d="M 1535 275 H 1585 V 430" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.28" d="M 1485 370 V 440 H 1545" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.32" d="M 1090 185 H 990 V 245" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.40" d="M 970 140 V 50 H 810" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.33" d="M 1160 410 H 1090 V 515" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.45" d="M 1290 545 H 1380 V 680" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.45" d="M 880 285 H 770 V 345" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.52" d="M 750 230 V 120 H 560" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.48" d="M 910 520 H 835 V 630" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.60" d="M 1050 675 H 1140 V 795" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.68" d="M 560 360 V 430 H 380" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.73" d="M 460 305 H 535 V 195" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.74" d="M 730 670 H 820 V 780" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.80" d="M 650 755 V 825 H 740" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.83" d="M 330 480 V 555 H 160" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.89" d="M 230 430 H 305 V 315" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.89" d="M 260 795 H 190 V 880" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.98" d="M 340 840 V 785 H 470" />
+        <circle class="ot-node" cx="1480" cy="110" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.06" />
+        <circle class="ot-node" cx="1410" cy="185" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.12" />
+        <circle class="ot-node" cx="1240" cy="245" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.22" />
+        <circle class="ot-node" cx="1160" cy="310" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.28" />
+        <circle class="ot-node" cx="1040" cy="355" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.35" />
+        <circle class="ot-node" cx="910" cy="420" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.43" />
+        <circle class="ot-node" cx="690" cy="520" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.57" />
+        <circle class="ot-node" cx="590" cy="585" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.64" />
+        <circle class="ot-node" cx="450" cy="630" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.72" />
+        <circle class="ot-node" cx="260" cy="730" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.84" />
+        <rect class="ot-tip" x="1158.25" y="103.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.30" />
+        <rect class="ot-tip" x="1428.25" y="488.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.36" />
+        <rect class="ot-tip" x="898.25" y="78.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.46" />
+        <rect class="ot-tip" x="1208.25" y="618.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.52" />
+        <rect class="ot-tip" x="668.25" y="148.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.59" />
+        <rect class="ot-tip" x="938.25" y="738.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.67" />
+        <rect class="ot-tip" x="288.25" y="258.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.81" />
+        <rect class="ot-tip" x="578.25" y="863.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.88" />
+        <rect class="ot-tip" x="88.25" y="388.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.96" />
+        <rect class="ot-tip" x="408.25" y="908.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:1.08" />
+      </g>
+      <g class="ot-layer ot-layer--wave-b" style="--s:1">
+        <path class="ot-trunk" pathLength="1" vector-effect="non-scaling-stroke" d="M 1620 110 H 1410 V 210 H 1240 V 310 H 1040 V 420 H 820 V 520 H 590 V 630 H 370 V 730 H 170 V 820 H -20" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.06" d="M 1480 110 V 45 H 1290 V 105 H 1160" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.12" d="M 1410 185 H 1535 V 370 H 1430 V 490" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.22" d="M 1240 245 H 1090 V 140 H 900 V 80" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.28" d="M 1160 310 V 470 H 1290 V 620 H 1210" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.35" d="M 1040 355 H 880 V 230 H 670 V 150" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.43" d="M 910 420 V 590 H 1050 V 740 H 940" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.57" d="M 690 520 V 360 H 460 V 260 H 290" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.64" d="M 590 585 H 730 V 755 H 580 V 865" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.72" d="M 450 630 V 480 H 230 V 390 H 90" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.84" d="M 260 730 V 840 H 410 V 910" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.16" d="M 1360 45 V 15 H 1210" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.21" d="M 1290 78 H 1345 V 155" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.22" d="M 1535 275 H 1585 V 430" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.28" d="M 1485 370 V 440 H 1545" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.32" d="M 1090 185 H 990 V 245" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.40" d="M 970 140 V 50 H 810" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.33" d="M 1160 410 H 1090 V 515" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.45" d="M 1290 545 H 1380 V 680" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.45" d="M 880 285 H 770 V 345" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.52" d="M 750 230 V 120 H 560" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.48" d="M 910 520 H 835 V 630" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.60" d="M 1050 675 H 1140 V 795" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.68" d="M 560 360 V 430 H 380" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.73" d="M 460 305 H 535 V 195" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.74" d="M 730 670 H 820 V 780" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.80" d="M 650 755 V 825 H 740" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.83" d="M 330 480 V 555 H 160" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.89" d="M 230 430 H 305 V 315" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.89" d="M 260 795 H 190 V 880" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.98" d="M 340 840 V 785 H 470" />
+        <circle class="ot-node" cx="1480" cy="110" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.06" />
+        <circle class="ot-node" cx="1410" cy="185" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.12" />
+        <circle class="ot-node" cx="1240" cy="245" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.22" />
+        <circle class="ot-node" cx="1160" cy="310" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.28" />
+        <circle class="ot-node" cx="1040" cy="355" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.35" />
+        <circle class="ot-node" cx="910" cy="420" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.43" />
+        <circle class="ot-node" cx="690" cy="520" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.57" />
+        <circle class="ot-node" cx="590" cy="585" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.64" />
+        <circle class="ot-node" cx="450" cy="630" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.72" />
+        <circle class="ot-node" cx="260" cy="730" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.84" />
+        <rect class="ot-tip" x="1158.25" y="103.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.30" />
+        <rect class="ot-tip" x="1428.25" y="488.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.36" />
+        <rect class="ot-tip" x="898.25" y="78.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.46" />
+        <rect class="ot-tip" x="1208.25" y="618.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.52" />
+        <rect class="ot-tip" x="668.25" y="148.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.59" />
+        <rect class="ot-tip" x="938.25" y="738.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.67" />
+        <rect class="ot-tip" x="288.25" y="258.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.81" />
+        <rect class="ot-tip" x="578.25" y="863.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.88" />
+        <rect class="ot-tip" x="88.25" y="388.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.96" />
+        <rect class="ot-tip" x="408.25" y="908.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:1.08" />
+      </g>
+    </svg>
+    <svg class="ot-svg ot-svg--portrait" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g class="ot-layer ot-layer--ghost">
+        <path class="ot-trunk" vector-effect="non-scaling-stroke" d="M 620 40 H 510 V 165 H 430 V 300 H 345 V 445 H 255 V 590 H 170 V 735 H 95 V 875 H -20" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 510 95 H 360 V 45 H 220" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 510 140 H 565 V 255 H 495" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 430 230 H 280 V 165 H 140" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 430 280 H 520 V 460 H 445" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 345 370 H 190 V 295 H 75" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 255 515 H 410 V 665 H 320" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 255 555 H 110 V 470 H 35" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 170 675 H 295 V 835 H 210" />
+        <path class="ot-b1" vector-effect="non-scaling-stroke" d="M 170 715 H 60 V 630 H 15" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 425 95 V 135 H 320" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 300 45 V 15 H 180" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 565 195 H 595 V 325" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 280 205 H 200 V 255" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 215 165 V 115 H 110" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 520 375 H 570 V 525" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 480 460 V 545 H 435" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 190 340 H 115 V 410" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 135 295 V 235 H 45" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 410 585 H 485 V 720" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 365 665 V 745 H 440" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 110 520 H 45 V 585" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 295 750 H 370 V 880" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 255 835 V 915 H 145" />
+        <path class="ot-b2" vector-effect="non-scaling-stroke" d="M 60 675 H 20 V 790" />
+      </g>
+      <g class="ot-layer ot-layer--wave-a" style="--s:0">
+        <path class="ot-trunk" pathLength="1" vector-effect="non-scaling-stroke" d="M 620 40 H 510 V 165 H 430 V 300 H 345 V 445 H 255 V 590 H 170 V 735 H 95 V 875 H -20" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.11" d="M 510 95 H 360 V 45 H 220" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.14" d="M 510 140 H 565 V 255 H 495" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.26" d="M 430 230 H 280 V 165 H 140" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.29" d="M 430 280 H 520 V 460 H 445" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.41" d="M 345 370 H 190 V 295 H 75" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.57" d="M 255 515 H 410 V 665 H 320" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.60" d="M 255 555 H 110 V 470 H 35" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.74" d="M 170 675 H 295 V 835 H 210" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.76" d="M 170 715 H 60 V 630 H 15" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.17" d="M 425 95 V 135 H 320" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.30" d="M 300 45 V 15 H 180" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.25" d="M 565 195 H 595 V 325" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.38" d="M 280 205 H 200 V 255" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.45" d="M 215 165 V 115 H 110" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.42" d="M 520 375 H 570 V 525" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.51" d="M 480 460 V 545 H 435" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.54" d="M 190 340 H 115 V 410" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.61" d="M 135 295 V 235 H 45" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.71" d="M 410 585 H 485 V 720" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.78" d="M 365 665 V 745 H 440" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.74" d="M 110 520 H 45 V 585" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.87" d="M 295 750 H 370 V 880" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.95" d="M 255 835 V 915 H 145" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.91" d="M 60 675 H 20 V 790" />
+        <circle class="ot-node" cx="510" cy="95" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.11" />
+        <circle class="ot-node" cx="510" cy="140" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.14" />
+        <circle class="ot-node" cx="430" cy="230" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.26" />
+        <circle class="ot-node" cx="430" cy="280" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.29" />
+        <circle class="ot-node" cx="345" cy="370" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.41" />
+        <circle class="ot-node" cx="255" cy="515" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.57" />
+        <circle class="ot-node" cx="255" cy="555" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.60" />
+        <circle class="ot-node" cx="170" cy="675" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.74" />
+        <circle class="ot-node" cx="170" cy="715" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.76" />
+        <rect class="ot-tip" x="218.25" y="43.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.35" />
+        <rect class="ot-tip" x="493.25" y="253.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.38" />
+        <rect class="ot-tip" x="138.25" y="163.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.50" />
+        <rect class="ot-tip" x="443.25" y="458.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.53" />
+        <rect class="ot-tip" x="73.25" y="293.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.65" />
+        <rect class="ot-tip" x="318.25" y="663.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.81" />
+        <rect class="ot-tip" x="33.25" y="468.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.84" />
+        <rect class="ot-tip" x="208.25" y="833.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.98" />
+        <rect class="ot-tip" x="13.25" y="628.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:1.00" />
+      </g>
+      <g class="ot-layer ot-layer--wave-b" style="--s:1">
+        <path class="ot-trunk" pathLength="1" vector-effect="non-scaling-stroke" d="M 620 40 H 510 V 165 H 430 V 300 H 345 V 445 H 255 V 590 H 170 V 735 H 95 V 875 H -20" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.11" d="M 510 95 H 360 V 45 H 220" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.14" d="M 510 140 H 565 V 255 H 495" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.26" d="M 430 230 H 280 V 165 H 140" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.29" d="M 430 280 H 520 V 460 H 445" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.41" d="M 345 370 H 190 V 295 H 75" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.57" d="M 255 515 H 410 V 665 H 320" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.60" d="M 255 555 H 110 V 470 H 35" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.74" d="M 170 675 H 295 V 835 H 210" />
+        <path class="ot-b1" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.76" d="M 170 715 H 60 V 630 H 15" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.17" d="M 425 95 V 135 H 320" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.30" d="M 300 45 V 15 H 180" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.25" d="M 565 195 H 595 V 325" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.38" d="M 280 205 H 200 V 255" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.45" d="M 215 165 V 115 H 110" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.42" d="M 520 375 H 570 V 525" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.51" d="M 480 460 V 545 H 435" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.54" d="M 190 340 H 115 V 410" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.61" d="M 135 295 V 235 H 45" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.71" d="M 410 585 H 485 V 720" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.78" d="M 365 665 V 745 H 440" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.74" d="M 110 520 H 45 V 585" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.87" d="M 295 750 H 370 V 880" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.95" d="M 255 835 V 915 H 145" />
+        <path class="ot-b2" pathLength="1" vector-effect="non-scaling-stroke" style="--a:0.91" d="M 60 675 H 20 V 790" />
+        <circle class="ot-node" cx="510" cy="95" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.11" />
+        <circle class="ot-node" cx="510" cy="140" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.14" />
+        <circle class="ot-node" cx="430" cy="230" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.26" />
+        <circle class="ot-node" cx="430" cy="280" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.29" />
+        <circle class="ot-node" cx="345" cy="370" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.41" />
+        <circle class="ot-node" cx="255" cy="515" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.57" />
+        <circle class="ot-node" cx="255" cy="555" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.60" />
+        <circle class="ot-node" cx="170" cy="675" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.74" />
+        <circle class="ot-node" cx="170" cy="715" r="2.6" vector-effect="non-scaling-stroke" style="--a:0.76" />
+        <rect class="ot-tip" x="218.25" y="43.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.35" />
+        <rect class="ot-tip" x="493.25" y="253.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.38" />
+        <rect class="ot-tip" x="138.25" y="163.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.50" />
+        <rect class="ot-tip" x="443.25" y="458.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.53" />
+        <rect class="ot-tip" x="73.25" y="293.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.65" />
+        <rect class="ot-tip" x="318.25" y="663.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.81" />
+        <rect class="ot-tip" x="33.25" y="468.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.84" />
+        <rect class="ot-tip" x="208.25" y="833.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:0.98" />
+        <rect class="ot-tip" x="13.25" y="628.25" width="3.5" height="3.5" vector-effect="non-scaling-stroke" style="--a:1.00" />
+      </g>
+    </svg>
+  </div>
+  <!-- /SHELL:BG -->
+
+  <!-- SHELL:DOCK -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header" class="dock-header">
+    <nav class="apple-dock" aria-label="Primary navigation">
+      <a href="./index.html" class="dock-brand" data-route="home" aria-label="Arpit Kumar Gupta — Home" title="Arpit Kumar Gupta — Home">
+        <img src="./assets/avatar.png" alt="Arpit Kumar Gupta" class="dock-brand__avatar" width="28" height="28" />
+      </a>
+      <div class="dock-track">
+        <span class="dock-active-pill" aria-hidden="true"></span>
+          <a href="./index.html" class="dock-item" data-route="home">
+            <span class="dock-item__inner">
+              <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /><path d="M9.5 21v-6.5h5V21" /></svg>
+              <span class="dock-label">Home</span>
+            </span>
+          </a>
+          <a href="./work.html" class="dock-item is-active" data-route="work" aria-current="page">
+            <span class="dock-item__inner">
+              <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" /></svg>
+              <span class="dock-label">Work</span>
+            </span>
+          </a>
+          <a href="./about.html" class="dock-item" data-route="about">
+            <span class="dock-item__inner">
+              <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+              <span class="dock-label">About</span>
+            </span>
+          </a>
+          <a href="./resume.html" class="dock-item" data-route="resume">
+            <span class="dock-item__inner">
+              <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg>
+              <span class="dock-label">Resume</span>
+            </span>
+          </a>
+          <a href="./contact.html" class="dock-item" data-route="contact">
+            <span class="dock-item__inner">
+              <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+              <span class="dock-label">Contact</span>
+            </span>
+          </a>
+      </div>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle dark or light mode" title="Toggle theme (T)">
+        <svg class="icon-theme icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-theme icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <div id="route-announcer" class="sr-only" aria-live="polite"></div>
+  <!-- /SHELL:DOCK -->
+
+  <main id="main-content" class="page-shell" data-page="work" tabindex="-1">
+    <!-- ================================================================
+         SELECTED WORK (CENTER-SNAPPING SINGLE-CARD BENTO SHOWCASE)
+         ================================================================ -->
+    <section id="work" class="section section--first">
+      <div class="section-head reveal">
+        <div>
+          <p class="hero-kicker">01 · Projects &amp; Competitions</p>
+          <h1 class="page-title">Selected Work &amp; Hackathons</h1>
+          <p class="section-sub">
+            Projects built by combining my C/C++, Java, HTML &amp; hardware fundamentals with AI-assisted coding in Antigravity. Swipe, use ‹ › or dots, or click any centered card to inspect.
+          </p>
+        </div>
+
+        <div class="work-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button type="button" class="filter-tab" data-filter="hardware" role="tab" aria-selected="false">Hardware</button>
+            <button type="button" class="filter-tab" data-filter="ai" role="tab" aria-selected="false">AI Systems</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Banner (shown only when strictly filtering by category or skill) -->
+      <div id="active-filter-bar" class="active-filter-bar" hidden>
+        <span id="active-filter-text"></span>
+        <button type="button" id="clear-filter-btn" class="clear-filter-btn">Show all work ×</button>
+      </div>
+
+      <!-- Center-Snapping Single-Card Bento Showcase Container -->
+      <div id="projects-showcase" class="projects-showcase"></div>
+    </section>
+
+    <!-- ================================================================
+         HACKATHONS LEDGER
+         ================================================================ -->
+    <section id="hackathons" class="section">
+      <div class="section-head reveal">
+        <div>
+          <h2 class="section-title">Hackathons &amp; Competitions</h2>
+          <p class="section-sub">
+            Prototyped rapidly with AI in Antigravity, built and debugged physical robotics &amp; embedded hardware, and pitched live on stage.
+          </p>
+        </div>
+      </div>
+
+      <div id="ledger-wrap" class="ledger-wrap">
+        <div class="ledger-rail" aria-hidden="true">
+          <div id="ledger-rail-fill" class="ledger-rail__fill"></div>
+        </div>
+
+        <div class="ledger-list">
+          <article class="ledger-row glass-spotlight reveal" style="--stagger: 0" data-open-project="meridian-proxy" tabindex="0" role="button" aria-label="Inspect Meridian x Proxy hackathon details">
+            <div class="ledger-rank">1st Place</div>
+            <div class="ledger-main">
+              <div class="ledger-meta">Unprompted Hackathon · IEEE GUSB TEMS · Made with AI in Antigravity</div>
+              <h3 class="ledger-title">Meridian × Proxy — Timezone Burnout Tracker &amp; Async Proxy</h3>
+              <p class="ledger-desc">
+                Designed and built the <strong>Meridian</strong> burnout-tracking module (using HTML + AI in Antigravity) to track overtime and late-night meetings per person and rotate global schedules fairly.
+              </p>
+
+              <div class="ledger-proof-strip" aria-label="Unprompted Hackathon event photos">
+                <span class="proof-thumb">
+                  <img src="./assets/unprompted-team.jpg" alt="Arpit and team at Unprompted Hackathon" loading="lazy" />
+                  <span class="proof-caption">Team at Venue</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/unprompted-stage.jpg" alt="Unprompted Hackathon main screen" loading="lazy" />
+                  <span class="proof-caption">Unprompted</span>
+                </span>
+              </div>
+
+              <div class="ledger-actions">
+                <a href="./assets/meridian-demo/dashboard.html" target="_blank" rel="noopener noreferrer" class="text-link">
+                  Burnout Dashboard Demo ↗
+                </a>
+                <span class="text-link text-link-muted">View photos, architecture &amp; role →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row glass-spotlight reveal" style="--stagger: 1" data-open-project="campus-water-conservation" tabindex="0" role="button" aria-label="Inspect Campus Water Conservation hackathon details">
+            <div class="ledger-rank">1st Place</div>
+            <div class="ledger-main">
+              <div class="ledger-meta">The Problem Protocol · IEEE Student Branch · Made with AI in Antigravity</div>
+              <h3 class="ledger-title">Campus Water Leak Reporting &amp; Conservation Portal</h3>
+              <p class="ledger-desc">
+                Built the leak-reporting website (using HTML + AI in Antigravity) where campus users click and upload leak photos with their <strong>Google Maps API</strong> address, forwarding reports directly to the repair team.
+              </p>
+
+              <div class="ledger-proof-strip" aria-label="The Problem Protocol 1st Place award photos">
+                <span class="proof-thumb">
+                  <img src="./assets/problem-protocol-award.jpg" alt="Arpit receiving 1st Place certificate at The Problem Protocol" loading="lazy" />
+                  <span class="proof-caption">1st Place Award</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/problem-protocol-stage.jpg" alt="The Problem Protocol stage screen" loading="lazy" />
+                  <span class="proof-caption">Event Stage</span>
+                </span>
+              </div>
+
+              <div class="ledger-actions">
+                <span class="text-link">View Award Photos &amp; System Flow →</span>
+                <a href="https://github.com/arpitkumar81008-cmd" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">
+                  GitHub Profile ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row glass-spotlight reveal" style="--stagger: 2" data-open-project="sih-voice-assistant" tabindex="0" role="button" aria-label="Inspect SIH 2026 Edge AI Voice Assistant details">
+            <div class="ledger-rank is-secondary">6th Place</div>
+            <div class="ledger-main">
+              <div class="ledger-meta">Smart India Hackathon (SIH) 2026 · Soldering, C/C++ Flashing, Live Pitch &amp; Antigravity AI</div>
+              <h3 class="ledger-title">ESP32-S3 Edge AI Voice Assistant</h3>
+              <p class="ledger-desc">
+                Soldered and wired the ESP32-S3 + INMP441 hardware prototype, compiled and flashed teammates' work onto the ESP32-S3 (with backend/integration assisted in Antigravity), and pitched the live demo to judges.
+              </p>
+
+              <div class="ledger-proof-strip" aria-label="SIH 2026 prototype and jury photos">
+                <span class="proof-thumb">
+                  <img src="./assets/sih-jury-pitch.jpg" alt="Presenting prototype to SIH 2026 jury" loading="lazy" />
+                  <span class="proof-caption">Jury Pitch</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/sih-esp32-bench.jpg" alt="Soldered ESP32-S3-N16R8 on breadboard" loading="lazy" />
+                  <span class="proof-caption">ESP32-S3</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/sih-inmp441-mic.jpg" alt="Soldered INMP441 I2S MEMS microphone" loading="lazy" />
+                  <span class="proof-caption">INMP441 Mic</span>
+                </span>
+              </div>
+
+              <div class="ledger-actions">
+                <span class="text-link">▶ Watch Live Hardware Demo &amp; Photos</span>
+                <a href="./assets/sih-voice-assistant.png" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">
+                  EDA Schematic ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row glass-spotlight reveal" style="--stagger: 3" data-open-project="techfest-mesmerize" tabindex="0" role="button" aria-label="Inspect Techfest IIT Bombay Zonals Mesmerize Line Follower details">
+            <div class="ledger-rank is-secondary">Zonals</div>
+            <div class="ledger-main">
+              <div class="ledger-meta">Techfest IIT Bombay Zonals · South Asian University, Delhi · Mesmerize</div>
+              <h3 class="ledger-title">Mesmerize — Autonomous Line Follower Robot</h3>
+              <p class="ledger-desc">
+                Competed in the <strong>Mesmerize</strong> line-follower robotics category at Techfest IIT Bombay Zonals (SAU, Delhi), building and debugging a custom 3D-printed bot with a <strong>5-channel IR sensor array</strong>, <strong>Arduino Nano</strong>, and <strong>L298N motor driver</strong>.
+              </p>
+
+              <div class="ledger-proof-strip" aria-label="Techfest IIT Bombay Zonals Mesmerize robot and team photos">
+                <span class="proof-thumb">
+                  <img src="./assets/techfest-team-bot.jpg" alt="Arpit and teammates holding the Mesmerize line follower robot" loading="lazy" />
+                  <span class="proof-caption">Team &amp; Bot</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/techfest-bot-top.jpg" alt="Top-down view of line follower robot hardware" loading="lazy" />
+                  <span class="proof-caption">Hardware Rig</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/techfest-bot-front.jpg" alt="Front 5-channel IR sensor array on line follower bot" loading="lazy" />
+                  <span class="proof-caption">5-Ch IR Array</span>
+                </span>
+                <span class="proof-thumb">
+                  <img src="./assets/techfest-team-bench.jpg" alt="Team debugging line follower robot with multimeters at SAU Delhi" loading="lazy" />
+                  <span class="proof-caption">SAU Workbench</span>
+                </span>
+              </div>
+
+              <div class="ledger-actions">
+                <span class="text-link">View Robot Photos &amp; System Flow →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="page-next-strip reveal">
+        <span class="page-next-strip__label">Continue Exploring</span>
+        <div class="page-next-strip__links">
+          <a href="./about.html" class="btn btn-outline">Skills &amp; Education →</a>
+          <a href="./resume.html" class="btn btn-outline">1-Page Resume →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHELL:FOOTER-OVERLAYS -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Arpit Kumar Gupta · 2026 · Core CS (C, C++, Java, HTML) · Made with AI in Antigravity</span>
+      <div class="footer-controls">
+        <span class="footer-shortcuts">Keys: <kbd>T</kbd> theme · <kbd>←</kbd><kbd>→</kbd> cycle · <kbd>Esc</kbd> close</span>
+        <button type="button" id="toggle-motion-btn" class="motion-toggle">Background motion: On</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Right-Side Project Inspector Drawer -->
+  <div id="project-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside class="drawer-panel" data-lenis-prevent>
+      <div class="drawer-header">
+        <div>
+          <div id="drawer-kicker" class="drawer-kicker"></div>
+          <h2 id="drawer-title" class="drawer-title"></h2>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" id="drawer-prev-btn" class="drawer-step-btn" aria-label="Previous project" title="Previous project (←)">←</button>
+          <button type="button" id="drawer-next-btn" class="drawer-step-btn" aria-label="Next project" title="Next project (→)">→</button>
+          <button type="button" id="drawer-close-btn" class="close-btn" data-close-overlay aria-label="Close project drawer">Close</button>
+        </div>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox with Prev / Next Navigation -->
+  <div id="media-lightbox" class="lightbox-backdrop" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-label="Expanded photo preview">
+    <div class="lightbox-topbar">
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+      <button type="button" class="close-btn lightbox-close" data-close-lightbox aria-label="Close photo preview">Close ×</button>
+    </div>
+    <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-nav-btn--prev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn lightbox-nav-btn--next" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="back-to-top-btn" class="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./app.js?v=15" defer></script>
+  <!-- /SHELL:FOOTER-OVERLAYS -->
+</body>
+</html>
