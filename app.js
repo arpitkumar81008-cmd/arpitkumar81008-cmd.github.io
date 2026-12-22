@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Arpit Kumar Gupta — Editorial Pastel Portfolio, Infinite R→L Bento Showcase,
-   Strict Skill/Domain Filtering, Cursor Spotlight & Calm Silk Wave Canvas
+   Arpit Kumar Gupta — Multi-Page Portfolio Router, Apple Floating Top Dock,
+   Center-Snapping Single-Card Bento Showcase, Orthogonal Tech-Tree Motion
+   Control, Cursor Spotlight & Persistent Drawer/Lightbox Overlays
    ========================================================================== */
 
 const EMAIL = "arpitkumar81008@gmail.com";
@@ -458,58 +459,709 @@ const SKILL_GROUPS = [
 ];
 
 /* ==========================================================================
-   1. Infinite Right-to-Left Auto-Scrolling Bento Showcase + Strict Filter
+   1. Persistent Shell References, Utilities & Preference Queries
    ========================================================================== */
 
-const projectsShowcase = document.getElementById("projects-showcase");
-const activeFilterBar = document.getElementById("active-filter-bar");
-const activeFilterText = document.getElementById("active-filter-text");
-const clearFilterBtn = document.getElementById("clear-filter-btn");
-const skillsGrid = document.getElementById("skills-grid");
-const skillStatus = document.getElementById("skill-status");
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+function prefersReducedMotion() {
+  return reducedMotionQuery.matches;
+}
+
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+const mainEl = document.getElementById("main-content");
+const siteHeader = document.getElementById("site-header");
+const progressBar = document.getElementById("scroll-progress-bar");
+const backToTopBtn = document.getElementById("back-to-top-btn");
+const routeAnnouncer = document.getElementById("route-announcer");
+const toastEl = document.getElementById("toast");
+const themeToggleBtn = document.getElementById("theme-toggle-btn");
+const metaThemeColor = document.getElementById("meta-theme-color");
+const toggleMotionBtn = document.getElementById("toggle-motion-btn");
+
+const dockEl = document.querySelector(".apple-dock");
+const dockTrack = document.querySelector(".dock-track");
+const dockPill = document.querySelector(".dock-active-pill");
+const dockItems = Array.from(document.querySelectorAll(".dock-track .dock-item"));
+
+const projectDrawer = document.getElementById("project-drawer");
+const drawerKicker = document.getElementById("drawer-kicker");
+const drawerTitle = document.getElementById("drawer-title");
+const drawerBody = document.getElementById("drawer-body");
+const drawerCloseBtn = document.getElementById("drawer-close-btn");
+const drawerPrevBtn = document.getElementById("drawer-prev-btn");
+const drawerNextBtn = document.getElementById("drawer-next-btn");
+
+const mediaLightbox = document.getElementById("media-lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxCounter = document.getElementById("lightbox-counter");
+const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
+const lightboxNextBtn = document.getElementById("lightbox-next-btn");
+
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toastEl) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  toastTimer = setTimeout(() => {
+    toastEl.hidden = true;
+    toastTimer = null;
+  }, 2400);
+}
+
+/* ==========================================================================
+   2. Editorial Theme Switcher & Orthogonal Tech-Tree Motion Control
+   ========================================================================== */
+
+function getCurrentTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    if (metaThemeColor) metaThemeColor.setAttribute("content", "#161614");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    if (metaThemeColor) metaThemeColor.setAttribute("content", "#f4f1ea");
+  }
+  try {
+    localStorage.setItem("arpit-theme", theme);
+  } catch {}
+}
+
+// Sync meta theme-color immediately with pre-paint <head> script state
+if (metaThemeColor) {
+  metaThemeColor.setAttribute("content", getCurrentTheme() === "dark" ? "#161614" : "#f4f1ea");
+}
+
+themeToggleBtn?.addEventListener("click", () => {
+  const next = getCurrentTheme() === "dark" ? "light" : "dark";
+  applyTheme(next);
+  showToast(next === "dark" ? "Dark mode" : "Light mode");
+});
+
+function readStoredBgMotion() {
+  try {
+    const val = localStorage.getItem("arpit-bg-motion");
+    return val === "paused" || val === "running" ? val : null;
+  } catch {
+    return null;
+  }
+}
+
+function isBgMotionRunning() {
+  const attr = document.documentElement.getAttribute("data-bg-motion");
+  if (attr === "paused") return false;
+  if (attr === "running") return true;
+  return !prefersReducedMotion();
+}
+
+function syncBgMotionButton() {
+  if (!toggleMotionBtn) return;
+  const running = isBgMotionRunning();
+  toggleMotionBtn.textContent = running
+    ? "Background motion: On"
+    : "Background motion: Paused";
+  toggleMotionBtn.setAttribute("aria-pressed", String(running));
+}
+
+function initBgMotionControl() {
+  const stored = readStoredBgMotion();
+  if (stored === "paused" || stored === "running") {
+    document.documentElement.setAttribute("data-bg-motion", stored);
+  } else {
+    document.documentElement.removeAttribute("data-bg-motion");
+  }
+  syncBgMotionButton();
+
+  toggleMotionBtn?.addEventListener("click", () => {
+    const next = isBgMotionRunning() ? "paused" : "running";
+    document.documentElement.setAttribute("data-bg-motion", next);
+    try {
+      localStorage.setItem("arpit-bg-motion", next);
+    } catch {}
+    syncBgMotionButton();
+  });
+}
+
+/* ==========================================================================
+   3. Lenis Smooth Scroll (Verified Horizontal Trackpad Wheel Pass-Through)
+   ========================================================================== */
+
+let lenisInstance = null;
+let lenisRafId = null;
+
+function initLenis() {
+  if (lenisInstance || typeof window.Lenis !== "function" || prefersReducedMotion()) {
+    return;
+  }
+
+  lenisInstance = new window.Lenis({
+    duration: 1.05,
+    smoothWheel: true,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    virtualScroll: ({ deltaX, deltaY, event }) => {
+      if (
+        event?.type === "wheel" &&
+        Math.abs(deltaX) > Math.abs(deltaY) &&
+        event.target instanceof Element &&
+        event.target.closest(".bento-snap-viewport")
+      ) {
+        return false;
+      }
+      return true;
+    },
+  });
+
+  function rafLenis(time) {
+    if (!lenisInstance) return;
+    lenisInstance.raf(time);
+    lenisRafId = requestAnimationFrame(rafLenis);
+  }
+  lenisRafId = requestAnimationFrame(rafLenis);
+}
+
+function destroyLenis() {
+  if (lenisRafId) {
+    cancelAnimationFrame(lenisRafId);
+    lenisRafId = null;
+  }
+  if (lenisInstance) {
+    lenisInstance.destroy();
+    lenisInstance = null;
+  }
+}
+
+backToTopBtn?.addEventListener("click", () => {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(0);
+  } else {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+});
+
+/* ==========================================================================
+   4. Apple-Style Top Navigation Dock (Sliding Pill + Proximity Magnification)
+   ========================================================================== */
+
+let dockMagnifyRaf = null;
+let dockPointerX = 0;
+
+function updateDockPill({ instant = false } = {}) {
+  if (!dockTrack || !dockPill) return;
+  const activeItem = dockTrack.querySelector('.dock-item[aria-current="page"]');
+
+  if (!activeItem) {
+    dockPill.classList.add("is-hidden");
+    dockPill.style.width = "0px";
+    return;
+  }
+
+  const x = activeItem.offsetLeft;
+  const w = activeItem.offsetWidth;
+  if (w <= 0) return;
+
+  const shouldSnap = instant || !dockTrack.classList.contains("has-pill-ready") || prefersReducedMotion();
+
+  if (shouldSnap) {
+    dockPill.style.transition = "none";
+    dockPill.classList.remove("is-hidden");
+    dockPill.style.width = `${w}px`;
+    dockPill.style.transform = `translate3d(${x}px, 0, 0)`;
+    void dockPill.offsetWidth;
+    dockTrack.classList.add("has-pill-ready");
+    dockPill.style.transition = "";
+  } else {
+    dockPill.classList.remove("is-hidden");
+    dockPill.style.width = `${w}px`;
+    dockPill.style.transform = `translate3d(${x}px, 0, 0)`;
+  }
+}
+
+function setActiveDockRoute(pageId, { instant = false } = {}) {
+  dockItems.forEach((item) => {
+    const isMatch = item.getAttribute("data-route") === pageId;
+    item.classList.toggle("is-active", isMatch);
+    if (isMatch) {
+      item.setAttribute("aria-current", "page");
+    } else {
+      item.removeAttribute("aria-current");
+    }
+  });
+  updateDockPill({ instant });
+}
+
+function resetDockMagnification() {
+  if (dockMagnifyRaf) {
+    cancelAnimationFrame(dockMagnifyRaf);
+    dockMagnifyRaf = null;
+  }
+  dockItems.forEach((item) => {
+    const inner = item.querySelector(".dock-item__inner");
+    if (!inner) return;
+    inner.style.setProperty("--dock-scale", "1");
+    inner.style.setProperty("--dock-lift", "0px");
+  });
+}
+
+function applyDockMagnificationFrame() {
+  dockMagnifyRaf = null;
+  if (!finePointerQuery.matches || prefersReducedMotion()) {
+    resetDockMagnification();
+    return;
+  }
+
+  const radius = 115;
+  dockItems.forEach((item) => {
+    const inner = item.querySelector(".dock-item__inner");
+    if (!inner) return;
+    const rect = item.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const dist = Math.abs(dockPointerX - centerX);
+
+    if (dist < radius) {
+      const influence = Math.cos((Math.PI / 2) * (dist / radius));
+      const scale = 1 + 0.12 * influence;
+      const lift = -2 * influence;
+      inner.style.setProperty("--dock-scale", scale.toFixed(4));
+      inner.style.setProperty("--dock-lift", `${lift.toFixed(2)}px`);
+    } else {
+      inner.style.setProperty("--dock-scale", "1");
+      inner.style.setProperty("--dock-lift", "0px");
+    }
+  });
+}
+
+function initAppleDock() {
+  updateDockPill({ instant: true });
+  requestAnimationFrame(() => updateDockPill({ instant: true }));
+
+  if (dockTrack && typeof ResizeObserver === "function") {
+    const dockRo = new ResizeObserver(() => {
+      updateDockPill({ instant: true });
+    });
+    dockRo.observe(dockTrack);
+  }
+
+  window.addEventListener("resize", () => updateDockPill({ instant: true }), { passive: true });
+  document.fonts?.ready?.then(() => updateDockPill({ instant: true }));
+
+  if (dockEl) {
+    dockEl.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch" || !finePointerQuery.matches || prefersReducedMotion()) {
+          return;
+        }
+        dockPointerX = e.clientX;
+        if (!dockMagnifyRaf) {
+          dockMagnifyRaf = requestAnimationFrame(applyDockMagnificationFrame);
+        }
+      },
+      { passive: true }
+    );
+
+    dockEl.addEventListener("pointerleave", resetDockMagnification);
+    dockEl.addEventListener("pointercancel", resetDockMagnification);
+  }
+}
+
+/* ==========================================================================
+   5. Route Normalization, Page State & Scroll Progress / Reveal Choreography
+   ========================================================================== */
+
+const ROUTE_MAP = {
+  "/": "home",
+  "/index": "home",
+  "/index.html": "home",
+  "/work": "work",
+  "/work.html": "work",
+  "/about": "about",
+  "/about.html": "about",
+  "/resume": "resume",
+  "/resume.html": "resume",
+  "/contact": "contact",
+  "/contact.html": "contact",
+};
+
+const LEGACY_HASH_REDIRECTS = {
+  "#work": "./work.html",
+  "#hackathons": "./work.html#hackathons",
+  "#skills": "./about.html#skills",
+  "#education": "./about.html#education",
+  "#contact": "./contact.html",
+  "#resume": "./resume.html",
+};
+
+function normalizePathname(pathname) {
+  if (!pathname || pathname === "/") return "/";
+  const clean = pathname.length > 1 && pathname.endsWith("/")
+    ? pathname.slice(0, -1)
+    : pathname;
+  return clean.toLowerCase();
+}
+
+function getPageIdForPathname(pathname) {
+  return ROUTE_MAP[normalizePathname(pathname)] || null;
+}
+
+let currentPageId =
+  mainEl?.getAttribute("data-page") ||
+  document.body.getAttribute("data-active-page") ||
+  getPageIdForPathname(window.location.pathname) ||
+  "home";
+let currentSearch = window.location.search;
+
+function safeHistoryState(overrides = {}) {
+  const existing =
+    history.state && typeof history.state === "object" ? history.state : {};
+  return {
+    ...existing,
+    pageId: currentPageId,
+    scrollY: window.scrollY,
+    ...overrides,
+  };
+}
+
+// Page-scoped DOM references (re-bound per mountPage, cleared on unmountPage)
+let pageAbortController = null;
+let revealObserver = null;
+let projectsShowcase = null;
+let activeFilterBar = null;
+let activeFilterText = null;
+let clearFilterBtn = null;
+let skillsGrid = null;
+let skillStatus = null;
+let ledgerWrap = null;
+let ledgerRailFill = null;
+
+function onScroll() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollRatio = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
+
+  if (progressBar) progressBar.style.width = `${(scrollRatio * 100).toFixed(2)}%`;
+  if (siteHeader) siteHeader.classList.toggle("is-scrolled", scrollTop > 18);
+  if (backToTopBtn) backToTopBtn.classList.toggle("is-visible", scrollTop > 520);
+
+  if (ledgerWrap && ledgerRailFill) {
+    const rect = ledgerWrap.getBoundingClientRect();
+    const viewH = window.innerHeight;
+    const fill = Math.min(
+      1,
+      Math.max(0, (viewH * 0.72 - rect.top) / Math.max(1, rect.height))
+    );
+    ledgerRailFill.style.height = `${(fill * 100).toFixed(1)}%`;
+  }
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+
+function initReveals() {
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+  if (!mainEl) return;
+
+  const nodes = mainEl.querySelectorAll(".reveal");
+  if (!nodes.length) return;
+
+  if (prefersReducedMotion() || typeof IntersectionObserver !== "function") {
+    nodes.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver?.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+
+  nodes.forEach((el) => revealObserver.observe(el));
+}
+
+function scrollToHashTarget(hash, { instant = false } = {}) {
+  if (!hash || hash === "#" || hash.startsWith("#project=")) return false;
+  let targetEl = null;
+  try {
+    targetEl = document.querySelector(hash);
+  } catch {
+    return false;
+  }
+  if (!targetEl) return false;
+
+  const offset = -96;
+  const immediate = instant || prefersReducedMotion();
+  if (lenisInstance) {
+    lenisInstance.resize();
+    lenisInstance.scrollTo(targetEl, { offset, immediate });
+  } else {
+    const top = Math.max(
+      0,
+      targetEl.getBoundingClientRect().top + window.scrollY + offset
+    );
+    window.scrollTo({
+      top,
+      left: 0,
+      behavior: immediate ? "instant" : "smooth",
+    });
+  }
+  return true;
+}
+
+/* ==========================================================================
+   6. Center-Snapping Single-Card Selected Work Bento Showcase (No Grid Toggle)
+   ========================================================================== */
+
+const BENTO_DWELL_MS = 4800;
+const BENTO_MANUAL_GRACE_MS = 4000;
+const mobilePauseQuery = window.matchMedia("(max-width: 480px)");
 
 let activeFilter = "all";
 let activeSkill = null;
 
-// Marquee animation state (Right -> Left + Left/Right Step Controls + Drag)
-let marqueeRafId = null;
-let marqueeAbortController = null;
-let marqueeLastTs = 0;
-let marqueeOffsetX = 0;
-let marqueeCurrentSpeed = 48; // px per second moving Right -> Left
-let marqueeHovered = false;
-let marqueeManualPaused = false;
-let marqueeTouchHoldUntil = 0;
-let marqueePendingShift = 0; // smooth pixel impulse for Left / Right arrow clicks
-let marqueeSingleWidth = 0;
+let bentoAbortController = null;
+let bentoSlideObserver = null;
+let bentoAutoTimerId = null;
+let bentoResumeTimeoutId = null;
+let bentoProgrammaticTimeoutId = null;
+let bentoScrollDebounceId = null;
+let bentoActiveIndex = 0;
+let bentoSlideCount = 0;
+let bentoHovered = false;
+let bentoFocusInside = false;
+let bentoDragging = false;
+let bentoManualPaused = false;
+let bentoProgrammaticLock = false;
+let bentoPendingCounterTarget = null;
+let bentoViewportEl = null;
+let bentoSlides = [];
+let bentoDots = [];
+let bentoCounterEl = null;
 let suppressCardClickUntil = 0;
 
-function stopMarqueeLoop() {
-  if (marqueeRafId) {
-    cancelAnimationFrame(marqueeRafId);
-    marqueeRafId = null;
-  }
-  if (marqueeAbortController) {
-    marqueeAbortController.abort();
-    marqueeAbortController = null;
-  }
-  marqueeLastTs = 0;
-  marqueePendingShift = 0;
+function isAnyOverlayOpen() {
+  return Boolean(
+    (projectDrawer && !projectDrawer.hidden) ||
+    (mediaLightbox && !mediaLightbox.hidden)
+  );
 }
 
-function wrapMarqueeOffset() {
-  if (marqueeSingleWidth <= 0) return;
-  while (marqueeOffsetX <= -marqueeSingleWidth) marqueeOffsetX += marqueeSingleWidth;
-  while (marqueeOffsetX > 0) marqueeOffsetX -= marqueeSingleWidth;
+function clearBentoAutoTimer() {
+  if (bentoAutoTimerId) {
+    clearTimeout(bentoAutoTimerId);
+    bentoAutoTimerId = null;
+  }
 }
 
-function stepMarqueeBy(direction) {
-  // direction: "prev" = Left button (bring previous card from left -> shift track right)
-  //            "next" = Right button (advance to next card on right -> shift track left)
-  const stepPx = Math.min(430, Math.max(300, window.innerWidth * 0.72));
-  marqueePendingShift += direction === "prev" ? stepPx : -stepPx;
-  if (!marqueeHovered) {
-    marqueeTouchHoldUntil = performance.now() + 4000;
+function clearBentoResumeTimer() {
+  if (bentoResumeTimeoutId) {
+    clearTimeout(bentoResumeTimeoutId);
+    bentoResumeTimeoutId = null;
+  }
+}
+
+function stopBentoShowcase() {
+  clearBentoAutoTimer();
+  clearBentoResumeTimer();
+  if (bentoProgrammaticTimeoutId) {
+    clearTimeout(bentoProgrammaticTimeoutId);
+    bentoProgrammaticTimeoutId = null;
+  }
+  if (bentoScrollDebounceId) {
+    clearTimeout(bentoScrollDebounceId);
+    bentoScrollDebounceId = null;
+  }
+  if (bentoSlideObserver) {
+    bentoSlideObserver.disconnect();
+    bentoSlideObserver = null;
+  }
+  if (bentoAbortController) {
+    bentoAbortController.abort();
+    bentoAbortController = null;
+  }
+  bentoHovered = false;
+  bentoFocusInside = false;
+  bentoDragging = false;
+  bentoProgrammaticLock = false;
+  bentoPendingCounterTarget = null;
+  bentoViewportEl = null;
+  bentoSlides = [];
+  bentoDots = [];
+  bentoCounterEl = null;
+  bentoActiveIndex = 0;
+  bentoSlideCount = 0;
+}
+
+function shouldPauseBentoAuto() {
+  return (
+    bentoSlideCount <= 1 ||
+    !bentoViewportEl ||
+    !bentoViewportEl.isConnected ||
+    bentoHovered ||
+    bentoFocusInside ||
+    bentoDragging ||
+    bentoManualPaused ||
+    isAnyOverlayOpen() ||
+    document.visibilityState === "hidden" ||
+    prefersReducedMotion()
+  );
+}
+
+function scheduleBentoAutoAdvance(delayMs = BENTO_DWELL_MS) {
+  clearBentoAutoTimer();
+  if (shouldPauseBentoAuto()) return;
+  bentoAutoTimerId = setTimeout(() => {
+    bentoAutoTimerId = null;
+    if (shouldPauseBentoAuto()) return;
+    goToSlide(bentoActiveIndex + 1, { manual: false, instant: false });
+    scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+  }, delayMs);
+}
+
+function pauseBentoWithGrace(graceMs = BENTO_MANUAL_GRACE_MS) {
+  clearBentoAutoTimer();
+  clearBentoResumeTimer();
+  if (shouldPauseBentoAuto()) return;
+  bentoResumeTimeoutId = setTimeout(() => {
+    bentoResumeTimeoutId = null;
+    if (!shouldPauseBentoAuto()) {
+      scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+    }
+  }, graceMs);
+}
+
+function updateBentoPauseUI() {
+  const pauseBtn = projectsShowcase?.querySelector("[data-bento-pause]");
+  if (!pauseBtn) return;
+  pauseBtn.classList.toggle("is-paused", bentoManualPaused);
+  pauseBtn.setAttribute("aria-pressed", String(bentoManualPaused));
+
+  if (mobilePauseQuery.matches) {
+    pauseBtn.textContent = bentoManualPaused ? "▶ Resume" : "⏸ Pause";
+  } else {
+    pauseBtn.textContent = bentoManualPaused
+      ? "▶ Paused · Click to resume"
+      : "⏸ Auto-advancing · Click to pause";
+  }
+}
+
+function syncBentoIndicators(index, { manual = false, updateCounter = true } = {}) {
+  bentoActiveIndex = index;
+  bentoDots.forEach((dot, i) => {
+    const isCurrent = i === index;
+    dot.classList.toggle("is-active", isCurrent);
+    dot.setAttribute("aria-current", isCurrent ? "true" : "false");
+  });
+  if (updateCounter && bentoCounterEl) {
+    bentoCounterEl.setAttribute(
+      "aria-live",
+      manual || bentoManualPaused ? "polite" : "off"
+    );
+    bentoCounterEl.textContent = `${index + 1} / ${bentoSlideCount}`;
+  }
+}
+
+function flushPendingBentoCounter() {
+  if (bentoProgrammaticTimeoutId) {
+    clearTimeout(bentoProgrammaticTimeoutId);
+    bentoProgrammaticTimeoutId = null;
+  }
+  bentoProgrammaticLock = false;
+  if (bentoPendingCounterTarget) {
+    const { index, manual } = bentoPendingCounterTarget;
+    bentoPendingCounterTarget = null;
+    if (bentoCounterEl) {
+      bentoCounterEl.setAttribute(
+        "aria-live",
+        manual || bentoManualPaused ? "polite" : "off"
+      );
+      bentoCounterEl.textContent = `${index + 1} / ${bentoSlideCount}`;
+    }
+  }
+}
+
+function findNearestSlideIndex() {
+  if (!bentoViewportEl || !bentoSlides.length) return 0;
+  const scrollLeft = bentoViewportEl.scrollLeft;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  for (let i = 0; i < bentoSlides.length; i++) {
+    const dist = Math.abs(bentoSlides[i].offsetLeft - scrollLeft);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
+}
+
+function goToSlide(targetIdx, { manual = false, instant = false } = {}) {
+  if (!bentoViewportEl || !bentoViewportEl.isConnected || bentoSlideCount <= 1) return;
+  const nextIdx = ((targetIdx % bentoSlideCount) + bentoSlideCount) % bentoSlideCount;
+  const targetSlide = bentoSlides[nextIdx];
+  if (!targetSlide) return;
+
+  const targetLeft = targetSlide.offsetLeft;
+  const useInstant = instant || prefersReducedMotion();
+  const alreadySettled = Math.abs(bentoViewportEl.scrollLeft - targetLeft) <= 1.5;
+
+  if (bentoProgrammaticTimeoutId) {
+    clearTimeout(bentoProgrammaticTimeoutId);
+    bentoProgrammaticTimeoutId = null;
+  }
+  bentoPendingCounterTarget = null;
+
+  if (useInstant || alreadySettled) {
+    bentoProgrammaticLock = false;
+    syncBentoIndicators(nextIdx, { manual, updateCounter: true });
+    bentoViewportEl.scrollTo({
+      left: targetLeft,
+      behavior: useInstant ? "instant" : "smooth",
+    });
+  } else {
+    bentoProgrammaticLock = true;
+    syncBentoIndicators(nextIdx, { manual, updateCounter: false });
+    bentoPendingCounterTarget = { index: nextIdx, manual, targetLeft };
+
+    bentoViewportEl.scrollTo({
+      left: targetLeft,
+      behavior: "smooth",
+    });
+
+    bentoProgrammaticTimeoutId = setTimeout(() => {
+      bentoProgrammaticTimeoutId = null;
+      if (
+        bentoViewportEl?.isConnected &&
+        Math.abs(bentoViewportEl.scrollLeft - targetLeft) > 1
+      ) {
+        bentoViewportEl.scrollTo({ left: targetLeft, behavior: "instant" });
+      }
+      flushPendingBentoCounter();
+    }, 950);
+  }
+
+  if (manual) {
+    pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
   }
 }
 
@@ -532,31 +1184,29 @@ function getFilteredProjects() {
   return PROJECTS;
 }
 
-function buildCardHTML(project, { cardIdx = 0, isClone = false } = {}) {
+function buildCardHTML(project, { cardIdx = 0 } = {}) {
   const primaryLink = project.links[0];
   const badgeClass = project.warmBadge ? "project-badge is-warm" : "project-badge";
-  const sizeClass = project.bentoSize === "wide" ? "project-card--wide" : "project-card--compact";
+  const sizeClass =
+    project.bentoSize === "wide" ? "project-card--wide" : "project-card--compact";
 
   const previewMarkup =
     project.preview?.type === "image"
-      ? `<div class="project-preview"><img src="${project.preview.src}" alt="${project.preview.alt}" loading="eager" decoding="async" draggable="false" /></div>`
+      ? `<div class="project-preview"><img src="${project.preview.src}" alt="${escapeAttr(project.preview.alt)}" loading="eager" decoding="async" draggable="false" /></div>`
       : "";
 
   const aiPillMarkup = project.aiPill
     ? `<span class="ai-origin-pill">${project.aiPill}</span>`
     : "";
 
-  const tabIndexAttr = isClone ? `-1` : `0`;
-  const ariaHiddenAttr = isClone ? `aria-hidden="true"` : `role="button" aria-label="Open ${project.title} details"`;
-  const linkTabIndex = isClone ? `tabindex="-1"` : "";
-
   return `
     <article
       class="project-card ${sizeClass}"
       style="--card-idx: ${cardIdx}"
-      data-open-project="${project.id}"
-      tabindex="${tabIndexAttr}"
-      ${ariaHiddenAttr}
+      data-open-project="${escapeAttr(project.id)}"
+      tabindex="0"
+      role="button"
+      aria-label="Open ${escapeAttr(project.title)} details"
     >
       <div>
         ${previewMarkup}
@@ -583,7 +1233,7 @@ function buildCardHTML(project, { cardIdx = 0, isClone = false } = {}) {
       </div>
 
       <div class="project-footer">
-        <a href="${primaryLink.url}" target="_blank" rel="noopener noreferrer" class="text-link" ${linkTabIndex}>
+        <a href="${primaryLink.url}" target="_blank" rel="noopener noreferrer" class="text-link">
           ${primaryLink.label}
         </a>
         <span class="text-link text-link-muted">Inspect role &amp; flow →</span>
@@ -607,257 +1257,558 @@ function updateFilterUI(filteredCount) {
   }
 }
 
-function updatePausePillUI() {
-  const pauseBtn = projectsShowcase?.querySelector("[data-marquee-pause]");
-  if (!pauseBtn) return;
-  pauseBtn.classList.toggle("is-paused", marqueeManualPaused);
-  pauseBtn.setAttribute("aria-pressed", String(marqueeManualPaused));
-  pauseBtn.textContent = marqueeManualPaused
-    ? "▶ Paused — Click to resume auto-scroll (or use ‹ ›)"
-    : "⏸ Auto-scrolling — Click to pause · Drag or use ‹ ›";
+function updateFilterTabs() {
+  if (!mainEl) return;
+  mainEl.querySelectorAll(".filter-tab").forEach((tab) => {
+    const isMatch = tab.getAttribute("data-filter") === activeFilter && !activeSkill;
+    tab.classList.toggle("is-active", isMatch);
+    tab.setAttribute("aria-selected", String(isMatch));
+  });
 }
 
-function startRightToLeftMarquee() {
-  stopMarqueeLoop();
+function initBentoShowcase() {
+  stopBentoShowcase();
+  if (!projectsShowcase) return;
 
-  const shellEl = projectsShowcase?.querySelector(".bento-marquee-shell");
-  const marqueeEl = projectsShowcase?.querySelector(".bento-marquee");
-  const trackEl = projectsShowcase?.querySelector(".bento-marquee__track");
-  const firstGroup = projectsShowcase?.querySelector(".bento-marquee__group");
-  if (!shellEl || !marqueeEl || !trackEl || !firstGroup) return;
+  const stageWrap = projectsShowcase.querySelector(".bento-stage-wrap");
+  const viewport = projectsShowcase.querySelector(".bento-snap-viewport");
+  const slides = Array.from(viewport?.querySelectorAll(":scope > .bento-slide") || []);
+  if (!stageWrap || !viewport || slides.length <= 1) return;
 
-  marqueeAbortController = new AbortController();
-  const { signal } = marqueeAbortController;
+  bentoViewportEl = viewport;
+  bentoSlides = slides;
+  bentoSlideCount = slides.length;
+  bentoActiveIndex = 0;
+  bentoDots = Array.from(projectsShowcase.querySelectorAll(".bento-dot"));
+  bentoCounterEl = projectsShowcase.querySelector(".bento-counter");
 
-  function measure() {
-    marqueeSingleWidth = firstGroup.offsetWidth;
-    wrapMarqueeOffset();
-  }
+  bentoAbortController = new AbortController();
+  const { signal } = bentoAbortController;
 
-  measure();
-  marqueeOffsetX = 0;
-  marqueeCurrentSpeed = marqueeManualPaused ? 0 : 48;
-  marqueeHovered = false;
+  // Hover & focus pause triggers
+  let lastControlPointerDownTs = 0;
 
-  shellEl.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "touch") marqueeHovered = true;
-  });
-  shellEl.addEventListener("pointerleave", () => {
-    marqueeHovered = false;
-  });
-  shellEl.addEventListener("focusin", () => {
-    marqueeHovered = true;
-  });
-  shellEl.addEventListener("focusout", (e) => {
-    if (!shellEl.contains(e.relatedTarget)) {
-      marqueeHovered = false;
-    }
-  });
-
-  // Left & Right cycle buttons
-  shellEl.querySelectorAll("[data-marquee-step]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const dir = btn.getAttribute("data-marquee-step");
-      stepMarqueeBy(dir === "prev" ? "prev" : "next");
-    });
-  });
-
-  // Click-to-lock-pause button
-  const pauseBtn = projectsShowcase?.querySelector("[data-marquee-pause]");
-  pauseBtn?.addEventListener("click", () => {
-    marqueeManualPaused = !marqueeManualPaused;
-    updatePausePillUI();
-  });
-
-  // Horizontal trackpad wheel scrolling
-  marqueeEl.addEventListener(
-    "wheel",
+  projectsShowcase.addEventListener(
+    "pointerdown",
     (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && marqueeSingleWidth > 0) {
-        e.preventDefault();
-        marqueeOffsetX -= e.deltaX;
-        wrapMarqueeOffset();
-        trackEl.style.transform = `translate3d(${marqueeOffsetX.toFixed(2)}px, 0, 0)`;
+      if (
+        e.target instanceof Element &&
+        e.target.closest("[data-bento-prev], [data-bento-next], [data-bento-pause], .bento-dot")
+      ) {
+        lastControlPointerDownTs = performance.now();
       }
     },
-    { passive: false }
+    { signal }
   );
 
-  // Pointer drag / touch swipe scrubbing
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragLastX = 0;
-  let dragMoved = 0;
+  stageWrap.addEventListener(
+    "pointerenter",
+    (e) => {
+      if (e.pointerType !== "touch") {
+        bentoHovered = true;
+        clearBentoAutoTimer();
+      }
+    },
+    { signal }
+  );
 
-  marqueeEl.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || (e.target instanceof Element && e.target.closest("a, button"))) return;
-    isDragging = true;
-    dragStartX = e.clientX;
-    dragLastX = e.clientX;
-    dragMoved = 0;
-    marqueePendingShift = 0;
-    marqueeEl.classList.add("is-dragging");
+  stageWrap.addEventListener(
+    "pointerleave",
+    () => {
+      bentoHovered = false;
+      if (!shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+        scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+      }
+    },
+    { signal }
+  );
+
+  projectsShowcase.addEventListener(
+    "focusin",
+    (e) => {
+      const fromControlClick =
+        performance.now() - lastControlPointerDownTs < 150 &&
+        e.target instanceof Element &&
+        Boolean(
+          e.target.closest("[data-bento-prev], [data-bento-next], [data-bento-pause], .bento-dot")
+        );
+      if (fromControlClick) return;
+      bentoFocusInside = true;
+      clearBentoAutoTimer();
+    },
+    { signal }
+  );
+
+  projectsShowcase.addEventListener(
+    "focusout",
+    (e) => {
+      if (!projectsShowcase.contains(e.relatedTarget)) {
+        bentoFocusInside = false;
+        if (!shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+          scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+        }
+      }
+    },
+    { signal }
+  );
+
+  // Prev / Next buttons (desktop flanking + mobile controls row)
+  projectsShowcase.querySelectorAll("[data-bento-prev]").forEach((btn) => {
+    btn.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation();
+        goToSlide(bentoActiveIndex - 1, { manual: true });
+      },
+      { signal }
+    );
   });
+
+  projectsShowcase.querySelectorAll("[data-bento-next]").forEach((btn) => {
+    btn.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation();
+        goToSlide(bentoActiveIndex + 1, { manual: true });
+      },
+      { signal }
+    );
+  });
+
+  // Pagination dots
+  bentoDots.forEach((dot) => {
+    dot.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation();
+        const idx = Number(dot.getAttribute("data-slide-index") || 0);
+        goToSlide(idx, { manual: true });
+      },
+      { signal }
+    );
+  });
+
+  // Pause / Resume pill
+  const pauseBtn = projectsShowcase.querySelector("[data-bento-pause]");
+  pauseBtn?.addEventListener(
+    "click",
+    (e) => {
+      e.stopPropagation();
+      bentoManualPaused = !bentoManualPaused;
+      updateBentoPauseUI();
+      if (bentoManualPaused) {
+        clearBentoAutoTimer();
+        clearBentoResumeTimer();
+      } else {
+        bentoFocusInside = false;
+        scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+      }
+    },
+    { signal }
+  );
+
+  // Native touch swipe pause & grace resume (never preventDefault)
+  viewport.addEventListener(
+    "touchstart",
+    () => {
+      bentoDragging = true;
+      clearBentoAutoTimer();
+    },
+    { passive: true, signal }
+  );
+
+  const onTouchRelease = () => {
+    bentoDragging = false;
+    pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
+  };
+  viewport.addEventListener("touchend", onTouchRelease, { passive: true, signal });
+  viewport.addEventListener("touchcancel", onTouchRelease, { passive: true, signal });
+
+  // Prevent browser ghost-dragging images or links inside the viewport
+  viewport.addEventListener("dragstart", (e) => e.preventDefault(), { signal });
+
+  // Suppress accidental clicks right after a mouse drag
+  viewport.addEventListener(
+    "click",
+    (e) => {
+      if (performance.now() < suppressCardClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    { capture: true, signal }
+  );
+
+  // Desktop mouse drag scrubbing (strictly mouse primary button only)
+  let isMouseDown = false;
+  let hasDragged = false;
+  let dragStartX = 0;
+  let dragStartScrollLeft = 0;
+  let dragStartIndex = 0;
+
+  viewport.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.target instanceof Element && e.target.closest("a, button")) return;
+      isMouseDown = true;
+      hasDragged = false;
+      dragStartX = e.clientX;
+      dragStartScrollLeft = viewport.scrollLeft;
+      dragStartIndex = bentoActiveIndex;
+      clearBentoAutoTimer();
+    },
+    { signal }
+  );
 
   window.addEventListener(
     "pointermove",
     (e) => {
-      if (!isDragging || marqueeSingleWidth <= 0) return;
-      const dx = e.clientX - dragLastX;
-      dragLastX = e.clientX;
-      dragMoved = Math.max(dragMoved, Math.abs(e.clientX - dragStartX));
-      if (dragMoved > 6) {
-        marqueeOffsetX += dx;
-        wrapMarqueeOffset();
-        trackEl.style.transform = `translate3d(${marqueeOffsetX.toFixed(2)}px, 0, 0)`;
+      if (!isMouseDown) return;
+      const dx = e.clientX - dragStartX;
+      if (!hasDragged && Math.abs(dx) > 6) {
+        hasDragged = true;
+        bentoDragging = true;
+        viewport.classList.add("is-dragging");
+        window.getSelection?.()?.removeAllRanges?.();
+      }
+      if (hasDragged) {
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        viewport.scrollLeft = Math.max(
+          0,
+          Math.min(maxScroll, dragStartScrollLeft - dx)
+        );
       }
     },
     { passive: true, signal }
   );
 
-  function endDrag() {
-    if (!isDragging) return;
-    isDragging = false;
-    marqueeEl.classList.remove("is-dragging");
-    if (dragMoved > 6) {
-      suppressCardClickUntil = performance.now() + 180;
-      if (!marqueeHovered) {
-        marqueeTouchHoldUntil = performance.now() + 3000;
+  function finishMouseDrag(e) {
+    if (!isMouseDown) return;
+    isMouseDown = false;
+
+    if (!hasDragged) {
+      if (!shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+        scheduleBentoAutoAdvance(BENTO_DWELL_MS);
       }
+      return;
     }
+
+    hasDragged = false;
+    bentoDragging = false;
+    viewport.classList.remove("is-dragging");
+    suppressCardClickUntil = performance.now() + 280;
+
+    const totalDx = (typeof e.clientX === "number" ? e.clientX : dragStartX) - dragStartX;
+    const slideWidth = Math.max(1, viewport.clientWidth);
+    let targetIdx = findNearestSlideIndex();
+
+    if (targetIdx === dragStartIndex && Math.abs(totalDx) > slideWidth * 0.25) {
+      targetIdx = Math.max(
+        0,
+        Math.min(bentoSlideCount - 1, dragStartIndex + (totalDx < 0 ? 1 : -1))
+      );
+    }
+
+    goToSlide(targetIdx, { manual: true, instant: false });
   }
 
-  window.addEventListener("pointerup", endDrag, { signal });
-  window.addEventListener("pointercancel", endDrag, { signal });
+  window.addEventListener("pointerup", finishMouseDrag, { signal });
+  window.addEventListener("pointercancel", finishMouseDrag, { signal });
 
-  marqueeEl.querySelectorAll("img").forEach((img) => {
-    if (!img.complete) {
-      img.addEventListener("load", measure, { once: true });
-    }
-  });
-
-  function step(ts) {
-    if (!marqueeLastTs) marqueeLastTs = ts;
-    const dt = Math.min(0.05, (ts - marqueeLastTs) / 1000);
-    marqueeLastTs = ts;
-
-    if (marqueeSingleWidth <= 0) measure();
-
-    const overlayOpen =
-      (projectDrawer && !projectDrawer.hidden) ||
-      (resumeModal && !resumeModal.hidden);
-
-    const shouldPauseAuto =
-      marqueeHovered ||
-      marqueeManualPaused ||
-      isDragging ||
-      overlayOpen ||
-      ts < marqueeTouchHoldUntil;
-
-    const targetSpeed = shouldPauseAuto ? 0 : 48;
-    marqueeCurrentSpeed += (targetSpeed - marqueeCurrentSpeed) * 0.09;
-
-    let moved = false;
-
-    if (marqueeSingleWidth > 0 && marqueeCurrentSpeed > 0.05 && !isDragging) {
-      // Negative delta moves cards smoothly from RIGHT to LEFT
-      marqueeOffsetX -= marqueeCurrentSpeed * dt;
-      moved = true;
-    }
-
-    if (Math.abs(marqueePendingShift) > 0.4) {
-      const stepChunk = marqueePendingShift * Math.min(1, dt * 11);
-      marqueeOffsetX += stepChunk;
-      marqueePendingShift -= stepChunk;
-      moved = true;
-    } else if (marqueePendingShift !== 0) {
-      marqueeOffsetX += marqueePendingShift;
-      marqueePendingShift = 0;
-      moved = true;
-    }
-
-    if (moved && marqueeSingleWidth > 0) {
-      wrapMarqueeOffset();
-      trackEl.style.transform = `translate3d(${marqueeOffsetX.toFixed(2)}px, 0, 0)`;
-    }
-
-    marqueeRafId = requestAnimationFrame(step);
+  // Active slide sync: IntersectionObserver + scrollend + debounced scroll fallback
+  if (typeof IntersectionObserver === "function") {
+    bentoSlideObserver = new IntersectionObserver(
+      (entries) => {
+        if (bentoProgrammaticLock || bentoDragging) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            const idx = Number(entry.target.getAttribute("data-slide-index"));
+            if (!Number.isNaN(idx) && idx !== bentoActiveIndex) {
+              syncBentoIndicators(idx, { manual: true });
+              pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
+            }
+          }
+        }
+      },
+      { root: viewport, threshold: 0.6 }
+    );
+    slides.forEach((slide) => bentoSlideObserver.observe(slide));
   }
 
-  trackEl.style.transform = `translate3d(0px, 0, 0)`;
-  updatePausePillUI();
-  marqueeRafId = requestAnimationFrame(step);
+  viewport.addEventListener(
+    "scrollend",
+    () => {
+      if (bentoProgrammaticLock) {
+        if (
+          bentoPendingCounterTarget &&
+          Math.abs(viewport.scrollLeft - bentoPendingCounterTarget.targetLeft) > 0.5
+        ) {
+          viewport.scrollLeft = bentoPendingCounterTarget.targetLeft;
+        }
+        flushPendingBentoCounter();
+        return;
+      }
+      if (!bentoDragging) {
+        const nearest = findNearestSlideIndex();
+        if (nearest !== bentoActiveIndex) {
+          syncBentoIndicators(nearest, { manual: true });
+          pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
+        }
+      }
+    },
+    { signal }
+  );
+
+  viewport.addEventListener(
+    "scroll",
+    () => {
+      if (bentoProgrammaticLock) {
+        if (
+          bentoPendingCounterTarget &&
+          Math.abs(viewport.scrollLeft - bentoPendingCounterTarget.targetLeft) <= 1
+        ) {
+          flushPendingBentoCounter();
+        }
+        return;
+      }
+      if (bentoDragging) return;
+      if (bentoScrollDebounceId) clearTimeout(bentoScrollDebounceId);
+      bentoScrollDebounceId = setTimeout(() => {
+        bentoScrollDebounceId = null;
+        if (bentoProgrammaticLock || bentoDragging) return;
+        const nearest = findNearestSlideIndex();
+        if (nearest !== bentoActiveIndex) {
+          syncBentoIndicators(nearest, { manual: true });
+          pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
+        }
+      }, 150);
+    },
+    { passive: true, signal }
+  );
+
+  mobilePauseQuery.addEventListener?.("change", updateBentoPauseUI, { signal });
+
+  // Instant re-centering and responsive Pause label sync on resize / orientation change
+  window.addEventListener(
+    "resize",
+    () => {
+      updateBentoPauseUI();
+      if (!bentoViewportEl || !bentoViewportEl.isConnected) return;
+      const activeSlide = bentoSlides[bentoActiveIndex];
+      if (activeSlide) {
+        bentoViewportEl.scrollTo({ left: activeSlide.offsetLeft, behavior: "instant" });
+      }
+    },
+    { passive: true, signal }
+  );
+
+  // Pause when browser tab becomes hidden, resume cleanly when visible
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.visibilityState === "hidden") {
+        clearBentoAutoTimer();
+      } else if (!shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+        scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+      }
+    },
+    { signal }
+  );
+
+  // Initialize starting position, indicators, pause UI, and auto-advance dwell
+  viewport.scrollTo({ left: 0, behavior: "instant" });
+  syncBentoIndicators(0, { manual: false });
+  updateBentoPauseUI();
+  scheduleBentoAutoAdvance(BENTO_DWELL_MS);
 }
-
-window.addEventListener("resize", () => {
-  const firstGroup = projectsShowcase?.querySelector(".bento-marquee__group");
-  if (firstGroup) {
-    marqueeSingleWidth = firstGroup.offsetWidth;
-    wrapMarqueeOffset();
-  }
-});
 
 function renderProjects() {
   if (!projectsShowcase) return;
-  stopMarqueeLoop();
+  stopBentoShowcase();
 
   const filtered = getFilteredProjects();
   updateFilterUI(filtered.length);
 
-  if (filtered.length === 1) {
+  if (filtered.length === 0) {
     projectsShowcase.innerHTML = `
-      <div class="single-project-wrap">
-        ${buildCardHTML(filtered[0], { cardIdx: 0, isClone: false })}
+      <div class="bento-stage-wrap is-single-project">
+        <div class="not-found-card" style="width: 100%;">
+          <p class="not-found-desc" style="margin-top: 0;">No projects matched that filter.</p>
+          <button type="button" class="btn btn-outline" data-reset-work-filter>Show all projects</button>
+        </div>
       </div>
     `;
+    projectsShowcase
+      .querySelector("[data-reset-work-filter]")
+      ?.addEventListener("click", resetWorkFilters);
+    lenisInstance?.resize();
     return;
   }
 
-  const primaryCards = filtered
-    .map((project, idx) => buildCardHTML(project, { cardIdx: idx, isClone: false }))
-    .join("");
-  const cloneCards = filtered
-    .map((project, idx) => buildCardHTML(project, { cardIdx: idx, isClone: true }))
-    .join("");
-
-  const extraCloneGroup =
-    filtered.length < 4
-      ? `<div class="bento-marquee__group" aria-hidden="true">${cloneCards}</div>`
-      : "";
-
-  projectsShowcase.innerHTML = `
-    <div class="bento-marquee-shell">
-      <button type="button" class="marquee-nav-btn marquee-nav-btn--prev" data-marquee-step="prev" aria-label="Scroll to previous project" title="Previous project (←)">‹</button>
-      <div class="bento-marquee" aria-label="Auto-scrolling selected projects showcase">
-        <div class="bento-marquee__track">
-          <div class="bento-marquee__group">${primaryCards}</div>
-          <div class="bento-marquee__group" aria-hidden="true">${cloneCards}</div>
-          ${extraCloneGroup}
+  if (filtered.length === 1) {
+    projectsShowcase.innerHTML = `
+      <div class="bento-stage-wrap is-single-project">
+        <div class="bento-snap-viewport" role="region" aria-label="Selected project">
+          <div class="bento-slide" data-slide-index="0">
+            ${buildCardHTML(filtered[0], { cardIdx: 0 })}
+          </div>
         </div>
       </div>
-      <button type="button" class="marquee-nav-btn marquee-nav-btn--next" data-marquee-step="next" aria-label="Scroll to next project" title="Next project (→)">›</button>
+    `;
+    lenisInstance?.resize();
+    return;
+  }
+
+  const slidesMarkup = filtered
+    .map(
+      (project, idx) => `
+        <div class="bento-slide" data-slide-index="${idx}">
+          ${buildCardHTML(project, { cardIdx: idx })}
+        </div>
+      `
+    )
+    .join("");
+
+  const dotsMarkup = filtered
+    .map(
+      (project, idx) => `
+        <button
+          type="button"
+          class="bento-dot ${idx === 0 ? "is-active" : ""}"
+          data-slide-index="${idx}"
+          aria-label="Show project ${idx + 1} of ${filtered.length}: ${escapeAttr(project.title)}"
+          aria-current="${idx === 0 ? "true" : "false"}"
+        ><span class="bento-dot__pill" aria-hidden="true"></span></button>
+      `
+    )
+    .join("");
+
+  projectsShowcase.innerHTML = `
+    <div class="bento-stage-wrap">
+      <button type="button" class="bento-nav-btn bento-nav-btn--prev" data-bento-prev aria-label="Previous project" title="Previous project (←)">‹</button>
+      <div class="bento-snap-viewport" role="region" aria-roledescription="carousel" aria-label="Selected projects">
+        ${slidesMarkup}
+      </div>
+      <button type="button" class="bento-nav-btn bento-nav-btn--next" data-bento-next aria-label="Next project" title="Next project (→)">›</button>
+    </div>
+    <div class="bento-pagination">
+      <div class="bento-dots" role="group" aria-label="Project slides">
+        ${dotsMarkup}
+      </div>
+      <span class="bento-counter" aria-live="off">1 / ${filtered.length}</span>
     </div>
     <div class="marquee-controls-row">
-      <button type="button" class="marquee-pause-pill" data-marquee-pause aria-pressed="false">
-        ⏸ Auto-scrolling — Click to pause · Drag or use ‹ ›
-      </button>
+      <button type="button" class="bento-mobile-nav-btn" data-bento-prev aria-label="Previous project" title="Previous project (←)">‹</button>
+      <button type="button" class="marquee-pause-pill" data-bento-pause aria-pressed="false"></button>
+      <button type="button" class="bento-mobile-nav-btn" data-bento-next aria-label="Next project" title="Next project (→)">›</button>
     </div>
   `;
 
-  startRightToLeftMarquee();
+  initBentoShowcase();
+  lenisInstance?.resize();
 }
 
-function resetAllFilters() {
+function stripWorkQueryParams() {
+  if (window.location.search) {
+    try {
+      history.replaceState(safeHistoryState(), "", window.location.pathname + window.location.hash);
+    } catch {}
+    currentSearch = "";
+  }
+}
+
+function resetWorkFilters() {
   activeFilter = "all";
   activeSkill = null;
-  if (skillStatus) skillStatus.textContent = "All skills";
+  stripWorkQueryParams();
   updateFilterTabs();
-  renderSkills();
   renderProjects();
 }
 
-function renderSkills() {
+function syncWorkStateFromUrl(url) {
+  const params = url.searchParams;
+  const skillParam = params.get("skill");
+  const catParam = params.get("category");
+
+  activeSkill = skillParam && skillParam.trim() ? skillParam.trim() : null;
+  activeFilter =
+    !activeSkill &&
+    catParam &&
+    ["all", "web", "hardware", "ai"].includes(catParam.toLowerCase())
+      ? catParam.toLowerCase()
+      : "all";
+
+  updateFilterTabs();
+  renderProjects();
+}
+
+/* ==========================================================================
+   7. Page Lifecycle: unmountPage() & mountPage(pageId, url)
+   ========================================================================== */
+
+function unmountPage() {
+  closeOverlays({ restoreFocus: false, updateHistory: false });
+  stopBentoShowcase();
+
+  if (pageAbortController) {
+    pageAbortController.abort();
+    pageAbortController = null;
+  }
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+
+  projectsShowcase = null;
+  activeFilterBar = null;
+  activeFilterText = null;
+  clearFilterBtn = null;
+  skillsGrid = null;
+  skillStatus = null;
+  ledgerWrap = null;
+  ledgerRailFill = null;
+}
+
+function mountWorkPage(url) {
+  if (!mainEl) return;
+  const { signal } = pageAbortController;
+
+  projectsShowcase = mainEl.querySelector("#projects-showcase");
+  activeFilterBar = mainEl.querySelector("#active-filter-bar");
+  activeFilterText = mainEl.querySelector("#active-filter-text");
+  clearFilterBtn = mainEl.querySelector("#clear-filter-btn");
+  ledgerWrap = mainEl.querySelector("#ledger-wrap");
+  ledgerRailFill = mainEl.querySelector("#ledger-rail-fill");
+
+  bentoManualPaused = false;
+
+  mainEl.querySelectorAll(".filter-tab").forEach((tab) => {
+    tab.addEventListener(
+      "click",
+      () => {
+        activeFilter = tab.getAttribute("data-filter") || "all";
+        activeSkill = null;
+        stripWorkQueryParams();
+        updateFilterTabs();
+        renderProjects();
+      },
+      { signal }
+    );
+  });
+
+  clearFilterBtn?.addEventListener("click", resetWorkFilters, { signal });
+
+  syncWorkStateFromUrl(url);
+}
+
+function mountAboutPage() {
+  if (!mainEl) return;
+  const { signal } = pageAbortController;
+
+  skillsGrid = mainEl.querySelector("#skills-grid");
+  skillStatus = mainEl.querySelector("#skill-status");
+
   if (!skillsGrid) return;
 
   skillsGrid.innerHTML = SKILL_GROUPS.map(
@@ -868,7 +1819,7 @@ function renderSkills() {
           ${group.skills
             .map(
               (skill) => `
-                <button type="button" class="skill-pill ${activeSkill === skill ? "is-active" : ""}" data-skill="${skill}" aria-pressed="${activeSkill === skill}">
+                <button type="button" class="skill-pill" data-skill="${escapeAttr(skill)}">
                   ${skill}
                 </button>
               `
@@ -879,92 +1830,501 @@ function renderSkills() {
     `
   ).join("");
 
-  skillsGrid.querySelectorAll("[data-skill]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+  if (skillStatus) {
+    skillStatus.textContent = "All skills";
+  }
+
+  skillsGrid.addEventListener(
+    "click",
+    (e) => {
+      const btn = e.target instanceof Element ? e.target.closest("[data-skill]") : null;
+      if (!btn) return;
       const skill = btn.getAttribute("data-skill");
-      activeSkill = activeSkill === skill ? null : skill;
+      if (!skill) return;
+      navigateTo(`./work.html?skill=${encodeURIComponent(skill)}`);
+    },
+    { signal }
+  );
 
-      if (activeSkill) {
-        activeFilter = "all";
-        updateFilterTabs();
-        const matches = getFilteredProjects();
-        if (skillStatus) {
-          skillStatus.innerHTML = `${activeSkill} (${matches.length}) <button type="button" class="skill-clear-inline" data-clear-skill>Clear ×</button>`;
-          skillStatus.querySelector("[data-clear-skill]")?.addEventListener("click", resetAllFilters);
-        }
-        renderSkills();
-        renderProjects();
-        document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        if (skillStatus) skillStatus.textContent = "All skills";
-        renderSkills();
-        renderProjects();
-      }
-    });
+  // Warm the work.html cache when user hovers or focuses skills
+  skillsGrid.addEventListener("pointerover", () => prefetchUrl("./work.html"), {
+    once: true,
+    passive: true,
+    signal,
+  });
+  skillsGrid.addEventListener("focusin", () => prefetchUrl("./work.html"), {
+    once: true,
+    signal,
   });
 }
 
-function updateFilterTabs() {
-  document.querySelectorAll(".filter-tab").forEach((tab) => {
-    const isMatch = tab.getAttribute("data-filter") === activeFilter && !activeSkill;
-    tab.classList.toggle("is-active", isMatch);
-    tab.setAttribute("aria-selected", String(isMatch));
-  });
+function mountPage(pageId, url) {
+  pageAbortController = new AbortController();
+
+  if (pageId === "work") {
+    mountWorkPage(url);
+  } else if (pageId === "about") {
+    mountAboutPage();
+  }
+
+  initReveals();
+  onScroll();
+  lenisInstance?.resize();
 }
-
-document.querySelectorAll(".filter-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    activeFilter = tab.getAttribute("data-filter") || "all";
-    activeSkill = null;
-    if (skillStatus) skillStatus.textContent = "All skills";
-    updateFilterTabs();
-    renderSkills();
-    renderProjects();
-  });
-});
-
-clearFilterBtn?.addEventListener("click", resetAllFilters);
 
 /* ==========================================================================
-   2. Cursor-Tracked Specular Glass Spotlight
+   8. Progressive-Enhancement Seamless <main> Swap Router
    ========================================================================== */
 
+const pageCache = new Map();
+const inFlightPrefetches = new Set();
+let navAbortController = null;
+let navToken = 0;
+let settleTimerId = null;
+
+function seedInitialPageCache() {
+  if (!mainEl || !currentPageId || currentPageId === "404") return;
+  const descEl = document.querySelector('meta[name="description"]');
+  pageCache.set(currentPageId, {
+    pageId: currentPageId,
+    html: mainEl.innerHTML,
+    title: document.title,
+    description: descEl?.getAttribute("content") || "",
+  });
+}
+
+async function fetchPageDocument(url, signal) {
+  const fetchTarget = `${url.origin}${url.pathname}`;
+  const response = await fetch(fetchTarget, {
+    credentials: "same-origin",
+    headers: { Accept: "text/html" },
+    signal,
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} fetching ${fetchTarget}`);
+  }
+  const text = await response.text();
+  const parsed = new DOMParser().parseFromString(text, "text/html");
+  const parsedMain = parsed.getElementById("main-content");
+  if (!parsedMain) {
+    throw new Error(`Missing #main-content in ${fetchTarget}`);
+  }
+  const pageId =
+    parsedMain.getAttribute("data-page") || getPageIdForPathname(url.pathname);
+  if (!pageId) {
+    throw new Error(`Unrecognized pageId for ${fetchTarget}`);
+  }
+  const payload = {
+    pageId,
+    html: parsedMain.innerHTML,
+    title: parsed.title || document.title,
+    description:
+      parsed.querySelector('meta[name="description"]')?.getAttribute("content") || "",
+  };
+  if (pageId !== "404") {
+    pageCache.set(pageId, payload);
+  }
+  return payload;
+}
+
+function prefetchUrl(rawHref) {
+  if (window.location.protocol === "file:") return;
+  if (navigator.connection?.saveData) return;
+  let url;
+  try {
+    url = new URL(rawHref, window.location.href);
+  } catch {
+    return;
+  }
+  if (url.origin !== window.location.origin) return;
+  if (url.pathname.startsWith("/assets/")) return;
+
+  const pageId = getPageIdForPathname(url.pathname);
+  if (!pageId || pageCache.has(pageId) || inFlightPrefetches.has(pageId)) return;
+
+  inFlightPrefetches.add(pageId);
+  fetchPageDocument(url)
+    .catch(() => {})
+    .finally(() => {
+      inFlightPrefetches.delete(pageId);
+    });
+}
+
+// Prefetch canonical internal links on pointer hover or keyboard focus
 document.addEventListener(
-  "pointermove",
+  "pointerover",
   (e) => {
-    const target = e.target instanceof Element ? e.target.closest(".project-card, .glass-spotlight") : null;
-    if (!target) return;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-    target.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+    const anchor = e.target instanceof Element ? e.target.closest("a[href]") : null;
+    if (!anchor || anchor.hasAttribute("download") || anchor.target === "_blank") return;
+    prefetchUrl(anchor.href);
   },
   { passive: true }
 );
 
+document.addEventListener("focusin", (e) => {
+  const anchor = e.target instanceof Element ? e.target.closest("a[href]") : null;
+  if (!anchor || anchor.hasAttribute("download") || anchor.target === "_blank") return;
+  prefetchUrl(anchor.href);
+});
+
+async function navigateTo(
+  rawTarget,
+  { replaceHistory = false, isPopState = false, restoreScrollY = null, instant = false } = {}
+) {
+  let targetUrl;
+  try {
+    targetUrl = new URL(rawTarget, window.location.href);
+  } catch {
+    return;
+  }
+
+  // Fallback natively on file:// or non-canonical URLs
+  if (window.location.protocol === "file:") {
+    if (!isPopState) {
+      if (replaceHistory) window.location.replace(targetUrl.href);
+      else window.location.href = targetUrl.href;
+    }
+    return;
+  }
+
+  let targetPageId = getPageIdForPathname(targetUrl.pathname);
+
+  // Resolve legacy single-page hashes targeting home
+  if (targetPageId === "home" && targetUrl.hash) {
+    const legacyTarget = LEGACY_HASH_REDIRECTS[targetUrl.hash.toLowerCase()];
+    if (legacyTarget) {
+      targetUrl = new URL(legacyTarget, window.location.href);
+      targetPageId = getPageIdForPathname(targetUrl.pathname);
+    }
+  } else if (targetUrl.hash.toLowerCase() === "#resume" && targetPageId !== "resume") {
+    targetUrl = new URL("./resume.html", window.location.href);
+    targetPageId = "resume";
+  }
+
+  if (!targetPageId || !mainEl) {
+    if (!isPopState) {
+      window.location.href = targetUrl.href;
+    }
+    return;
+  }
+
+  // Same-page handling without redundant <main> unmount/fade
+  if (targetPageId === currentPageId) {
+    if (targetUrl.search === currentSearch) {
+      if (!targetUrl.hash.startsWith("#project=")) {
+        closeOverlays({ restoreFocus: false, updateHistory: false });
+      }
+      if (!isPopState && targetUrl.href !== window.location.href) {
+        try {
+          const state = safeHistoryState();
+          if (replaceHistory) history.replaceState(state, "", targetUrl.href);
+          else history.pushState(state, "", targetUrl.href);
+        } catch {}
+      }
+      if (targetUrl.hash.startsWith("#project=")) {
+        syncFromLocationHash();
+      } else if (targetUrl.hash) {
+        scrollToHashTarget(targetUrl.hash, { instant });
+      } else if (typeof restoreScrollY === "number") {
+        if (lenisInstance) lenisInstance.scrollTo(restoreScrollY, { immediate: true });
+        else window.scrollTo({ top: restoreScrollY, left: 0, behavior: "instant" });
+      } else {
+        if (lenisInstance) lenisInstance.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+      return;
+    }
+
+    // Same page with different search query (e.g., work.html?skill=Java -> work.html)
+    if (!isPopState) {
+      try {
+        history.replaceState(safeHistoryState(), "", window.location.href);
+        const nextState = { pageId: targetPageId, scrollY: 0 };
+        if (replaceHistory) history.replaceState(nextState, "", targetUrl.href);
+        else history.pushState(nextState, "", targetUrl.href);
+      } catch {}
+    }
+    currentSearch = targetUrl.search;
+    closeOverlays({ restoreFocus: false, updateHistory: false });
+    if (targetPageId === "work") {
+      syncWorkStateFromUrl(targetUrl);
+    }
+    if (typeof restoreScrollY === "number") {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(restoreScrollY, { immediate: true });
+        lenisInstance.resize();
+      } else {
+        window.scrollTo({ top: restoreScrollY, left: 0, behavior: "instant" });
+      }
+    } else if (targetUrl.hash && !targetUrl.hash.startsWith("#project=")) {
+      scrollToHashTarget(targetUrl.hash, { instant });
+    } else {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(0, { immediate: true });
+        lenisInstance.resize();
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    }
+    onScroll();
+    return;
+  }
+
+  // Full seamless <main> swap pipeline
+  navToken += 1;
+  const myToken = navToken;
+
+  if (navAbortController) {
+    navAbortController.abort();
+  }
+  navAbortController = new AbortController();
+  const { signal } = navAbortController;
+
+  const cached = pageCache.get(targetPageId);
+  const fetchPromise = cached
+    ? Promise.resolve(cached)
+    : fetchPageDocument(targetUrl, signal);
+
+  const skipAnimation = prefersReducedMotion() || instant;
+  if (settleTimerId) {
+    clearTimeout(settleTimerId);
+    settleTimerId = null;
+  }
+
+  let exitPromise = Promise.resolve();
+  if (!skipAnimation) {
+    mainEl.classList.remove("is-entering", "is-settling");
+    mainEl.classList.add("is-leaving");
+    exitPromise = new Promise((resolve) => setTimeout(resolve, 110));
+  }
+
+  let payload;
+  try {
+    [payload] = await Promise.all([fetchPromise, exitPromise]);
+  } catch (err) {
+    if (err?.name === "AbortError" || myToken !== navToken) return;
+    mainEl.classList.remove("is-leaving", "is-entering", "is-settling");
+    window.location.href = targetUrl.href;
+    return;
+  }
+
+  if (myToken !== navToken) return;
+
+  // Update URL & history state BEFORE innerHTML swap so relative ./assets/...
+  // inside swapped HTML resolve cleanly even when recovering from nested /foo/bar 404.
+  if (!isPopState) {
+    try {
+      history.replaceState(
+        safeHistoryState({ pageId: currentPageId, scrollY: window.scrollY }),
+        "",
+        window.location.href
+      );
+      const nextState = { pageId: targetPageId, scrollY: 0 };
+      if (replaceHistory) {
+        history.replaceState(nextState, "", targetUrl.href);
+      } else {
+        history.pushState(nextState, "", targetUrl.href);
+      }
+    } catch {}
+  }
+
+  // Teardown outgoing page cleanly
+  unmountPage();
+
+  // Swap <main> content & sync page metadata + dock state
+  mainEl.innerHTML = payload.html;
+  mainEl.setAttribute("data-page", targetPageId);
+  document.body.setAttribute("data-active-page", targetPageId);
+  currentPageId = targetPageId;
+  currentSearch = targetUrl.search;
+
+  document.title = payload.title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && payload.description) {
+    metaDesc.setAttribute("content", payload.description);
+  }
+
+  setActiveDockRoute(targetPageId, { instant: skipAnimation });
+
+  // Mount incoming page widgets BEFORE scroll measurement
+  mountPage(targetPageId, targetUrl);
+
+  // Scroll positioning
+  if (typeof restoreScrollY === "number") {
+    if (lenisInstance) {
+      lenisInstance.scrollTo(restoreScrollY, { immediate: true });
+      lenisInstance.resize();
+    } else {
+      window.scrollTo({ top: restoreScrollY, left: 0, behavior: "instant" });
+    }
+  } else if (targetUrl.hash && !targetUrl.hash.startsWith("#project=")) {
+    const scrolled = scrollToHashTarget(targetUrl.hash, { instant: true });
+    if (!scrolled) {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(0, { immediate: true });
+        lenisInstance.resize();
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    }
+  } else {
+    if (lenisInstance) {
+      lenisInstance.scrollTo(0, { immediate: true });
+      lenisInstance.resize();
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }
+
+  onScroll();
+
+  // Entrance transition that strictly removes .is-settling afterward
+  // so settled #main-content has transform: none; filter: none; overflow: visible;
+  if (skipAnimation) {
+    mainEl.classList.remove("is-leaving", "is-entering", "is-settling");
+  } else {
+    mainEl.classList.remove("is-leaving", "is-settling");
+    mainEl.classList.add("is-entering");
+    void mainEl.offsetHeight;
+
+    requestAnimationFrame(() => {
+      if (myToken !== navToken) return;
+      mainEl.classList.add("is-settling");
+      mainEl.classList.remove("is-entering");
+
+      const finishSettle = () => {
+        if (myToken !== navToken) return;
+        if (settleTimerId) {
+          clearTimeout(settleTimerId);
+          settleTimerId = null;
+        }
+        mainEl.classList.remove("is-settling", "is-entering", "is-leaving");
+      };
+
+      const onTransitionEnd = (e) => {
+        if (e.target === mainEl) {
+          mainEl.removeEventListener("transitionend", onTransitionEnd);
+          finishSettle();
+        }
+      };
+
+      mainEl.addEventListener("transitionend", onTransitionEnd);
+      settleTimerId = setTimeout(() => {
+        mainEl.removeEventListener("transitionend", onTransitionEnd);
+        finishSettle();
+      }, 270);
+    });
+  }
+
+  // Focus & announce route change for assistive tech
+  mainEl.focus({ preventScroll: true });
+  if (routeAnnouncer) {
+    routeAnnouncer.textContent = "";
+    requestAnimationFrame(() => {
+      if (routeAnnouncer) routeAnnouncer.textContent = payload.title;
+    });
+  }
+
+  if (targetUrl.hash.startsWith("#project=")) {
+    syncFromLocationHash();
+  }
+}
+
+function checkLegacyHashRedirect({ instant = false } = {}) {
+  const hashKey = window.location.hash.toLowerCase();
+  if (!hashKey) return false;
+
+  if (currentPageId === "home" && LEGACY_HASH_REDIRECTS[hashKey]) {
+    navigateTo(LEGACY_HASH_REDIRECTS[hashKey], { replaceHistory: true, instant });
+    return true;
+  }
+
+  if (hashKey === "#resume" && currentPageId !== "resume") {
+    navigateTo("./resume.html", { replaceHistory: true, instant });
+    return true;
+  }
+
+  return false;
+}
+
+window.addEventListener("popstate", (e) => {
+  const targetUrl = new URL(window.location.href);
+  const targetPageId = getPageIdForPathname(targetUrl.pathname);
+
+  // Guard: same pathname & same search -> hash-only back/forward (NO <main> swap or fade)
+  if (targetPageId === currentPageId && targetUrl.search === currentSearch) {
+    if (checkLegacyHashRedirect()) return;
+    syncFromLocationHash();
+    if (targetUrl.hash && !targetUrl.hash.startsWith("#project=")) {
+      scrollToHashTarget(targetUrl.hash);
+    }
+    return;
+  }
+
+  if (!targetPageId) {
+    window.location.reload();
+    return;
+  }
+
+  const savedScrollY =
+    e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : 0;
+
+  navigateTo(targetUrl.href, {
+    isPopState: true,
+    restoreScrollY: savedScrollY,
+  });
+});
+
 /* ==========================================================================
-   3. Right-Side Project Drawer, Lightbox Cycling & Printable Resume Modal
+   9. Persistent Project Drawer, Photo Lightbox & Accessible Tab Focus Trap
    ========================================================================== */
 
-const projectDrawer = document.getElementById("project-drawer");
-const drawerKicker = document.getElementById("drawer-kicker");
-const drawerTitle = document.getElementById("drawer-title");
-const drawerBody = document.getElementById("drawer-body");
-const drawerCloseBtn = document.getElementById("drawer-close-btn");
-const drawerPrevBtn = document.getElementById("drawer-prev-btn");
-const drawerNextBtn = document.getElementById("drawer-next-btn");
-const resumeModal = document.getElementById("resume-modal");
-const resumeCloseBtn = document.getElementById("resume-close-btn");
-const mediaLightbox = document.getElementById("media-lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const lightboxCaption = document.getElementById("lightbox-caption");
-const lightboxCounter = document.getElementById("lightbox-counter");
-const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
-const lightboxNextBtn = document.getElementById("lightbox-next-btn");
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled]):not([hidden])",
+  "input:not([disabled]):not([type='hidden'])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "video[controls]",
+  "[tabindex]:not([tabindex='-1'])",
+].join(", ");
 
 let lastFocusedElement = null;
+let lightboxReturnFocus = null;
 let currentDrawerProjectId = null;
 let currentLightboxPhotos = [];
 let currentLightboxIndex = 0;
+
+function getVisibleFocusables(container) {
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+    (el) =>
+      !el.hidden &&
+      el.offsetParent !== null &&
+      getComputedStyle(el).visibility !== "hidden"
+  );
+}
+
+function handleDialogFocusTrap(e, dialogEl) {
+  if (e.key !== "Tab" || !dialogEl || dialogEl.hidden) return;
+  const focusables = getVisibleFocusables(dialogEl);
+  if (!focusables.length) {
+    e.preventDefault();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+
+  if (e.shiftKey) {
+    if (active === first || !dialogEl.contains(active)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (active === last || !dialogEl.contains(active)) {
+    e.preventDefault();
+    first.focus();
+  }
+}
 
 function renderLightboxSlide() {
   if (!mediaLightbox || !lightboxImg || currentLightboxPhotos.length === 0) return;
@@ -985,10 +2345,14 @@ function renderLightboxSlide() {
 
 function openLightbox(photos, index = 0) {
   if (!mediaLightbox || !photos.length) return;
+  lightboxReturnFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
   currentLightboxPhotos = photos;
   currentLightboxIndex = Math.max(0, Math.min(index, photos.length - 1));
   renderLightboxSlide();
   mediaLightbox.hidden = false;
+  clearBentoAutoTimer();
+  mediaLightbox.querySelector("[data-close-lightbox]")?.focus({ preventScroll: true });
 }
 
 function stepLightbox(delta) {
@@ -999,11 +2363,17 @@ function stepLightbox(delta) {
   renderLightboxSlide();
 }
 
-function closeLightbox() {
+function closeLightbox({ restoreFocus = true } = {}) {
   if (!mediaLightbox) return;
+  const wasOpen = !mediaLightbox.hidden;
   mediaLightbox.hidden = true;
   if (lightboxImg) lightboxImg.src = "";
   currentLightboxPhotos = [];
+
+  if (wasOpen && restoreFocus && lightboxReturnFocus?.isConnected) {
+    lightboxReturnFocus.focus({ preventScroll: true });
+  }
+  lightboxReturnFocus = null;
 }
 
 lightboxPrevBtn?.addEventListener("click", (e) => {
@@ -1015,6 +2385,31 @@ lightboxNextBtn?.addEventListener("click", (e) => {
   e.stopPropagation();
   stepLightbox(1);
 });
+
+// Touch swipe navigation inside Photo Lightbox
+let lbTouchStartX = 0;
+let lbTouchStartY = 0;
+mediaLightbox?.addEventListener(
+  "touchstart",
+  (e) => {
+    if (e.touches.length !== 1) return;
+    lbTouchStartX = e.touches[0].clientX;
+    lbTouchStartY = e.touches[0].clientY;
+  },
+  { passive: true }
+);
+mediaLightbox?.addEventListener(
+  "touchend",
+  (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - lbTouchStartX;
+    const dy = e.changedTouches[0].clientY - lbTouchStartY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      stepLightbox(dx < 0 ? 1 : -1);
+    }
+  },
+  { passive: true }
+);
 
 function cycleDrawerProject(delta) {
   if (!currentDrawerProjectId) return;
@@ -1035,9 +2430,11 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
   if (!project || !projectDrawer) return;
 
   projectDrawer.querySelectorAll("video").forEach((v) => v.pause());
+  clearBentoAutoTimer();
 
   if (saveFocus && projectDrawer.hidden) {
-    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    lastFocusedElement =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
   }
   currentDrawerProjectId = project.id;
 
@@ -1058,9 +2455,9 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
       </div>
     `
     : project.preview?.drawerIframe
-      ? `<div class="project-preview project-preview--iframe"><iframe src="${project.preview.drawerIframe}" title="${project.preview.alt}" loading="lazy" tabindex="-1"></iframe></div>`
+      ? `<div class="project-preview project-preview--iframe"><iframe src="${project.preview.drawerIframe}" title="${escapeAttr(project.preview.alt)}" loading="lazy" tabindex="-1"></iframe></div>`
       : project.preview?.type === "image"
-        ? `<div class="drawer-preview"><img src="${project.preview.src}" alt="${project.preview.alt}" /></div>`
+        ? `<div class="drawer-preview"><img src="${project.preview.src}" alt="${escapeAttr(project.preview.alt)}" /></div>`
         : "";
 
   const galleryPhotosMarkup = project.mediaGallery?.photos?.length
@@ -1072,7 +2469,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
             .map(
               (p, idx) => `
                 <button type="button" class="drawer-photo-btn" data-lightbox-idx="${idx}">
-                  <img src="${p.src}" alt="${p.label}" loading="lazy" />
+                  <img src="${p.src}" alt="${escapeAttr(p.label)}" loading="lazy" />
                   <span>${p.label}</span>
                 </button>
               `
@@ -1142,8 +2539,8 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
     </div>
 
     <div class="drawer-cycle-footer">
-      <button type="button" class="text-link text-link-muted" data-drawer-goto="${prevProj.id}">← ${prevProj.title}</button>
-      <button type="button" class="text-link" data-drawer-goto="${nextProj.id}">${nextProj.title} →</button>
+      <button type="button" class="text-link text-link-muted" data-drawer-goto="${escapeAttr(prevProj.id)}">← ${prevProj.title}</button>
+      <button type="button" class="text-link" data-drawer-goto="${escapeAttr(nextProj.id)}">${nextProj.title} →</button>
     </div>
   `;
 
@@ -1151,59 +2548,143 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
   projectDrawer.querySelector(".drawer-panel")?.scrollTo({ top: 0 });
   document.body.style.overflow = "hidden";
   lenisInstance?.stop();
+
   if (updateHash) {
     try {
-      history.replaceState(null, "", `#project=${encodeURIComponent(project.id)}`);
+      history.replaceState(
+        safeHistoryState(),
+        "",
+        `${window.location.pathname}${window.location.search}#project=${encodeURIComponent(project.id)}`
+      );
     } catch {}
   }
+
   if (saveFocus) {
     drawerCloseBtn?.focus({ preventScroll: true });
   }
 }
 
-function openResumeModal() {
-  if (!resumeModal) return;
-  lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  resumeModal.hidden = false;
-  resumeModal.querySelector(".modal-panel")?.scrollTo({ top: 0 });
-  document.body.style.overflow = "hidden";
-  lenisInstance?.stop();
-  resumeCloseBtn?.focus({ preventScroll: true });
-}
-
-function closeOverlays() {
-  const wasOpen =
-    (projectDrawer && !projectDrawer.hidden) || (resumeModal && !resumeModal.hidden);
+function closeOverlays({ restoreFocus = true, updateHistory = true } = {}) {
+  const wasOpen = Boolean(projectDrawer && !projectDrawer.hidden);
 
   projectDrawer?.querySelectorAll("video").forEach((v) => v.pause());
-
   if (projectDrawer) projectDrawer.hidden = true;
-  if (resumeModal) resumeModal.hidden = true;
   currentDrawerProjectId = null;
-  closeLightbox();
+
+  closeLightbox({ restoreFocus: false });
+
   document.body.style.overflow = "";
   lenisInstance?.start();
 
-  if (window.location.hash.startsWith("#project=")) {
+  if (updateHistory && window.location.hash.startsWith("#project=")) {
     try {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
+      history.replaceState(
+        safeHistoryState(),
+        "",
+        window.location.pathname + window.location.search
+      );
     } catch {}
   }
 
-  if (wasOpen && lastFocusedElement) {
+  if (wasOpen && restoreFocus && lastFocusedElement?.isConnected) {
     lastFocusedElement.focus({ preventScroll: true });
+  }
+  if (wasOpen || !restoreFocus) {
     lastFocusedElement = null;
+  }
+
+  if (wasOpen && currentPageId === "work" && !shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+    scheduleBentoAutoAdvance(BENTO_DWELL_MS);
   }
 }
 
-document.addEventListener("click", (e) => {
+function syncFromLocationHash() {
+  if (window.location.hash.startsWith("#project=")) {
+    const targetId = decodeURIComponent(window.location.hash.replace("#project=", ""));
+    if (currentDrawerProjectId !== targetId || projectDrawer?.hidden) {
+      openProjectDrawer(targetId, false);
+    }
+  } else if (projectDrawer && !projectDrawer.hidden) {
+    closeOverlays({ restoreFocus: true, updateHistory: false });
+  }
+}
+
+window.addEventListener("hashchange", () => {
+  if (checkLegacyHashRedirect()) return;
+  syncFromLocationHash();
+});
+
+/* ==========================================================================
+   10. Global Once-Bound Delegations (Router, Overlays, Utilities, Spotlight, Keys)
+   ========================================================================== */
+
+// Cursor-tracked specular glass spotlight
+document.addEventListener(
+  "pointermove",
+  (e) => {
+    if (e.pointerType === "touch") return;
+    const target =
+      e.target instanceof Element
+        ? e.target.closest(".project-card, .glass-spotlight")
+        : null;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+    target.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+  },
+  { passive: true }
+);
+
+// Unified document click delegation (works cleanly across all <main> swaps)
+document.addEventListener("click", async (e) => {
   const target = e.target;
   if (!(target instanceof Element)) return;
 
-  if (target.closest("a")) {
+  // 1. Copy Email utility
+  const copyBtn = target.closest("[data-copy-email]");
+  if (copyBtn) {
+    if (!copyBtn.dataset.originalLabel) {
+      copyBtn.dataset.originalLabel = copyBtn.textContent || "Copy Email";
+    }
+    const originalText = copyBtn.dataset.originalLabel;
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      copyBtn.textContent = "✓ Copied";
+      showToast(`Copied ${EMAIL}`);
+      setTimeout(() => {
+        if (copyBtn.isConnected) copyBtn.textContent = originalText;
+      }, 1800);
+    } catch {
+      showToast(EMAIL);
+    }
     return;
   }
 
+  // 2. Smart Email (mobile mailto: vs desktop Gmail compose + clipboard copy)
+  const sendEmailLink = target.closest("[data-send-email]");
+  if (sendEmailLink) {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      e.preventDefault();
+      window.location.href = `mailto:${EMAIL}`;
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      showToast(`Opening Gmail · Copied ${EMAIL}`);
+    } catch {
+      showToast(`Opening Gmail (${EMAIL})`);
+    }
+    return;
+  }
+
+  // 3. Dedicated 1-Page A4 Resume print button
+  if (target.closest("#print-resume-btn")) {
+    window.print();
+    return;
+  }
+
+  // 4. Overlay internal actions
   const drawerGoto = target.closest("[data-drawer-goto]");
   if (drawerGoto) {
     openProjectDrawer(drawerGoto.getAttribute("data-drawer-goto"), true, false);
@@ -1227,28 +2708,122 @@ document.addEventListener("click", (e) => {
     return;
   }
 
+  if (target.closest("[data-close-overlay]") || target === projectDrawer) {
+    closeOverlays();
+    return;
+  }
+
+  // 5. Link handling & Seamless Swap Router eligibility filter
+  const anchor = target.closest("a[href]");
+  if (anchor) {
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+
+    const rawHref = anchor.getAttribute("href") || "";
+    if (
+      !rawHref ||
+      rawHref.startsWith("mailto:") ||
+      rawHref.startsWith("tel:") ||
+      rawHref.startsWith("javascript:") ||
+      anchor.hasAttribute("download") ||
+      anchor.hasAttribute("data-no-router") ||
+      (anchor.target && anchor.target !== "_self")
+    ) {
+      return;
+    }
+
+    // Local hash-only link (e.g., skip-link #main-content or legacy hash or section anchor)
+    if (rawHref.startsWith("#")) {
+      if (rawHref === "#main-content") {
+        e.preventDefault();
+        mainEl?.focus({ preventScroll: false });
+        return;
+      }
+      if (currentPageId === "home" && LEGACY_HASH_REDIRECTS[rawHref.toLowerCase()]) {
+        e.preventDefault();
+        navigateTo(LEGACY_HASH_REDIRECTS[rawHref.toLowerCase()]);
+        return;
+      }
+      if (rawHref.toLowerCase() === "#resume" && currentPageId !== "resume") {
+        e.preventDefault();
+        navigateTo("./resume.html");
+        return;
+      }
+      if (!rawHref.startsWith("#project=") && scrollToHashTarget(rawHref)) {
+        e.preventDefault();
+        try {
+          history.pushState(safeHistoryState(), "", rawHref);
+        } catch {}
+      }
+      return;
+    }
+
+    if (window.location.protocol === "file:") return;
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(anchor.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
+    if (targetUrl.pathname.startsWith("/assets/")) return;
+
+    const targetPageId = getPageIdForPathname(targetUrl.pathname);
+    if (!targetPageId) return;
+
+    // Skip router on same-pathname + same-search + hash-only links
+    if (
+      normalizePathname(targetUrl.pathname) === normalizePathname(window.location.pathname) &&
+      targetUrl.search === window.location.search &&
+      targetUrl.hash
+    ) {
+      if (currentPageId === "home" && LEGACY_HASH_REDIRECTS[targetUrl.hash.toLowerCase()]) {
+        e.preventDefault();
+        navigateTo(LEGACY_HASH_REDIRECTS[targetUrl.hash.toLowerCase()]);
+      }
+      return;
+    }
+
+    e.preventDefault();
+    navigateTo(targetUrl.href);
+    return;
+  }
+
+  // 6. Project Card / Hackathon Ledger Row opening the Project Drawer
   const projectTrigger = target.closest("[data-open-project]");
   if (projectTrigger) {
     if (performance.now() < suppressCardClickUntil) return;
     openProjectDrawer(projectTrigger.getAttribute("data-open-project"));
-    return;
-  }
-
-  if (target.closest("[data-open-resume]") || target.closest("#open-resume-btn")) {
-    openResumeModal();
-    return;
-  }
-
-  if (target.closest("[data-close-overlay]") || target === projectDrawer || target === resumeModal) {
-    closeOverlays();
   }
 });
 
+// Unified keyboard navigation, overlay focus trap & theme shortcut
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Tab") {
+    if (mediaLightbox && !mediaLightbox.hidden) {
+      handleDialogFocusTrap(e, mediaLightbox);
+      return;
+    }
+    if (projectDrawer && !projectDrawer.hidden) {
+      handleDialogFocusTrap(e, projectDrawer);
+      return;
+    }
+  }
+
   if (e.key === "Escape") {
     if (mediaLightbox && !mediaLightbox.hidden) {
       closeLightbox();
-    } else {
+    } else if (projectDrawer && !projectDrawer.hidden) {
       closeOverlays();
     }
     return;
@@ -1266,9 +2841,15 @@ document.addEventListener("keydown", (e) => {
       cycleDrawerProject(delta);
       return;
     }
-    if (marqueeHovered || document.activeElement?.closest("#work")) {
+    if (
+      currentPageId === "work" &&
+      bentoSlideCount > 1 &&
+      bentoViewportEl &&
+      bentoViewportEl.isConnected &&
+      (bentoHovered || document.activeElement?.closest("#work"))
+    ) {
       e.preventDefault();
-      stepMarqueeBy(delta < 0 ? "prev" : "next");
+      goToSlide(bentoActiveIndex + delta, { manual: true });
       return;
     }
   }
@@ -1291,7 +2872,9 @@ document.addEventListener("keydown", (e) => {
     !e.ctrlKey &&
     !e.altKey &&
     !(e.target instanceof HTMLInputElement) &&
-    !(e.target instanceof HTMLTextAreaElement)
+    !(e.target instanceof HTMLTextAreaElement) &&
+    !(e.target instanceof HTMLSelectElement) &&
+    !(e.target instanceof HTMLElement && e.target.isContentEditable)
   ) {
     const next = getCurrentTheme() === "dark" ? "light" : "dark";
     applyTheme(next);
@@ -1299,361 +2882,56 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-document.getElementById("print-resume-btn")?.addEventListener("click", () => {
-  window.print();
+// React cleanly if OS reduced-motion preference changes dynamically
+reducedMotionQuery.addEventListener?.("change", () => {
+  syncBgMotionButton();
+  if (prefersReducedMotion()) {
+    destroyLenis();
+    clearBentoAutoTimer();
+    resetDockMagnification();
+  } else {
+    initLenis();
+    if (currentPageId === "work" && !shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+      scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+    }
+  }
 });
 
 /* ==========================================================================
-   4. Copy Email & Toast
+   11. Boot Sequence
    ========================================================================== */
 
-const toastEl = document.getElementById("toast");
-let toastTimer = null;
-
-function showToast(message) {
-  if (!toastEl) return;
-  if (toastTimer) clearTimeout(toastTimer);
-  toastEl.textContent = message;
-  toastEl.hidden = false;
-  toastTimer = setTimeout(() => {
-    toastEl.hidden = true;
-  }, 2400);
-}
-
-document.querySelectorAll("[data-copy-email]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const originalText = btn.textContent;
+function boot() {
+  // Ensure history.state starts as a non-null structured object
+  if (!history.state || typeof history.state !== "object") {
     try {
-      await navigator.clipboard.writeText(EMAIL);
-      btn.textContent = "✓ Copied";
-      showToast(`Copied ${EMAIL}`);
-      setTimeout(() => {
-        btn.textContent = originalText;
-      }, 1800);
-    } catch {
-      showToast(EMAIL);
-    }
-  });
-});
-
-let lenisInstance = null;
-
-if (typeof window.Lenis === "function") {
-  lenisInstance = new window.Lenis({
-    duration: 1.05,
-    smoothWheel: true,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  });
-  function rafLenis(time) {
-    lenisInstance.raf(time);
-    requestAnimationFrame(rafLenis);
-  }
-  requestAnimationFrame(rafLenis);
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (e) => {
-      const targetId = anchor.getAttribute("href");
-      if (!targetId || targetId === "#" || targetId.startsWith("#project=")) return;
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        lenisInstance.scrollTo(targetEl, { offset: -72 });
-      }
-    });
-  });
-}
-
-document.querySelectorAll("[data-send-email]").forEach((link) => {
-  link.addEventListener("click", async (e) => {
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isMobile) {
-      e.preventDefault();
-      window.location.href = `mailto:${EMAIL}`;
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      showToast(`Opening Gmail · Copied ${EMAIL}`);
-    } catch {
-      showToast(`Opening Gmail (${EMAIL})`);
-    }
-  });
-});
-
-/* ==========================================================================
-   5. Scroll Progress, Active Nav, Back-to-Top & Reveal Choreography
-   ========================================================================== */
-
-const siteHeader = document.getElementById("site-header");
-const progressBar = document.getElementById("scroll-progress-bar");
-const ledgerWrap = document.getElementById("ledger-wrap");
-const ledgerRailFill = document.getElementById("ledger-rail-fill");
-const backToTopBtn = document.getElementById("back-to-top-btn");
-const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const sectionIds = [...new Set(navLinks.map((l) => l.getAttribute("data-section")).filter(Boolean))];
-const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-
-backToTopBtn?.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-let scrollRatio = 0;
-
-function onScroll() {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  scrollRatio = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
-
-  if (progressBar) progressBar.style.width = `${(scrollRatio * 100).toFixed(2)}%`;
-  if (siteHeader) siteHeader.classList.toggle("is-scrolled", scrollTop > 18);
-  if (backToTopBtn) backToTopBtn.classList.toggle("is-visible", scrollTop > 520);
-
-  if (ledgerWrap && ledgerRailFill) {
-    const rect = ledgerWrap.getBoundingClientRect();
-    const viewH = window.innerHeight;
-    const fill = Math.min(1, Math.max(0, (viewH * 0.72 - rect.top) / Math.max(1, rect.height)));
-    ledgerRailFill.style.height = `${(fill * 100).toFixed(1)}%`;
+      history.replaceState(
+        { pageId: currentPageId, scrollY: window.scrollY },
+        "",
+        window.location.href
+      );
+    } catch {}
   }
 
-  let currentId = null;
-  const atPageBottom = docHeight > 0 && scrollTop >= docHeight - 28;
-  if (atPageBottom && sections.length > 0) {
-    currentId = sections[sections.length - 1].id;
-  } else {
-    for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= 170) {
-        currentId = sec.id;
-      }
-    }
+  // Capture pristine initial <main> HTML into cache before hydrating dynamic widgets
+  seedInitialPageCache();
+
+  initBgMotionControl();
+  initLenis();
+  initAppleDock();
+  setActiveDockRoute(currentPageId, { instant: true });
+
+  // Handle legacy single-page hash redirects cleanly on initial load
+  if (checkLegacyHashRedirect({ instant: true })) {
+    return;
   }
 
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.getAttribute("data-section") === currentId);
-  });
-}
+  mountPage(currentPageId, new URL(window.location.href));
+  syncFromLocationHash();
 
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.08 }
-);
-
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-/* ==========================================================================
-   6. Theme Switcher (Editorial Light ↔ Warm Charcoal Dark)
-   ========================================================================== */
-
-const themeToggleBtn = document.getElementById("theme-toggle-btn");
-const metaThemeColor = document.getElementById("meta-theme-color");
-
-function getCurrentTheme() {
-  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-}
-
-function applyTheme(theme) {
-  if (theme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    if (metaThemeColor) metaThemeColor.setAttribute("content", "#161614");
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-    if (metaThemeColor) metaThemeColor.setAttribute("content", "#f4f1ea");
-  }
-  try {
-    localStorage.setItem("arpit-theme", theme);
-  } catch {}
-}
-
-// Sync meta theme-color with initial head script state
-if (getCurrentTheme() === "dark" && metaThemeColor) {
-  metaThemeColor.setAttribute("content", "#161614");
-}
-
-themeToggleBtn?.addEventListener("click", () => {
-  const next = getCurrentTheme() === "dark" ? "light" : "dark";
-  applyTheme(next);
-  showToast(next === "dark" ? "Dark mode" : "Light mode");
-});
-
-/* ==========================================================================
-   7. Visibly Animated Calm Pastel Silk Waves (Organic + Cursor/Scroll Reactive)
-   ========================================================================== */
-
-let motionEnabled = true;
-const toggleMotionBtn = document.getElementById("toggle-motion-btn");
-
-function initPastelWaveCanvas() {
-  const canvas = document.getElementById("bg-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let width = 0;
-  let height = 0;
-  let t = 0;
-  let waveRafId = null;
-  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!motionEnabled) drawFrame();
-  }
-
-  window.addEventListener("resize", resize);
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      pointer.tx = e.clientX / Math.max(1, width);
-      pointer.ty = e.clientY / Math.max(1, height);
-    },
-    { passive: true }
-  );
-
-  const lightLayers = [
-    { baseY: 0.24, amp: 54, freq: 0.0021, color: "rgba(186, 211, 193, 0.36)", stroke: "rgba(25, 66, 53, 0.1)" },
-    { baseY: 0.48, amp: 68, freq: 0.0017, color: "rgba(236, 207, 188, 0.33)", stroke: "rgba(138, 54, 25, 0.09)" },
-    { baseY: 0.72, amp: 60, freq: 0.0024, color: "rgba(195, 214, 228, 0.32)", stroke: "rgba(58, 92, 122, 0.09)" },
-    { baseY: 0.9, amp: 44, freq: 0.0019, color: "rgba(218, 206, 224, 0.28)", stroke: "rgba(88, 72, 108, 0.08)" },
-  ];
-
-  const darkLayers = [
-    { baseY: 0.24, amp: 54, freq: 0.0021, color: "rgba(44, 72, 62, 0.42)", stroke: "rgba(127, 184, 163, 0.14)" },
-    { baseY: 0.48, amp: 68, freq: 0.0017, color: "rgba(74, 52, 43, 0.38)", stroke: "rgba(224, 145, 114, 0.12)" },
-    { baseY: 0.72, amp: 60, freq: 0.0024, color: "rgba(42, 57, 72, 0.4)", stroke: "rgba(148, 180, 206, 0.12)" },
-    { baseY: 0.9, amp: 44, freq: 0.0019, color: "rgba(56, 48, 66, 0.36)", stroke: "rgba(176, 160, 196, 0.1)" },
-  ];
-
-  function drawFrame() {
-    ctx.clearRect(0, 0, width, height);
-
-    const layers = getCurrentTheme() === "dark" ? darkLayers : lightLayers;
-
-    pointer.x += (pointer.tx - pointer.x) * 0.035;
-    pointer.y += (pointer.ty - pointer.y) * 0.035;
-
-    const scrollShift = scrollRatio * 90;
-
-    for (let i = 0; i < layers.length; i++) {
-      const layer = layers[i];
-      const yCenter =
-        height * layer.baseY +
-        (pointer.y - 0.5) * (24 + i * 8) -
-        scrollShift * (0.35 + i * 0.15);
-
-      ctx.beginPath();
-      ctx.moveTo(0, height);
-
-      const step = Math.max(18, Math.floor(width / 56));
-      for (let x = 0; x <= width + step; x += step) {
-        const wave1 = Math.sin(x * layer.freq + t * (1 + i * 0.18) + pointer.x * 1.4) * layer.amp;
-        const wave2 = Math.cos(x * layer.freq * 0.55 - t * 0.7 + i * 2.1) * (layer.amp * 0.45);
-        const y = yCenter + wave1 + wave2;
-        ctx.lineTo(x, y);
-      }
-
-      ctx.lineTo(width, height);
-      ctx.closePath();
-
-      ctx.fillStyle = layer.color;
-      ctx.fill();
-
-      ctx.beginPath();
-      for (let x = 0; x <= width + step; x += step) {
-        const wave1 = Math.sin(x * layer.freq + t * (1 + i * 0.18) + pointer.x * 1.4) * layer.amp;
-        const wave2 = Math.cos(x * layer.freq * 0.55 - t * 0.7 + i * 2.1) * (layer.amp * 0.45);
-        const y = yCenter + wave1 + wave2;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = layer.stroke;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-  }
-
-  function loop() {
-    drawFrame();
-    if (motionEnabled) {
-      t += 0.0085;
-      waveRafId = requestAnimationFrame(loop);
-    } else {
-      waveRafId = null;
-    }
-  }
-
-  resize();
-
-  toggleMotionBtn?.addEventListener("click", () => {
-    motionEnabled = !motionEnabled;
-    toggleMotionBtn.textContent = motionEnabled
-      ? "Background motion: On"
-      : "Background motion: Paused";
-    if (motionEnabled && !waveRafId) {
-      waveRafId = requestAnimationFrame(loop);
-    }
-  });
-
-  if (motionEnabled) {
-    waveRafId = requestAnimationFrame(loop);
-  } else {
-    drawFrame();
+  if (window.location.hash && !window.location.hash.startsWith("#project=")) {
+    requestAnimationFrame(() => scrollToHashTarget(window.location.hash, { instant: true }));
   }
 }
 
-// Boot
-renderProjects();
-renderSkills();
-initPastelWaveCanvas();
-
-// Support direct deep-links and browser Back/Forward hash changes (#project=... or #resume)
-function syncFromLocationHash() {
-  if (window.location.hash.startsWith("#project=")) {
-    const targetId = decodeURIComponent(window.location.hash.replace("#project=", ""));
-    if (currentDrawerProjectId !== targetId || projectDrawer?.hidden) {
-      openProjectDrawer(targetId, false);
-    }
-  } else if (window.location.hash === "#resume") {
-    if (resumeModal?.hidden) {
-      openResumeModal();
-    }
-  } else if (
-    (projectDrawer && !projectDrawer.hidden) ||
-    (resumeModal && !resumeModal.hidden)
-  ) {
-    // Only auto-close if hash moved to a non-overlay hash (e.g. Back button)
-    if (!window.location.hash || !window.location.hash.startsWith("#project=")) {
-      closeOverlays();
-    }
-  }
-}
-
-syncFromLocationHash();
-window.addEventListener("hashchange", syncFromLocationHash);
-
-let openedForPrint = false;
-window.addEventListener("beforeprint", () => {
-  if (resumeModal && resumeModal.hidden) {
-    resumeModal.hidden = false;
-    openedForPrint = true;
-  }
-});
-window.addEventListener("afterprint", () => {
-  if (openedForPrint && resumeModal) {
-    resumeModal.hidden = true;
-    openedForPrint = false;
-  }
-});
+boot();
