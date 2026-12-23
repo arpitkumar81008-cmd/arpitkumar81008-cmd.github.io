@@ -17,7 +17,7 @@ const PROJECTS = [
     year: "2026",
     role: "Meridian Burnout Concept & HTML Interface",
     summary:
-      "Dual-product remote collaboration web app pairing Meridian (overtime and late-night meeting burnout tracker) with Proxy (async meeting summaries).",
+      "Burnout tracker (Meridian) paired with async meeting summaries (Proxy) for global teams.",
     preview: {
       type: "image",
       src: "./assets/meridian-preview.png",
@@ -43,19 +43,21 @@ const PROJECTS = [
       { label: "Module", value: "Meridian Tracker" },
       { label: "Stack", value: "HTML · JS · Python" },
     ],
-    architecture: [
-      "Team Calendar Logs ──▶ Meridian Burnout Tracker",
-      "                         │ (Flags Overtime & Late-Night Load)",
-      "                         ▼",
-      "       Fair Rotation Scheduler  OR  Proxy Async Attendance",
-      "                                       │",
-      "                                       ▼",
-      "                      Sunrise Decision & Action Summary",
-    ].join("\n"),
+    archSteps: [
+      { title: "Team Calendar Logs", sub: "Timezone & off-hours load", kind: "input" },
+      { title: "Meridian Burnout Engine", sub: "Flags overtime & late meetings", kind: "core" },
+      {
+        branch: [
+          { title: "Fair Slot Rotation", sub: "Balances team hours" },
+          { title: "Proxy Attendance", sub: "Captures async notes" },
+        ],
+      },
+      { title: "Action & Equity Brief", sub: "Daily decision summary", kind: "output" },
+    ],
     highlights: [
-      "Designed the Meridian burnout-tracking concept to monitor overtime and late-night meeting load per teammate and rotate global schedules fairly.",
-      "Built the multi-screen web dashboard interface in HTML, CSS, Tailwind, and JavaScript.",
-      "Integrated Meridian with Proxy and pitched the working prototype live to win 1st Place at the Unprompted Hackathon.",
+      "Flags per-teammate off-hours meeting load and rotates schedules fairly.",
+      "Multi-screen dashboard built in HTML, Tailwind CSS, and JavaScript.",
+      "1st Place at the Unprompted Hackathon (IEEE GUSB TEMS).",
     ],
     mediaGallery: {
       photos: [
@@ -82,7 +84,7 @@ const PROJECTS = [
     year: "2026",
     role: "Product Direction, Kinship UX & Deployment",
     summary:
-      "Bilingual (English & हिन्दी) multi-generational family tree web platform with Indian kinship resolution, non-overlapping tree layouts, and private Firebase sync.",
+      "Bilingual (EN / हिन्दी) family tree app with Indian kinship resolution and private Firebase sync.",
     preview: {
       type: "image",
       src: "./assets/vanshvriksha.jpg",
@@ -107,19 +109,16 @@ const PROJECTS = [
       { label: "Language", value: "EN ↔ हिन्दी" },
       { label: "Sync", value: "Firebase Cloud" },
     ],
-    architecture: [
-      "Family Graph Data ──▶ Indian Kinship Relation Solver",
-      "                         │",
-      "                         ▼",
-      "     Bilingual (EN / हिन्दी) Non-Overlapping Tree Layout",
-      "                         │",
-      "                         ▼",
-      "        Private Firebase Sync + Poster & Backup Exports",
-    ].join("\n"),
+    archSteps: [
+      { title: "Family Graph Data", sub: "Members & parent-spouse links", kind: "input" },
+      { title: "Indian Kinship Solver", sub: "Tauji, Chacha, Bua, Mama, Mausi", kind: "core" },
+      { title: "Bilingual Tree Layout", sub: "EN ↔ हिन्दी non-overlapping graph", kind: "core" },
+      { title: "Firebase Sync & Export", sub: "Private cloud share & posters", kind: "output" },
+    ],
     highlights: [
-      "Defined the product architecture, authentic Indian kinship resolution (Tauji, Chacha, Bua, Mama, Mausi, and more), and bilingual English ↔ हिन्दी experience.",
-      "Built with React, Vite, and Firebase supporting multi-generational graphs and clean branch geometry.",
-      "Deployed private family sharing, Hindi name transliteration, and high-resolution poster exports at vanshvriksha.web.app.",
+      "Resolves Indian kinship terms across multi-generational graphs.",
+      "Built with React, Vite, and Firebase with English ↔ हिन्दी UI.",
+      "Private cloud sync, Hindi transliteration, and poster exports.",
     ],
   },
   {
@@ -132,7 +131,7 @@ const PROJECTS = [
     year: "2026",
     role: "Leak Reporting Web App & Maps Pinning",
     summary:
-      "Campus water leak reporting web portal where visitors capture leak photos, pin exact locations with Google Maps API, and dispatch tickets to repair crews.",
+      "Campus water leak portal with photo capture, Google Maps location pinning, and crew dispatch.",
     preview: {
       type: "image",
       src: "./assets/campus-water-preview.png",
@@ -152,19 +151,16 @@ const PROJECTS = [
       { label: "Maps", value: "Google Maps API" },
       { label: "Routing", value: "Repair Crew" },
     ],
-    architecture: [
-      "Campus Visitor ──▶ Capture & Upload Leak Photo",
-      "                         │",
-      "                         ▼",
-      "        Google Maps API Address & Location Pinning",
-      "                         │",
-      "                         ▼",
-      "       Structured Ticket Dispatched to Repair Team",
-    ].join("\n"),
+    archSteps: [
+      { title: "Leak Photo Capture", sub: "Mobile browser upload", kind: "input" },
+      { title: "Google Maps Pinning", sub: "Exact building coordinates", kind: "core" },
+      { title: "Ticket Payload", sub: "Photo + pinned location", kind: "core" },
+      { title: "Repair Crew Dispatch", sub: "Direct maintenance routing", kind: "output" },
+    ],
     highlights: [
-      "Implemented the browser-based reporting flow allowing campus visitors to capture and upload active water leak photos.",
-      "Integrated Google Maps API location pinning to attach accurate building coordinates to every report.",
-      "Structured submissions for direct maintenance-crew routing, winning 1st Place at The Problem Protocol Hackathon.",
+      "Browser upload flow for reporting active campus water leaks.",
+      "Google Maps API pinning attaches exact coordinates to every ticket.",
+      "1st Place at The Problem Protocol Hackathon (IEEE Student Branch).",
     ],
     mediaGallery: {
       photos: [
@@ -191,7 +187,7 @@ const PROJECTS = [
     year: "2026",
     role: "Hardware Soldering, ESP32-S3 Flashing & Jury Pitch",
     summary:
-      "ESP32-S3 voice assistant built for Smart India Hackathon (SIH) 2026 internal round. Soldered the INMP441 I2S microphone rig, flashed C/C++ firmware, and ran the live ~1.5s latency demo.",
+      "ESP32-S3 + INMP441 voice assistant hardware rig with ~1.5s response latency (SIH 2026).",
     preview: {
       type: "image",
       src: "./assets/sih-voice-assistant.png",
@@ -227,19 +223,16 @@ const PROJECTS = [
       { label: "Latency", value: "~1.5s Demo" },
       { label: "SIH 2026", value: "6th Place" },
     ],
-    architecture: [
-      "Soldered INMP441 Mic ──▶ ESP32-S3 Breadboard Rig",
-      "                            │ (Compiled & Flashed C/C++ Firmware)",
-      "                            ▼",
-      "         Python / FastAPI / Faster-Whisper Pipeline",
-      "                            │",
-      "                            ▼",
-      "          Live Jury Pitch & Wake-Word Hardware Demo",
-    ].join("\n"),
+    archSteps: [
+      { title: "INMP441 MEMS Mic", sub: "Soldered 6-pin I2S audio", kind: "input" },
+      { title: "ESP32-S3-N16R8", sub: "Flashed C/C++ stream firmware", kind: "core" },
+      { title: "FastAPI + Whisper VAD", sub: "Silero VAD & speech-to-text", kind: "core" },
+      { title: "Wake-Word Response", sub: "~1.5s live hardware trigger", kind: "output" },
+    ],
     highlights: [
-      "Soldered the 6-pin INMP441 digital I2S MEMS microphone headers and wired the physical ESP32-S3 breadboard prototype.",
-      "Compiled and flashed integrated team firmware onto the ESP32-S3-N16R8 microcontroller.",
-      "Delivered the live stage pitch and working wake-word demo before the SIH 2026 internal jury, placing 6th.",
+      "Soldered 6-pin INMP441 I2S headers and wired the ESP32-S3 breadboard.",
+      "Compiled and flashed C/C++ capture firmware onto the ESP32-S3-N16R8.",
+      "Delivered the live ~1.5s jury demo at SIH 2026 Internal (6th Place).",
     ],
     mediaGallery: {
       video: {
@@ -281,7 +274,7 @@ const PROJECTS = [
     year: "2026",
     role: "Robotics Build · Techfest IIT Bombay Zonals (SAU Delhi)",
     summary:
-      "Autonomous line-following robot built for the Mesmerize category at Techfest IIT Bombay Zonals (South Asian University, Delhi) with a 5-channel IR array, Arduino Nano, and L298N driver.",
+      "Autonomous 3D-printed line follower using a 5-channel IR array, Arduino Nano, and L298N driver.",
     preview: {
       type: "image",
       src: "./assets/techfest-bot-top.jpg",
@@ -301,19 +294,16 @@ const PROJECTS = [
       { label: "Category", value: "Mesmerize" },
       { label: "Venue", value: "SAU, Delhi" },
     ],
-    architecture: [
-      "5-Channel IR Sensor Array ──▶ Arduino Nano (C/C++)",
-      "                                 │ (Line & Turn Tracking)",
-      "                                 ▼",
-      "          L298N Dual H-Bridge Driver (3× 18650 Pack)",
-      "                                 │",
-      "                                 ▼",
-      "           Differential-Drive Line Follower Chassis",
-    ].join("\n"),
+    archSteps: [
+      { title: "5-Channel IR Array", sub: "Track contrast sensing", kind: "input" },
+      { title: "Arduino Nano (C/C++)", sub: "Threshold & turn control", kind: "core" },
+      { title: "L298N Motor Driver", sub: "3× 18650 Li-ion power rail", kind: "core" },
+      { title: "Differential Chassis", sub: "Dual DC motor steering", kind: "output" },
+    ],
     highlights: [
-      "Competed in the Mesmerize line-follower category at Techfest IIT Bombay Zonals hosted at South Asian University (SAU), Delhi.",
-      "Assembled a custom 3D-printed chassis integrating a 5-sensor front IR array, Arduino Nano on breadboard, L298N motor driver, and 3× 18650 Li-ion power supply.",
-      "Debugged power continuity with dual multimeters and calibrated IR sensor thresholds and differential-drive turns on site.",
+      "Built for Mesmerize at Techfest IIT Bombay Zonals (SAU, Delhi).",
+      "3D-printed chassis with 5-sensor IR bar, Arduino Nano, and L298N.",
+      "Calibrated IR thresholds and debugged power rails on site.",
     ],
     mediaGallery: {
       photos: [
@@ -350,7 +340,7 @@ const PROJECTS = [
     year: "2026",
     role: "Solo ~1-Hour Sprint · TechnoJam Club",
     summary:
-      "Automated web research pipeline built solo during a ~1-hour online sprint with TechnoJam Club, chaining search, page extraction, Gemini synthesis, and Markdown/JSON export.",
+      "Automated Python research pipeline chaining web extraction, Gemini synthesis, and MD/JSON export.",
     preview: {
       type: "image",
       src: "./assets/researchmesh.png",
@@ -370,19 +360,16 @@ const PROJECTS = [
       { label: "Pipeline", value: "4-Stage Agent" },
       { label: "Export", value: "JSON & MD" },
     ],
-    architecture: [
-      "Research Prompt ──▶ TinyFish Web Search & Extraction",
-      "                         │",
-      "                         ▼",
-      "           Gemini Synthesis & Rate-Limit Fallback",
-      "                         │",
-      "                         ▼",
-      "         Structured Streamlit Report (MD / JSON)",
-    ].join("\n"),
+    archSteps: [
+      { title: "Research Prompt", sub: "Topic query & scope", kind: "input" },
+      { title: "TinyFish Extraction", sub: "Web search & page scrape", kind: "core" },
+      { title: "Gemini + Pydantic", sub: "Schema-validated synthesis", kind: "core" },
+      { title: "Streamlit Report", sub: "Markdown & JSON export", kind: "output" },
+    ],
     highlights: [
-      "Shipped solo during a ~1-hour online sprint hosted by TechnoJam Club.",
-      "Orchestrated web discovery, content extraction, Gemini rate-limit fallback, and schema-validated output using Pydantic.",
-      "Packaged into a Streamlit interface with one-click Markdown and JSON report exports.",
+      "Shipped solo in a ~1-hour online sprint with TechnoJam Club.",
+      "Chains web extraction, Gemini fallback synthesis, and Pydantic schemas.",
+      "One-click Markdown and JSON exports in Streamlit.",
     ],
   },
 ];
@@ -399,7 +386,7 @@ const SUPPLEMENTAL_SKILL_PROJECTS = [
     year: "2025 — 2026",
     role: "Java OOP, Matrices, Recursion & Algorithms",
     summary:
-      "Collection of 40+ standalone Java programs covering 2D matrices, recursion, string algorithms, sorting, and object-oriented design from ISC through B.Tech CSE.",
+      "40+ standalone Java programs covering 2D matrices, recursion, strings, sorting, and OOP.",
     leadMetric: "40+ Handwritten Java Programs · Core CS Foundation",
     stack: ["Java", "Git & GitHub"],
     links: [
@@ -414,18 +401,15 @@ const SUPPLEMENTAL_SKILL_PROJECTS = [
       { label: "Language", value: "Java" },
       { label: "Scope", value: "ISC → B.Tech" },
     ],
-    architecture: [
-      "Problem Specification ──▶ Java OOP Class Design",
-      "                            │",
-      "                            ▼",
-      "     Matrix / String / Recursive Algorithm Logic",
-      "                            │",
-      "                            ▼",
-      "            CLI & Swing Verification Suites",
-    ].join("\n"),
+    archSteps: [
+      { title: "Problem Spec", sub: "Inputs & edge cases", kind: "input" },
+      { title: "Java OOP Design", sub: "Modular classes & methods", kind: "core" },
+      { title: "Core Algorithm", sub: "Matrix, string & recursion", kind: "core" },
+      { title: "CLI / Swing Suite", sub: "Verified test runs", kind: "output" },
+    ],
     highlights: [
-      "Authored 40+ standalone Java programs spanning 2D matrix transposition and rotation, anagram generators, number theory, and custom OOP classes.",
-      "Built as core programming practice from Little Flower School (CISCE/ISC) into B.Tech CSE.",
+      "40+ handwritten Java programs across matrices, recursion, and OOP.",
+      "Core CS foundation from CISCE/ISC through B.Tech CSE.",
     ],
   },
 ];
@@ -640,9 +624,11 @@ themeToggleBtn?.addEventListener("click", () => {
   showToast(next === "dark" ? "Dark mode" : "Light mode");
 });
 
+const BG_MOTION_STORAGE_KEY = "arpit-bg-motion-v2";
+
 function readStoredBgMotion() {
   try {
-    const val = localStorage.getItem("arpit-bg-motion");
+    const val = localStorage.getItem(BG_MOTION_STORAGE_KEY);
     return val === "paused" || val === "running" ? val : null;
   } catch {
     return null;
@@ -650,10 +636,7 @@ function readStoredBgMotion() {
 }
 
 function isBgMotionRunning() {
-  const attr = document.documentElement.getAttribute("data-bg-motion");
-  if (attr === "paused") return false;
-  if (attr === "running") return true;
-  return !prefersReducedMotion();
+  return document.documentElement.getAttribute("data-bg-motion") !== "paused";
 }
 
 function syncBgMotionButton() {
@@ -667,18 +650,17 @@ function syncBgMotionButton() {
 
 function initBgMotionControl() {
   const stored = readStoredBgMotion();
-  if (stored === "paused" || stored === "running") {
-    document.documentElement.setAttribute("data-bg-motion", stored);
-  } else {
-    document.documentElement.removeAttribute("data-bg-motion");
-  }
+  document.documentElement.setAttribute(
+    "data-bg-motion",
+    stored === "paused" ? "paused" : "running"
+  );
   syncBgMotionButton();
 
   toggleMotionBtn?.addEventListener("click", () => {
     const next = isBgMotionRunning() ? "paused" : "running";
     document.documentElement.setAttribute("data-bg-motion", next);
     try {
-      localStorage.setItem("arpit-bg-motion", next);
+      localStorage.setItem(BG_MOTION_STORAGE_KEY, next);
     } catch {}
     syncBgMotionButton();
   });
@@ -3374,6 +3356,126 @@ function cycleDrawerProject(delta) {
 drawerPrevBtn?.addEventListener("click", () => cycleDrawerProject(-1));
 drawerNextBtn?.addEventListener("click", () => cycleDrawerProject(1));
 
+function renderArchSvg(project) {
+  const steps = Array.isArray(project.archSteps) ? project.archSteps : [];
+  if (!steps.length) return "";
+
+  const safeId = escapeAttr(project.id).replace(/[^a-zA-Z0-9_-]/g, "");
+  const markerId = `arch-arrow-${safeId}`;
+  const W = 440;
+  const cx = 220;
+  const nodeH = 54;
+  const gapY = 24;
+  const padY = 12;
+  let y = padY;
+  const shapes = [];
+  const connectors = [];
+
+  const drawNode = (x, top, w, step, idxLabel) => {
+    const isCore = step.kind === "core";
+    const isOut = step.kind === "output";
+    const stroke = isCore
+      ? "var(--accent)"
+      : isOut
+        ? "var(--accent-warm)"
+        : "var(--border-strong)";
+    const accentBar = isCore
+      ? `<rect x="${x}" y="${top + 10}" width="3.5" height="${nodeH - 20}" rx="1.75" fill="var(--accent)" />`
+      : isOut
+        ? `<rect x="${x}" y="${top + 10}" width="3.5" height="${nodeH - 20}" rx="1.75" fill="var(--accent-warm)" />`
+        : "";
+    const stepBadge = idxLabel
+      ? `<text x="${x + w - 12}" y="${top + 22}" text-anchor="end" class="arch-svg__idx">${escapeAttr(idxLabel)}</text>`
+      : "";
+    shapes.push(`
+      <g class="arch-svg__node">
+        <rect x="${x}" y="${top}" width="${w}" height="${nodeH}" rx="9" ry="9" fill="var(--bg-surface-solid)" stroke="${stroke}" stroke-width="${isCore || isOut ? "1.4" : "1.1"}" />
+        ${accentBar}
+        <text x="${x + 14}" y="${top + 22}" class="arch-svg__title">${escapeAttr(step.title)}</text>
+        <text x="${x + 14}" y="${top + 40}" class="arch-svg__sub">${escapeAttr(step.sub || "")}</text>
+        ${stepBadge}
+      </g>
+    `);
+  };
+
+  let stepNum = 1;
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i];
+    const nextIsBranch = i < steps.length - 1 && Array.isArray(steps[i + 1].branch);
+
+    if (Array.isArray(step.branch) && step.branch.length === 2) {
+      const bw = 196;
+      const lx = 16;
+      const rx = W - 16 - bw;
+      const lcx = lx + bw / 2;
+      const rcx = rx + bw / 2;
+      drawNode(lx, y, bw, { ...step.branch[0], kind: "core" }, `${stepNum}A`);
+      drawNode(rx, y, bw, { ...step.branch[1], kind: "core" }, `${stepNum}B`);
+      stepNum += 1;
+
+      if (i < steps.length - 1) {
+        const yBot = y + nodeH;
+        const yMid = yBot + gapY / 2;
+        const yNext = yBot + gapY;
+        connectors.push(`
+          <path d="M ${lcx} ${yBot} V ${yMid} H ${cx}" class="arch-svg__wire" />
+          <path d="M ${rcx} ${yBot} V ${yMid} H ${cx}" class="arch-svg__wire" />
+          <path d="M ${cx} ${yMid} V ${yNext - 3}" class="arch-svg__wire" marker-end="url(#${markerId})" />
+          <circle cx="${cx}" cy="${yMid}" r="2.8" class="arch-svg__pad" />
+        `);
+      }
+    } else {
+      const nw = 376;
+      const nx = (W - nw) / 2;
+      drawNode(nx, y, nw, step, `0${stepNum}`);
+      stepNum += 1;
+
+      if (nextIsBranch) {
+        const bw = 196;
+        const lcx = 16 + bw / 2;
+        const rcx = W - 16 - bw + bw / 2;
+        const yBot = y + nodeH;
+        const yMid = yBot + gapY / 2;
+        const yNext = yBot + gapY;
+        connectors.push(`
+          <path d="M ${cx} ${yBot} V ${yMid}" class="arch-svg__wire" />
+          <path d="M ${cx} ${yMid} H ${lcx} V ${yNext - 3}" class="arch-svg__wire" marker-end="url(#${markerId})" />
+          <path d="M ${cx} ${yMid} H ${rcx} V ${yNext - 3}" class="arch-svg__wire" marker-end="url(#${markerId})" />
+          <circle cx="${cx}" cy="${yMid}" r="2.8" class="arch-svg__pad" />
+        `);
+      } else if (i < steps.length - 1) {
+        const yBot = y + nodeH;
+        const yNext = yBot + gapY;
+        connectors.push(`
+          <path d="M ${cx} ${yBot} V ${yNext - 3}" class="arch-svg__wire" marker-end="url(#${markerId})" />
+          <circle cx="${cx}" cy="${yBot}" r="2.4" class="arch-svg__pad" />
+        `);
+      }
+    }
+    y += nodeH + (i < steps.length - 1 ? gapY : 0);
+  }
+
+  const flowDesc = steps
+    .map((s) =>
+      Array.isArray(s.branch)
+        ? `(${s.branch.map((b) => b.title).join(" / ")})`
+        : s.title
+    )
+    .join(" → ");
+  const totalH = y + padY;
+  return `
+    <svg class="arch-svg" viewBox="0 0 ${W} ${totalH}" role="img" aria-label="${escapeAttr(`${project.title} architecture: ${flowDesc}`)}">
+      <defs>
+        <marker id="${markerId}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      ${connectors.join("")}
+      ${shapes.join("")}
+    </svg>
+  `;
+}
+
 function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
   const project = ALL_LOOKUP_PROJECTS.find((p) => p.id === projectId);
   if (!project || !projectDrawer) return;
@@ -3459,7 +3561,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
 
     <div>
       <div class="drawer-label">System Flow</div>
-      <div class="arch-flow">${project.architecture}</div>
+      <div class="arch-flow">${renderArchSvg(project)}</div>
     </div>
 
     <div>

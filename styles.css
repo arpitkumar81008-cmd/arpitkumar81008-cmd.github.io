@@ -3027,8 +3027,16 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
   box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-card);
 }
 
+.certs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 .certs-heading {
-  margin: 0 0 1rem;
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   text-transform: uppercase;
@@ -3054,7 +3062,9 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
 .cert-card {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  justify-content: space-between;
+  gap: 0.45rem;
+  height: 100%;
   padding: 0.9rem 1.05rem;
   border-radius: 13px;
   background: var(--bg-surface);
@@ -3062,6 +3072,16 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .cert-card__title {
@@ -3071,10 +3091,24 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
   color: var(--ink-primary);
 }
 
+.cert-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .cert-card__issuer {
   font-family: var(--font-mono);
   font-size: 0.69rem;
   color: var(--ink-muted);
+}
+
+.cert-card__link {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -3647,6 +3681,19 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
   margin-bottom: 0;
 }
 
+.resume-cert-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media screen {
+  .resume-cert-link:hover,
+  .resume-cert-link:focus-visible {
+    color: var(--resume-accent);
+    text-decoration: underline;
+  }
+}
+
 .resume-stat-row {
   display: flex;
   align-items: center;
@@ -4028,15 +4075,52 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
 }
 
 .arch-flow {
-  padding: 1rem;
-  border-radius: 10px;
+  padding: 0.75rem;
+  border-radius: 12px;
   background: var(--bg-canvas);
   border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arch-svg__wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.55;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  opacity: 0.78;
+}
+
+.arch-svg__pad {
+  fill: var(--bg-canvas);
+  stroke: var(--accent-warm);
+  stroke-width: 1.45;
+}
+
+.arch-svg__title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink-primary);
+}
+
+.arch-svg__sub {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
-  line-height: 1.65;
-  overflow-x: auto;
-  white-space: pre;
+  font-size: 11px;
+  fill: var(--ink-muted);
+}
+
+.arch-svg__idx {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--ink-muted);
+  opacity: 0.7;
 }
 
 .drawer-list {
@@ -4769,12 +4853,12 @@ html[data-bg-motion="paused"] #bg-tech-tree .ot-svg {
     transition: none;
   }
 
-  .dock-active-pill,
-  .bento-slide .project-card,
-  .sticky-note__paper,
-  .skill-pill,
-  .skill-pill::after,
-  .hero-portrait-card {
+  html:not([data-bg-motion="running"]) .dock-active-pill,
+  html:not([data-bg-motion="running"]) .bento-slide .project-card,
+  html:not([data-bg-motion="running"]) .sticky-note__paper,
+  html:not([data-bg-motion="running"]) .skill-pill,
+  html:not([data-bg-motion="running"]) .skill-pill::after,
+  html:not([data-bg-motion="running"]) .hero-portrait-card {
     transition: none;
     animation: none !important;
   }

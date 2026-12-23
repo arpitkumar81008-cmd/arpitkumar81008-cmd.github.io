@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bg-motion="running">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,10 +10,11 @@
         if (localStorage.getItem("arpit-theme") === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
         }
-        var bgMotion = localStorage.getItem("arpit-bg-motion");
-        if (bgMotion === "paused" || bgMotion === "running") {
-          document.documentElement.setAttribute("data-bg-motion", bgMotion);
-        }
+        var bgMotion = localStorage.getItem("arpit-bg-motion-v2");
+        document.documentElement.setAttribute(
+          "data-bg-motion",
+          bgMotion === "paused" ? "paused" : "running"
+        );
       } catch (e) {}
       var p = 18000;
       document.documentElement.style.setProperty("--ot-phase", (-((Date.now() % p) / 1000)).toFixed(3) + "s");
@@ -34,12 +35,12 @@
   <meta property="og:url" content="https://arpitkumar81008-cmd.github.io/404.html" />
   <meta property="og:title" content="Page Not Found — Arpit Kumar Gupta" />
   <meta property="og:description" content="Return to Arpit Kumar Gupta's B.Tech CSE portfolio." />
-  <meta property="og:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png" />
+  <meta property="og:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png?v=23" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Arpit_omil" />
   <meta name="twitter:title" content="Page Not Found — Arpit Kumar Gupta" />
   <meta name="twitter:description" content="Return to Arpit Kumar Gupta's portfolio." />
-  <meta name="twitter:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png" />
+  <meta name="twitter:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png?v=23" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +48,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=22" />
+  <link rel="stylesheet" href="/styles.css?v=23" />
 </head>
 <body data-active-page="404">
   <!-- SHELL:BG -->
@@ -631,7 +632,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
-  <script src="/app.js?v=22" defer></script>
+  <script src="/app.js?v=23" defer></script>
   <!-- /SHELL:FOOTER-OVERLAYS -->
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bg-motion="running">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,10 +10,11 @@
         if (localStorage.getItem("arpit-theme") === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
         }
-        var bgMotion = localStorage.getItem("arpit-bg-motion");
-        if (bgMotion === "paused" || bgMotion === "running") {
-          document.documentElement.setAttribute("data-bg-motion", bgMotion);
-        }
+        var bgMotion = localStorage.getItem("arpit-bg-motion-v2");
+        document.documentElement.setAttribute(
+          "data-bg-motion",
+          bgMotion === "paused" ? "paused" : "running"
+        );
       } catch (e) {}
       var p = 18000;
       document.documentElement.style.setProperty("--ot-phase", (-((Date.now() % p) / 1000)).toFixed(3) + "s");
@@ -33,12 +34,12 @@
   <meta property="og:url" content="https://arpitkumar81008-cmd.github.io/about.html" />
   <meta property="og:title" content="About, Skills &amp; Education — Arpit Kumar Gupta" />
   <meta property="og:description" content="B.Tech CSE Candidate | Java & C++ | Aspiring Software Engineer. Skills, certifications, and live coding activity." />
-  <meta property="og:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png" />
+  <meta property="og:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png?v=23" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Arpit_omil" />
   <meta name="twitter:title" content="About &amp; Skills — Arpit Kumar Gupta" />
   <meta name="twitter:description" content="Core CS (C, C++, Java, HTML), Google Cloud, hardware prototyping, and certifications." />
-  <meta name="twitter:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png" />
+  <meta name="twitter:image" content="https://arpitkumar81008-cmd.github.io/assets/og-card.png?v=23" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +47,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=22" />
+  <link rel="stylesheet" href="./styles.css?v=23" />
 </head>
 <body data-active-page="about">
   <!-- SHELL:BG -->
@@ -634,8 +635,7 @@
           <h3 class="edu-heading">B.Tech in Computer Science &amp; Engineering</h3>
           <p class="edu-place">Galgotias University · Greater Noida</p>
           <p class="edu-text">
-            Building core systems and programming foundations in C, C++, Java, and HTML alongside
-            embedded hardware prototyping, TechnoJam Club sprints, and university hackathons.
+            C, C++, Java, HTML, embedded hardware prototyping, TechnoJam Club sprints, and hackathons.
           </p>
         </div>
 
@@ -644,8 +644,7 @@
           <h3 class="edu-heading">Little Flower School, Dharampur</h3>
           <p class="edu-place">Gorakhpur, Uttar Pradesh</p>
           <p class="edu-text">
-            Science (PCM with Computer Science) under the CISCE / ISC board (Classes VI–XII),
-            establishing strong fundamentals in Java, data structures, and technical communication.
+            PCM with Computer Science (CISCE / ISC, Classes VI–XII) — Java and data structures.
           </p>
         </div>
 
@@ -654,7 +653,7 @@
           <h3 class="edu-heading">St. Joseph's School, Civil Lines</h3>
           <p class="edu-place">Gorakhpur, Uttar Pradesh</p>
           <p class="edu-text">
-            Primary schooling under the ICSE curriculum in Gorakhpur.
+            Primary schooling under the ICSE curriculum.
           </p>
         </div>
 
@@ -663,34 +662,46 @@
           <h3 class="edu-heading">Pitching &amp; Hardware Integration</h3>
           <p class="edu-place">TechnoJam Club · Hackathons</p>
           <p class="edu-text">
-            Active contributor to rapid club sprints, microcontroller wiring and bench debugging,
-            and live technical demonstrations before judging panels.
+            Rapid club sprints, microcontroller bench debugging, and live technical demos.
           </p>
         </div>
       </div>
 
       <div id="certifications" class="certs-block reveal" style="--stagger: 2">
-        <h3 class="certs-heading">Certifications</h3>
+        <div class="certs-head">
+          <h3 class="certs-heading">Certifications</h3>
+          <a href="https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/details/certifications/" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn Credentials ↗</a>
+        </div>
         <ul class="certs-grid">
-          <li class="cert-card">
-            <span class="cert-card__title">Build a Website on Google Cloud</span>
-            <span class="cert-card__issuer">Google Cloud</span>
+          <li>
+            <a href="https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-card">
+              <span class="cert-card__title">Build a Website on Google Cloud</span>
+              <span class="cert-card__meta"><span class="cert-card__issuer">Google Cloud</span><span class="cert-card__link">LinkedIn ↗</span></span>
+            </a>
           </li>
-          <li class="cert-card">
-            <span class="cert-card__title">Configure Service Accounts and IAM Roles for Google Cloud</span>
-            <span class="cert-card__issuer">Google Cloud</span>
+          <li>
+            <a href="https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-card">
+              <span class="cert-card__title">Configure Service Accounts and IAM Roles for Google Cloud</span>
+              <span class="cert-card__meta"><span class="cert-card__issuer">Google Cloud</span><span class="cert-card__link">LinkedIn ↗</span></span>
+            </a>
           </li>
-          <li class="cert-card">
-            <span class="cert-card__title">Develop AI-Powered Prototypes in Google AI Studio</span>
-            <span class="cert-card__issuer">Google Cloud</span>
+          <li>
+            <a href="https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-card">
+              <span class="cert-card__title">Develop AI-Powered Prototypes in Google AI Studio</span>
+              <span class="cert-card__meta"><span class="cert-card__issuer">Google Cloud</span><span class="cert-card__link">LinkedIn ↗</span></span>
+            </a>
           </li>
-          <li class="cert-card">
-            <span class="cert-card__title">C Programming for Beginners: Complete C Programming Fundamentals</span>
-            <span class="cert-card__issuer">Certification</span>
+          <li>
+            <a href="https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-card">
+              <span class="cert-card__title">C Programming for Beginners: Complete C Programming Fundamentals</span>
+              <span class="cert-card__meta"><span class="cert-card__issuer">Certification</span><span class="cert-card__link">LinkedIn ↗</span></span>
+            </a>
           </li>
-          <li class="cert-card">
-            <span class="cert-card__title">100 Days of C</span>
-            <span class="cert-card__issuer">Certification</span>
+          <li>
+            <a href="https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-card">
+              <span class="cert-card__title">100 Days of C</span>
+              <span class="cert-card__meta"><span class="cert-card__issuer">Certification</span><span class="cert-card__link">LinkedIn ↗</span></span>
+            </a>
           </li>
         </ul>
       </div>
@@ -772,7 +783,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
-  <script src="./app.js?v=22" defer></script>
+  <script src="./app.js?v=23" defer></script>
   <!-- /SHELL:FOOTER-OVERLAYS -->
 </body>
 </html>
