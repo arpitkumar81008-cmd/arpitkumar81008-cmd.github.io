@@ -23,6 +23,7 @@
   <title>Arpit Kumar Gupta — B.Tech CSE Portfolio</title>
   <meta name="description" content="Arpit Kumar Gupta — B.Tech CSE candidate building with C, C++, Java, HTML, embedded hardware, and web systems." />
   <link rel="canonical" href="https://arpitkumar81008-cmd.github.io/" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#dce5df" id="meta-theme-color" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -45,7 +46,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body data-active-page="home">
   <!-- SHELL:BG -->
@@ -474,6 +475,7 @@
     </svg>
   </div>
   <!-- /SHELL:BG -->
+  <div class="pcb-cursor-halo" aria-hidden="true"></div>
 
   <!-- SHELL:DOCK -->
   <div class="scroll-progress" aria-hidden="true">
@@ -572,6 +574,7 @@
 
         <figure class="hero-portrait-card reveal" style="--stagger: 1">
           <div class="hero-portrait-frame">
+            <div class="portrait-pcb-plane" aria-hidden="true"></div>
             <img
               src="./assets/hero-portrait.png"
               alt="Arpit Kumar Gupta studio portrait"
@@ -581,6 +584,7 @@
               loading="eager"
               decoding="async"
             />
+            <div class="portrait-glare" aria-hidden="true"></div>
           </div>
           <figcaption class="hero-portrait-caption">
             <span class="hero-portrait-name">Arpit Kumar Gupta</span>
@@ -590,16 +594,16 @@
 
       <dl class="facts-strip glass-spotlight reveal" style="--stagger: 1">
         <div class="fact-cell">
-          <dt>Core Languages</dt>
+          <dt>Languages</dt>
           <dd>C, C++, Java, HTML</dd>
         </div>
         <div class="fact-cell">
           <dt>Competitions</dt>
-          <dd>2× 1st Place · 6th SIH 2026</dd>
+          <dd><a href="./work.html#hackathons" class="fact-stat-link">2× 1st Place · 6th SIH 2026</a></dd>
         </div>
         <div class="fact-cell">
-          <dt>Live Activity</dt>
-          <dd><span data-live-gh-contribs>126</span> GitHub · <span data-live-lc-total>18</span> LeetCode</dd>
+          <dt>GitHub &amp; LeetCode</dt>
+          <dd><a href="./about.html#activity" class="fact-stat-link"><span data-live-gh-contribs>126</span> GitHub · <span data-live-lc-total>18</span> LeetCode</a></dd>
         </div>
         <div class="fact-cell">
           <dt>Profiles</dt>
@@ -622,46 +626,22 @@
 
       <div class="doorway-grid">
         <a href="./work.html" class="doorway-card glass-spotlight reveal" style="--stagger: 0">
-          <div>
-            <span class="doorway-index">Projects &amp; Hackathons</span>
-            <h3 class="doorway-title">Selected Work &amp; Competitions</h3>
-            <p class="doorway-desc">
-              Live demos, embedded ESP32-S3 hardware, line-follower robotics, and 11 competition photos.
-            </p>
-          </div>
-          <span class="doorway-cta">Browse 6 builds &amp; 4 events →</span>
+          <h3 class="doorway-title">Selected Work &amp; Competitions</h3>
+          <span class="doorway-cta">Browse projects &amp; events →</span>
         </a>
 
         <a href="./about.html" class="doorway-card glass-spotlight reveal" style="--stagger: 1">
-          <div>
-            <span class="doorway-index">Background</span>
-            <h3 class="doorway-title">Skills, Activity &amp; Education</h3>
-            <p class="doorway-desc">
-              Core languages, cloud and hardware tooling, live GitHub &amp; LeetCode heatmaps, and certifications.
-            </p>
-          </div>
+          <h3 class="doorway-title">Skills, Activity &amp; Education</h3>
           <span class="doorway-cta">Open About →</span>
         </a>
 
         <a href="./resume.html" class="doorway-card glass-spotlight reveal" style="--stagger: 2">
-          <div>
-            <span class="doorway-index">Resume</span>
-            <h3 class="doorway-title">One-Page Resume &amp; PDF</h3>
-            <p class="doorway-desc">
-              Two-column ATS-friendly resume with live LeetCode count, certifications, and direct PDF download.
-            </p>
-          </div>
+          <h3 class="doorway-title">One-Page Resume &amp; PDF</h3>
           <span class="doorway-cta">View Resume →</span>
         </a>
 
         <a href="./contact.html" class="doorway-card glass-spotlight reveal" style="--stagger: 3">
-          <div>
-            <span class="doorway-index">Contact</span>
-            <h3 class="doorway-title">Collaborations &amp; Internships</h3>
-            <p class="doorway-desc">
-              Open to hackathon teams, student engineering collaborations, and software or hardware internships.
-            </p>
-          </div>
+          <h3 class="doorway-title">Collaborations &amp; Internships</h3>
           <span class="doorway-cta">Get in touch →</span>
         </a>
       </div>
@@ -683,7 +663,6 @@
     <div class="hackathons-modal" data-lenis-prevent>
       <div class="hackathons-modal__header">
         <div>
-          <span class="activity-card__label">Verified Record</span>
           <h2 id="hackathons-grid-title" class="hackathons-modal__title">All Hackathons &amp; Competitions</h2>
         </div>
         <button type="button" class="close-btn" data-close-hackathons-grid aria-label="Close complete hackathons list">Close</button>
@@ -735,8 +714,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="./app.js?v=18" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
+  <script src="./app.js?v=22" defer></script>
   <!-- /SHELL:FOOTER-OVERLAYS -->
 </body>
 </html>

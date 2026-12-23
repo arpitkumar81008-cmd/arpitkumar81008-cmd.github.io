@@ -23,6 +23,7 @@
   <title>Selected Work &amp; Hackathons — Arpit Kumar Gupta</title>
   <meta name="description" content="Projects and hackathon builds by Arpit Kumar Gupta spanning web apps, ESP32-S3 hardware, line-follower robotics, and Python systems." />
   <link rel="canonical" href="https://arpitkumar81008-cmd.github.io/work.html" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#dce5df" id="meta-theme-color" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -45,7 +46,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body data-active-page="work">
   <!-- SHELL:BG -->
@@ -474,6 +475,7 @@
     </svg>
   </div>
   <!-- /SHELL:BG -->
+  <div class="pcb-cursor-halo" aria-hidden="true"></div>
 
   <!-- SHELL:DOCK -->
   <div class="scroll-progress" aria-hidden="true">
@@ -547,7 +549,6 @@
     <section id="work" class="section section--first">
       <div class="section-head reveal">
         <div>
-          <p class="hero-kicker">Projects</p>
           <h1 class="page-title">Selected Work</h1>
         </div>
 
@@ -572,7 +573,6 @@
     <section id="hackathons" class="section">
       <div class="section-head">
         <div>
-          <p class="hero-kicker">Competitions</p>
           <h2 class="section-title">Hackathons &amp; Competitions</h2>
         </div>
         <button type="button" id="open-hackathons-grid-btn" class="btn btn-outline">View Complete List (Grid)</button>
@@ -586,9 +586,9 @@
                 <span class="sticky-note__rank">1st Place</span>
                 <span class="sticky-note__meta">Unprompted Hackathon · IEEE GUSB TEMS · 2026</span>
               </div>
-              <h3 class="sticky-note__title">Meridian × Proxy — Timezone Burnout Tracker &amp; Async Proxy</h3>
+              <h3 class="sticky-note__title">Meridian × Proxy</h3>
               <p class="sticky-note__desc">
-                Designed the <strong>Meridian</strong> burnout-tracking module to flag overtime and late-night meetings per teammate and rotate global meeting schedules fairly alongside Proxy async summaries.
+                Built the <strong>Meridian</strong> dashboard tracking overtime and late-night meeting load alongside Proxy async meeting summaries.
               </p>
               <div class="sticky-note__proofs" aria-label="Unprompted Hackathon photos">
                 <button type="button" class="proof-thumb" data-proof-project="meridian-proxy" data-proof-idx="0" aria-label="Enlarge team at venue photo">
@@ -613,9 +613,9 @@
                 <span class="sticky-note__rank">1st Place</span>
                 <span class="sticky-note__meta">The Problem Protocol · IEEE Student Branch · 2026</span>
               </div>
-              <h3 class="sticky-note__title">Campus Water Leak Reporting &amp; Conservation Portal</h3>
+              <h3 class="sticky-note__title">Campus Water Leak Portal</h3>
               <p class="sticky-note__desc">
-                Built the leak-reporting web app where campus users upload leak photos pinned with <strong>Google Maps API</strong> coordinates, routing tickets straight to maintenance crews.
+                Web portal for uploading campus water leak photos pinned with <strong>Google Maps API</strong> coordinates for maintenance dispatch.
               </p>
               <div class="sticky-note__proofs" aria-label="The Problem Protocol photos">
                 <button type="button" class="proof-thumb" data-proof-project="campus-water-conservation" data-proof-idx="0" aria-label="Enlarge 1st Place award photo">
@@ -640,9 +640,9 @@
                 <span class="sticky-note__rank is-secondary">6th Place</span>
                 <span class="sticky-note__meta">Smart India Hackathon (SIH) 2026 · Internal Round</span>
               </div>
-              <h3 class="sticky-note__title">ESP32-S3 Edge AI Voice Assistant</h3>
+              <h3 class="sticky-note__title">ESP32-S3 Voice Assistant</h3>
               <p class="sticky-note__desc">
-                Soldered and wired the <strong>ESP32-S3 + INMP441</strong> breadboard rig, compiled and flashed team firmware onto the microcontroller, and led the live ~1.5s latency jury demo.
+                Soldered the <strong>ESP32-S3 + INMP441</strong> I2S microphone rig, flashed compiled C/C++ firmware, and ran the live ~1.5s latency jury demo.
               </p>
               <div class="sticky-note__proofs" aria-label="SIH 2026 prototype and jury photos">
                 <button type="button" class="proof-thumb" data-proof-project="sih-voice-assistant" data-proof-idx="0" aria-label="Enlarge jury pitch photo">
@@ -671,9 +671,9 @@
                 <span class="sticky-note__rank is-secondary">Zonals</span>
                 <span class="sticky-note__meta">Techfest IIT Bombay Zonals · South Asian University, Delhi · 2026</span>
               </div>
-              <h3 class="sticky-note__title">Mesmerize — Autonomous Line Follower Robot</h3>
+              <h3 class="sticky-note__title">Mesmerize — Autonomous Line Follower</h3>
               <p class="sticky-note__desc">
-                Built and bench-tested a custom 3D-printed line follower featuring a <strong>5-channel IR sensor array</strong>, <strong>Arduino Nano</strong>, and <strong>L298N motor driver</strong> at SAU Delhi.
+                Assembled and calibrated a 3D-printed line follower using a <strong>5-channel IR sensor array</strong>, <strong>Arduino Nano</strong>, and <strong>L298N motor driver</strong>.
               </p>
               <div class="sticky-note__proofs" aria-label="Techfest IIT Bombay Zonals Mesmerize photos">
                 <button type="button" class="proof-thumb" data-proof-project="techfest-mesmerize" data-proof-idx="0" aria-label="Enlarge team and robot photo">
@@ -725,7 +725,6 @@
     <div class="hackathons-modal" data-lenis-prevent>
       <div class="hackathons-modal__header">
         <div>
-          <span class="activity-card__label">Verified Record</span>
           <h2 id="hackathons-grid-title" class="hackathons-modal__title">All Hackathons &amp; Competitions</h2>
         </div>
         <button type="button" class="close-btn" data-close-hackathons-grid aria-label="Close complete hackathons list">Close</button>
@@ -777,8 +776,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="./app.js?v=18" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
+  <script src="./app.js?v=22" defer></script>
   <!-- /SHELL:FOOTER-OVERLAYS -->
 </body>
 </html>

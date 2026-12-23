@@ -23,6 +23,7 @@
   <title>Resume — Arpit Kumar Gupta</title>
   <meta name="description" content="One-page ATS resume for Arpit Kumar Gupta — B.Tech CSE candidate skilled in C, C++, Java, HTML, Google Cloud, embedded hardware, and live coding stats." />
   <link rel="canonical" href="https://arpitkumar81008-cmd.github.io/resume.html" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#dce5df" id="meta-theme-color" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -45,7 +46,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body data-active-page="resume">
   <!-- SHELL:BG -->
@@ -474,6 +475,7 @@
     </svg>
   </div>
   <!-- /SHELL:BG -->
+  <div class="pcb-cursor-halo" aria-hidden="true"></div>
 
   <!-- SHELL:DOCK -->
   <div class="scroll-progress" aria-hidden="true">
@@ -546,9 +548,6 @@
   <main id="main-content" class="page-shell" data-page="resume" tabindex="-1">
     <section id="resume-page" class="section section--first resume-page-section">
       <div class="resume-toolbar no-print reveal">
-        <div>
-          <p class="hero-kicker">Resume</p>
-        </div>
         <div class="resume-toolbar__actions">
           <a href="./assets/Arpit_Kumar_Gupta_Resume.pdf" download="Arpit_Kumar_Gupta_Resume.pdf" class="btn btn-primary">Download PDF</a>
           <button type="button" id="print-resume-btn" class="btn btn-outline">Print A4</button>
@@ -648,7 +647,7 @@
 
                 <div class="resume-project">
                   <div class="resume-row">
-                    <strong>ESP32-S3 Edge AI Voice Assistant (SIH 2026)</strong>
+                    <strong>ESP32-S3 Voice Assistant (SIH 2026)</strong>
                     <a href="https://github.com/arpitkumar81008-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
                   </div>
                   <p class="resume-muted">C · C++ · ESP32-S3 · INMP441 I2S · Hardware Soldering · FastAPI</p>
@@ -757,50 +756,32 @@
       <section id="activity" class="activity-section no-print" aria-labelledby="resume-activity-title">
         <div class="section-head reveal">
           <div>
-            <h2 id="resume-activity-title" class="section-title">Live GitHub &amp; LeetCode Activity</h2>
+            <h2 id="resume-activity-title" class="section-title">Activity</h2>
           </div>
-          <span class="activity-sync-note" data-live-sync-status>Snapshot synced</span>
         </div>
       <div class="activity-grid reveal" style="--stagger: 1">
         <article class="activity-card">
           <div class="activity-card__head">
-            <div>
-              <span class="activity-card__label">GitHub</span>
-              <h3 class="activity-card__metric"><span data-live-gh-contribs>126</span> contributions</h3>
+            <div class="activity-card__title-group">
+              <h3 class="activity-card__title">GitHub</h3>
+              <p class="activity-card__stats"><strong data-live-gh-contribs>126</strong> contributions · <strong data-live-gh-repos>7</strong> repos</p>
             </div>
-            <a href="https://github.com/arpitkumar81008-cmd" target="_blank" rel="noopener noreferrer" class="text-link">github.com/arpitkumar81008-cmd ↗</a>
+            <a href="https://github.com/arpitkumar81008-cmd" target="_blank" rel="noopener noreferrer" class="text-link">@arpitkumar81008-cmd ↗</a>
           </div>
           <div class="activity-heatmap" data-live-gh-heatmap aria-label="GitHub contribution heatmap for the past 26 weeks"></div>
-          <div class="activity-card__foot">
-            <span><strong data-live-gh-repos>7</strong> public repositories</span>
-            <span class="heatmap-legend" aria-hidden="true">
-              Less
-              <i class="hm-swatch--gh" data-level="0"></i>
-              <i class="hm-swatch--gh" data-level="1"></i>
-              <i class="hm-swatch--gh" data-level="2"></i>
-              <i class="hm-swatch--gh" data-level="3"></i>
-              <i class="hm-swatch--gh" data-level="4"></i>
-              More
-            </span>
-          </div>
         </article>
 
         <article class="activity-card">
           <div class="activity-card__head">
-            <div>
-              <span class="activity-card__label">LeetCode</span>
-              <h3 class="activity-card__metric"><span data-live-lc-total>18</span> solved</h3>
+            <div class="activity-card__title-group">
+              <h3 class="activity-card__title">LeetCode</h3>
+              <p class="activity-card__stats"><strong data-live-lc-total>18</strong> solved · <span data-live-lc-easy>12</span> Easy · <span data-live-lc-med>5</span> Med · <span data-live-lc-hard>1</span> Hard</p>
             </div>
-            <div class="lc-breakdown" aria-label="Difficulty breakdown">
-              <span class="lc-pill lc-pill--easy"><strong data-live-lc-easy>12</strong> E</span>
-              <span class="lc-pill lc-pill--med"><strong data-live-lc-med>5</strong> M</span>
-              <span class="lc-pill lc-pill--hard"><strong data-live-lc-hard>1</strong> H</span>
-            </div>
+            <a href="https://leetcode.com/u/ArpitKumarGupta/" target="_blank" rel="noopener noreferrer" class="text-link">ArpitKumarGupta ↗</a>
           </div>
           <div class="activity-heatmap" data-live-lc-heatmap aria-label="LeetCode submission heatmap for the past 26 weeks"></div>
           <div class="activity-card__foot">
             <span><strong data-live-lc-streak>5</strong>d streak · <strong data-live-lc-active>16</strong> active days</span>
-            <a href="https://leetcode.com/u/ArpitKumarGupta/" target="_blank" rel="noopener noreferrer" class="text-link">Profile ↗</a>
           </div>
         </article>
       </div>
@@ -830,7 +811,6 @@
     <div class="hackathons-modal" data-lenis-prevent>
       <div class="hackathons-modal__header">
         <div>
-          <span class="activity-card__label">Verified Record</span>
           <h2 id="hackathons-grid-title" class="hackathons-modal__title">All Hackathons &amp; Competitions</h2>
         </div>
         <button type="button" class="close-btn" data-close-hackathons-grid aria-label="Close complete hackathons list">Close</button>
@@ -882,8 +862,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="./app.js?v=18" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
+  <script src="./app.js?v=22" defer></script>
   <!-- /SHELL:FOOTER-OVERLAYS -->
 </body>
 </html>

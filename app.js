@@ -183,7 +183,7 @@ const PROJECTS = [
   },
   {
     id: "sih-voice-assistant",
-    title: "Edge AI Voice Assistant",
+    title: "ESP32-S3 Voice Assistant",
     category: "hardware",
     bentoSize: "wide",
     badge: "6th Place · SIH 2026",
@@ -442,7 +442,7 @@ const HACKATHONS = [
     event: "Unprompted Hackathon · IEEE GUSB TEMS · 2026",
     role: "Meridian Burnout Module & Pitch",
     summary:
-      "Designed the Meridian burnout tracker to flag overtime and late-night meetings per teammate and rotate schedules fairly alongside Proxy async summaries.",
+      "Built the Meridian dashboard tracking overtime and late-night meeting load alongside Proxy async meeting summaries.",
     demoUrl: "./assets/meridian-demo/dashboard.html",
     demoLabel: "Burnout Dashboard Demo ↗",
     proofs: [
@@ -458,7 +458,7 @@ const HACKATHONS = [
     event: "The Problem Protocol · IEEE Student Branch · 2026",
     role: "Reporting Web App & Maps Flow",
     summary:
-      "Built the campus leak-reporting site where users upload leak photos with Google Maps API coordinates, routing tickets straight to maintenance crews.",
+      "Web portal for uploading campus water leak photos pinned with Google Maps API coordinates for maintenance dispatch.",
     demoUrl: "https://github.com/arpitkumar81008-cmd",
     demoLabel: "GitHub ↗",
     proofs: [
@@ -470,11 +470,11 @@ const HACKATHONS = [
     id: "sih-voice-assistant",
     rank: "6th Place",
     secondary: true,
-    title: "ESP32-S3 Edge AI Voice Assistant",
+    title: "ESP32-S3 Voice Assistant",
     event: "Smart India Hackathon (SIH) 2026 · Internal Round",
     role: "Hardware Soldering, Flashing & Live Pitch",
     summary:
-      "Soldered the ESP32-S3 + INMP441 I2S microphone rig, flashed team firmware onto the microcontroller, and led the live ~1.5s latency jury demo.",
+      "Soldered the ESP32-S3 + INMP441 I2S microphone rig, flashed compiled C/C++ firmware, and ran the live ~1.5s latency jury demo.",
     demoUrl: "./assets/sih-voice-assistant.png",
     demoLabel: "EDA Schematic ↗",
     proofs: [
@@ -491,7 +491,7 @@ const HACKATHONS = [
     event: "Techfest IIT Bombay Zonals · South Asian University, Delhi · 2026",
     role: "Hardware Assembly & Track Debugging",
     summary:
-      "Built and bench-tested a 3D-printed line follower featuring a 5-channel IR array, Arduino Nano, L298N motor driver, and 3× 18650 power pack.",
+      "Assembled and calibrated a 3D-printed line follower using a 5-channel IR sensor array, Arduino Nano, and L298N motor driver.",
     demoUrl: "",
     demoLabel: "",
     proofs: [
@@ -753,12 +753,14 @@ function resolveActiveNavKey(pageId, hash = "") {
   return null;
 }
 
+let currentActiveDockKey = null;
+let scrollSpyLockUntil = 0;
+
 function updateDockPill({ instant = false } = {}) {
   if (!dockTrack || !dockPill) return;
   const activeItem = dockTrack.querySelector('.dock-item[aria-current="page"]');
   if (!activeItem || dockTrack.offsetWidth === 0) {
     dockPill.classList.add("is-hidden");
-    dockPill.style.width = "0px";
     return;
   }
 
@@ -766,8 +768,8 @@ function updateDockPill({ instant = false } = {}) {
   const w = activeItem.offsetWidth;
   if (w <= 0) return;
 
-  const shouldSnap =
-    instant || !dockTrack.classList.contains("has-pill-ready") || prefersReducedMotion();
+  const wasHidden = dockPill.classList.contains("is-hidden") || parseFloat(dockPill.style.width || "0") <= 0;
+  const shouldSnap = instant || !dockTrack.classList.contains("has-pill-ready");
 
   if (shouldSnap) {
     dockPill.style.transition = "none";
@@ -777,6 +779,13 @@ function updateDockPill({ instant = false } = {}) {
     void dockPill.offsetWidth;
     dockTrack.classList.add("has-pill-ready");
     dockPill.style.transition = "";
+  } else if (wasHidden) {
+    dockPill.style.transition = "none";
+    dockPill.style.width = `${w}px`;
+    dockPill.style.transform = `translate3d(${x}px, 0, 0)`;
+    void dockPill.offsetWidth;
+    dockPill.style.transition = "";
+    dockPill.classList.remove("is-hidden");
   } else {
     dockPill.classList.remove("is-hidden");
     dockPill.style.width = `${w}px`;
@@ -784,8 +793,11 @@ function updateDockPill({ instant = false } = {}) {
   }
 }
 
-function setActiveDockRoute(pageId, hash = "", { instant = false } = {}) {
-  const activeKey = resolveActiveNavKey(pageId, hash);
+function setActiveDockKey(activeKey, { instant = false } = {}) {
+  if (activeKey === currentActiveDockKey && dockTrack?.classList.contains("has-pill-ready")) {
+    return;
+  }
+  currentActiveDockKey = activeKey;
 
   dockItems.forEach((item) => {
     const isMatch = activeKey !== null && item.getAttribute("data-nav-key") === activeKey;
@@ -801,7 +813,7 @@ function setActiveDockRoute(pageId, hash = "", { instant = false } = {}) {
     else dockResumeBtn.removeAttribute("aria-current");
   }
 
-  const mobileKey = pageId === "home" ? "home" : activeKey;
+  const mobileKey = currentPageId === "home" && activeKey === null ? "home" : activeKey;
   dockMobileLinks.forEach((link) => {
     const isMatch = mobileKey !== null && link.getAttribute("data-nav-key") === mobileKey;
     link.classList.toggle("is-active", isMatch);
@@ -810,6 +822,33 @@ function setActiveDockRoute(pageId, hash = "", { instant = false } = {}) {
   });
 
   updateDockPill({ instant });
+}
+
+function setActiveDockRoute(pageId, hash = "", { instant = false } = {}) {
+  const activeKey = resolveActiveNavKey(pageId, hash);
+  currentActiveDockKey = "__force__";
+  setActiveDockKey(activeKey, { instant });
+}
+
+function syncScrollSpyDock() {
+  if (performance.now() < scrollSpyLockUntil) return;
+  if (isAnyOverlayOpen()) return;
+  const nearBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+
+  if (currentPageId === "work") {
+    const hackEl = document.getElementById("hackathons");
+    if (!hackEl) return;
+    const top = hackEl.getBoundingClientRect().top;
+    const inHack = top <= window.innerHeight * 0.44 || nearBottom;
+    setActiveDockKey(inHack ? "hackathons" : "work", { instant: false });
+  } else if (currentPageId === "about") {
+    const eduEl = document.getElementById("education");
+    if (!eduEl) return;
+    const top = eduEl.getBoundingClientRect().top;
+    const inEdu = top <= window.innerHeight * 0.44 || nearBottom;
+    setActiveDockKey(inEdu ? "education" : "skills", { instant: false });
+  }
 }
 
 function setMobileDrawerOpen(open) {
@@ -970,6 +1009,7 @@ function onScroll() {
   if (stickyNotes.length) {
     scheduleStickyNoteTuck();
   }
+  syncScrollSpyDock();
   revealVisibleNodes();
 }
 
@@ -1016,6 +1056,7 @@ function scrollToHashTarget(hash, { instant = false } = {}) {
   }
   if (!targetEl) return false;
 
+  scrollSpyLockUntil = performance.now() + 750;
   const headerH = siteHeader?.getBoundingClientRect?.().height || 68;
   const offset = -(Math.round(headerH) + 28);
   const immediate = instant || prefersReducedMotion();
@@ -1235,11 +1276,21 @@ function applyLiveStatsToDOM(stats = currentLiveStats) {
   });
 }
 
+function clampStat(val, fallback = 0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(0, Math.min(999999, Math.floor(n)));
+}
+
 async function fetchJsonWithTimeout(url, timeoutMs = LIVE_FETCH_TIMEOUT_MS) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      referrerPolicy: "no-referrer",
+      credentials: "omit",
+    });
     if (!res.ok) return null;
     return await res.json();
   } catch {
@@ -1276,40 +1327,40 @@ async function refreshLiveStats({ force = false } = {}) {
     let gotAnyLive = false;
 
     if (ghUser && typeof ghUser.public_repos === "number") {
-      nextGh.repos = ghUser.public_repos;
+      nextGh.repos = clampStat(ghUser.public_repos, nextGh.repos);
       gotAnyLive = true;
     }
 
     if (ghContribs && Array.isArray(ghContribs.contributions)) {
       const ghMap = new Map();
       for (const entry of ghContribs.contributions) {
-        if (entry?.date) ghMap.set(entry.date, Number(entry.count || 0));
+        if (entry?.date) ghMap.set(entry.date, clampStat(entry.count, 0));
       }
       nextGh.cells = buildCellsFromDateMap(ghMap);
       if (typeof ghContribs.total?.lastYear === "number") {
-        nextGh.contribs = ghContribs.total.lastYear;
+        nextGh.contribs = clampStat(ghContribs.total.lastYear, nextGh.contribs);
       }
       gotAnyLive = true;
     }
 
     if (lcSolved && typeof lcSolved.solvedProblem === "number") {
-      nextLc.total = lcSolved.solvedProblem;
-      nextLc.easy = Number(lcSolved.easySolved ?? nextLc.easy);
-      nextLc.med = Number(lcSolved.mediumSolved ?? nextLc.med);
-      nextLc.hard = Number(lcSolved.hardSolved ?? nextLc.hard);
+      nextLc.total = clampStat(lcSolved.solvedProblem, nextLc.total);
+      nextLc.easy = clampStat(lcSolved.easySolved, nextLc.easy);
+      nextLc.med = clampStat(lcSolved.mediumSolved, nextLc.med);
+      nextLc.hard = clampStat(lcSolved.hardSolved, nextLc.hard);
       gotAnyLive = true;
     } else {
       const faisal = await fetchJsonWithTimeout(LC_FAISAL_FALLBACK_URL);
       if (faisal && typeof faisal.totalSolved === "number") {
-        nextLc.total = faisal.totalSolved;
-        nextLc.easy = Number(faisal.easySolved ?? nextLc.easy);
-        nextLc.med = Number(faisal.mediumSolved ?? nextLc.med);
-        nextLc.hard = Number(faisal.hardSolved ?? nextLc.hard);
+        nextLc.total = clampStat(faisal.totalSolved, nextLc.total);
+        nextLc.easy = clampStat(faisal.easySolved, nextLc.easy);
+        nextLc.med = clampStat(faisal.mediumSolved, nextLc.med);
+        nextLc.hard = clampStat(faisal.hardSolved, nextLc.hard);
         if (faisal.submissionCalendar) {
           const calMap = parseUnixCalendarMap(faisal.submissionCalendar);
           if (calMap.size > 0) {
             nextLc.cells = buildCellsFromDateMap(calMap);
-            nextLc.activeDays = calMap.size;
+            nextLc.activeDays = clampStat(calMap.size, nextLc.activeDays);
           }
         }
         gotAnyLive = true;
@@ -1317,8 +1368,8 @@ async function refreshLiveStats({ force = false } = {}) {
     }
 
     if (lcCal && typeof lcCal === "object") {
-      if (typeof lcCal.streak === "number") nextLc.streak = lcCal.streak;
-      if (typeof lcCal.totalActiveDays === "number") nextLc.activeDays = lcCal.totalActiveDays;
+      if (typeof lcCal.streak === "number") nextLc.streak = clampStat(lcCal.streak, nextLc.streak);
+      if (typeof lcCal.totalActiveDays === "number") nextLc.activeDays = clampStat(lcCal.totalActiveDays, nextLc.activeDays);
       const calMap = parseUnixCalendarMap(lcCal.submissionCalendar);
       if (calMap.size > 0) {
         nextLc.cells = buildCellsFromDateMap(calMap);
@@ -1349,8 +1400,9 @@ async function refreshLiveStats({ force = false } = {}) {
    7. 3D Angled Side-Preview Center-Snap Bento Carousel (CLONE_PAD = 2)
    ========================================================================== */
 
-const BENTO_DWELL_MS = 4800;
-const BENTO_MANUAL_GRACE_MS = 4000;
+const BENTO_DWELL_MS = 3800;
+const BENTO_MANUAL_GRACE_MS = 3200;
+const BENTO_GLIDE_MS = 460;
 const BENTO_CLONE_PAD = 2;
 
 let activeFilter = "all";
@@ -1360,6 +1412,9 @@ let bentoAbortController = null;
 let bentoAutoTimerId = null;
 let bentoResumeTimeoutId = null;
 let bentoProgrammaticTimeoutId = null;
+let bentoGlideRafId = null;
+let bentoIgnoreScrollUntil = 0;
+let bentoCurrentLeft = 0;
 let bentoScrollDebounceId = null;
 let bentoActiveRealIdx = 0;
 let bentoActiveDomIdx = 0;
@@ -1371,6 +1426,7 @@ let bentoDragging = false;
 let bentoManualPaused = false;
 let bentoProgrammaticLock = false;
 let bentoPendingTarget = null;
+let bentoStageWrapEl = null;
 let bentoViewportEl = null;
 let bentoSlides = [];
 let bentoDots = [];
@@ -1399,9 +1455,18 @@ function clearBentoResumeTimer() {
   }
 }
 
+function cancelBentoGlide() {
+  if (bentoGlideRafId) {
+    cancelAnimationFrame(bentoGlideRafId);
+    bentoGlideRafId = null;
+  }
+  bentoViewportEl?.classList.remove("is-gliding");
+}
+
 function stopBentoShowcase() {
   clearBentoAutoTimer();
   clearBentoResumeTimer();
+  cancelBentoGlide();
   if (bentoProgrammaticTimeoutId) {
     clearTimeout(bentoProgrammaticTimeoutId);
     bentoProgrammaticTimeoutId = null;
@@ -1418,7 +1483,10 @@ function stopBentoShowcase() {
   bentoFocusInside = false;
   bentoDragging = false;
   bentoProgrammaticLock = false;
+  bentoIgnoreScrollUntil = 0;
+  bentoCurrentLeft = 0;
   bentoPendingTarget = null;
+  bentoStageWrapEl = null;
   bentoViewportEl = null;
   bentoSlides = [];
   bentoDots = [];
@@ -1430,6 +1498,9 @@ function stopBentoShowcase() {
 }
 
 function shouldPauseBentoAuto() {
+  if (bentoHovered && bentoStageWrapEl && !bentoStageWrapEl.matches(":hover")) {
+    bentoHovered = false;
+  }
   return (
     bentoRealCount <= 1 ||
     !bentoViewportEl ||
@@ -1439,8 +1510,7 @@ function shouldPauseBentoAuto() {
     bentoDragging ||
     bentoManualPaused ||
     isAnyOverlayOpen() ||
-    document.visibilityState === "hidden" ||
-    prefersReducedMotion()
+    document.visibilityState === "hidden"
   );
 }
 
@@ -1533,6 +1603,13 @@ function syncBentoIndicators(domIdx, { manual = false, updateCounter = true } = 
   }
 }
 
+function getBentoCyclePeriodPx() {
+  if (!bentoViewportEl || bentoClonePad <= 0 || bentoRealCount <= 1) return 0;
+  const a = bentoSlides[bentoClonePad];
+  const b = bentoSlides[bentoClonePad + bentoRealCount];
+  return a && b ? b.offsetLeft - a.offsetLeft : 0;
+}
+
 function teleportIfClone(domIdx) {
   if (!bentoViewportEl || bentoClonePad <= 0 || bentoRealCount <= 1) return domIdx;
   let canonical = domIdx;
@@ -1546,13 +1623,14 @@ function teleportIfClone(domIdx) {
   const targetSlide = bentoSlides[canonical];
   if (!targetSlide) return domIdx;
 
+  const targetLeft = getSlideCenteredScrollLeft(targetSlide);
+  bentoIgnoreScrollUntil = performance.now() + 260;
   bentoViewportEl.classList.add("is-teleporting");
-  bentoViewportEl.scrollLeft = getSlideCenteredScrollLeft(targetSlide);
+  bentoCurrentLeft = targetLeft;
+  bentoViewportEl.scrollLeft = targetLeft;
   syncBentoIndicators(canonical, { manual: false, updateCounter: false });
-  void bentoViewportEl.offsetWidth;
-  requestAnimationFrame(() => {
-    bentoViewportEl?.classList.remove("is-teleporting");
-  });
+  void bentoViewportEl.offsetHeight;
+  bentoViewportEl.classList.remove("is-teleporting");
   return canonical;
 }
 
@@ -1562,6 +1640,7 @@ function flushPendingBentoTarget() {
     bentoProgrammaticTimeoutId = null;
   }
   bentoProgrammaticLock = false;
+  bentoIgnoreScrollUntil = performance.now() + 260;
   if (bentoPendingTarget) {
     const { domIdx, realIdx, manual } = bentoPendingTarget;
     bentoPendingTarget = null;
@@ -1573,20 +1652,63 @@ function flushPendingBentoTarget() {
       bentoCounterEl.textContent = `${realIdx + 1} / ${bentoRealCount}`;
     }
     teleportIfClone(domIdx);
+    if (!manual && !shouldPauseBentoAuto() && !bentoResumeTimeoutId && !bentoAutoTimerId) {
+      scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+    }
   }
 }
 
 function goToDomSlide(targetDomIdx, { manual = false, instant = false } = {}) {
   if (!bentoViewportEl || !bentoViewportEl.isConnected || bentoRealCount <= 1) return;
+
+  const wasGliding = Boolean(bentoGlideRafId);
+  let startLeft = wasGliding ? bentoCurrentLeft : bentoViewportEl.scrollLeft;
+
+  // Pre-step periodic wrap: even mid-glide under rapid clicks, never hit clone walls (0 or len-1)
+  if (bentoClonePad > 0 && bentoRealCount > 1) {
+    const periodPx = getBentoCyclePeriodPx();
+    if (periodPx > 0) {
+      let shifted = false;
+      while (
+        targetDomIdx >= bentoSlides.length - 1 ||
+        (bentoActiveDomIdx >= bentoClonePad + bentoRealCount && targetDomIdx > bentoActiveDomIdx)
+      ) {
+        bentoActiveDomIdx -= bentoRealCount;
+        targetDomIdx -= bentoRealCount;
+        startLeft -= periodPx;
+        shifted = true;
+      }
+      while (
+        targetDomIdx <= 0 ||
+        (bentoActiveDomIdx < bentoClonePad && targetDomIdx < bentoActiveDomIdx)
+      ) {
+        bentoActiveDomIdx += bentoRealCount;
+        targetDomIdx += bentoRealCount;
+        startLeft += periodPx;
+        shifted = true;
+      }
+      if (shifted) {
+        bentoIgnoreScrollUntil = performance.now() + 260;
+        bentoViewportEl.classList.add("is-teleporting");
+        bentoCurrentLeft = startLeft;
+        bentoViewportEl.scrollLeft = startLeft;
+        applySlideDepthClasses(bentoActiveDomIdx);
+        void bentoViewportEl.offsetHeight;
+        bentoViewportEl.classList.remove("is-teleporting");
+      }
+    }
+  }
+
   const clampedDom = Math.max(0, Math.min(bentoSlides.length - 1, targetDomIdx));
   const targetSlide = bentoSlides[clampedDom];
   if (!targetSlide) return;
 
   const realIdx = Number(targetSlide.getAttribute("data-slide-index") || 0);
   const targetLeft = getSlideCenteredScrollLeft(targetSlide);
-  const useInstant = instant || prefersReducedMotion();
-  const alreadySettled = Math.abs(bentoViewportEl.scrollLeft - targetLeft) <= 1.5;
+  const useInstant = Boolean(instant);
+  const alreadySettled = Math.abs(startLeft - targetLeft) <= 1.5;
 
+  cancelBentoGlide();
   if (bentoProgrammaticTimeoutId) {
     clearTimeout(bentoProgrammaticTimeoutId);
     bentoProgrammaticTimeoutId = null;
@@ -1595,25 +1717,58 @@ function goToDomSlide(targetDomIdx, { manual = false, instant = false } = {}) {
 
   if (useInstant || alreadySettled) {
     bentoProgrammaticLock = false;
+    bentoIgnoreScrollUntil = performance.now() + 260;
+    bentoCurrentLeft = targetLeft;
     bentoViewportEl.scrollTo({ left: targetLeft, behavior: "instant" });
     syncBentoIndicators(clampedDom, { manual, updateCounter: true });
     teleportIfClone(clampedDom);
   } else {
     bentoProgrammaticLock = true;
-    syncBentoIndicators(clampedDom, { manual, updateCounter: false });
+    bentoIgnoreScrollUntil = performance.now() + BENTO_GLIDE_MS + 260;
+    syncBentoIndicators(clampedDom, { manual, updateCounter: true });
     bentoPendingTarget = { domIdx: clampedDom, realIdx, manual, targetLeft };
-    bentoViewportEl.scrollTo({ left: targetLeft, behavior: "smooth" });
+
+    const dist = targetLeft - startLeft;
+    const startTs = performance.now();
+    bentoViewportEl.classList.add("is-gliding");
+
+    const stepGlide = (now) => {
+      if (!bentoViewportEl || !bentoViewportEl.isConnected) {
+        bentoGlideRafId = null;
+        return;
+      }
+      const elapsed = now - startTs;
+      const t = Math.min(1, elapsed / BENTO_GLIDE_MS);
+      const eased = 1 - Math.pow(1 - t, 3);
+      bentoIgnoreScrollUntil = performance.now() + 260;
+      bentoCurrentLeft = startLeft + dist * eased;
+      bentoViewportEl.scrollLeft = bentoCurrentLeft;
+
+      if (t < 1) {
+        bentoGlideRafId = requestAnimationFrame(stepGlide);
+      } else {
+        bentoGlideRafId = null;
+        bentoIgnoreScrollUntil = performance.now() + 260;
+        bentoCurrentLeft = targetLeft;
+        bentoViewportEl.scrollLeft = targetLeft;
+        bentoViewportEl.classList.remove("is-gliding");
+        flushPendingBentoTarget();
+      }
+    };
+
+    bentoGlideRafId = requestAnimationFrame(stepGlide);
 
     bentoProgrammaticTimeoutId = setTimeout(() => {
       bentoProgrammaticTimeoutId = null;
-      if (
-        bentoViewportEl?.isConnected &&
-        Math.abs(bentoViewportEl.scrollLeft - targetLeft) > 1.5
-      ) {
-        bentoViewportEl.scrollTo({ left: targetLeft, behavior: "instant" });
+      if (bentoGlideRafId) {
+        cancelBentoGlide();
+        if (bentoViewportEl?.isConnected) {
+          bentoCurrentLeft = targetLeft;
+          bentoViewportEl.scrollLeft = targetLeft;
+        }
+        flushPendingBentoTarget();
       }
-      flushPendingBentoTarget();
-    }, 900);
+    }, BENTO_GLIDE_MS + 350);
   }
 
   if (manual) {
@@ -1737,6 +1892,7 @@ function initBentoShowcase(realCount, clonePad) {
   const slides = Array.from(viewport?.querySelectorAll(":scope > .bento-slide") || []);
   if (!stageWrap || !viewport || realCount <= 1 || slides.length <= 1) return;
 
+  bentoStageWrapEl = stageWrap;
   bentoViewportEl = viewport;
   bentoSlides = slides;
   bentoRealCount = realCount;
@@ -1747,19 +1903,14 @@ function initBentoShowcase(realCount, clonePad) {
   bentoAbortController = new AbortController();
   const { signal } = bentoAbortController;
 
-  let lastControlPointerDownTs = 0;
+  let lastShowcasePointerDownTs = 0;
 
   projectsShowcase.addEventListener(
     "pointerdown",
-    (e) => {
-      if (
-        e.target instanceof Element &&
-        e.target.closest("[data-bento-prev], [data-bento-next], [data-bento-pause], .bento-dot")
-      ) {
-        lastControlPointerDownTs = performance.now();
-      }
+    () => {
+      lastShowcasePointerDownTs = performance.now();
     },
-    { signal }
+    { capture: true, signal }
   );
 
   stageWrap.addEventListener(
@@ -1786,14 +1937,8 @@ function initBentoShowcase(realCount, clonePad) {
 
   projectsShowcase.addEventListener(
     "focusin",
-    (e) => {
-      const fromControlClick =
-        performance.now() - lastControlPointerDownTs < 150 &&
-        e.target instanceof Element &&
-        Boolean(
-          e.target.closest("[data-bento-prev], [data-bento-next], [data-bento-pause], .bento-dot")
-        );
-      if (fromControlClick) return;
+    () => {
+      if (performance.now() - lastShowcasePointerDownTs < 300) return;
       bentoFocusInside = true;
       clearBentoAutoTimer();
     },
@@ -1892,6 +2037,9 @@ function initBentoShowcase(realCount, clonePad) {
     "touchstart",
     () => {
       bentoDragging = true;
+      bentoIgnoreScrollUntil = 0;
+      cancelBentoGlide();
+      bentoProgrammaticLock = false;
       clearBentoAutoTimer();
     },
     { passive: true, signal }
@@ -1918,6 +2066,8 @@ function initBentoShowcase(realCount, clonePad) {
       if (e.target instanceof Element && e.target.closest("a, button")) return;
       isMouseDown = true;
       hasDragged = false;
+      cancelBentoGlide();
+      bentoProgrammaticLock = false;
       dragStartX = e.clientX;
       dragStartScrollLeft = viewport.scrollLeft;
       dragStartDomIdx = bentoActiveDomIdx;
@@ -1934,6 +2084,7 @@ function initBentoShowcase(realCount, clonePad) {
       if (!hasDragged && Math.abs(dx) > 6) {
         hasDragged = true;
         bentoDragging = true;
+        bentoIgnoreScrollUntil = 0;
         viewport.classList.add("is-dragging");
         window.getSelection?.()?.removeAllRanges?.();
       }
@@ -1979,6 +2130,7 @@ function initBentoShowcase(realCount, clonePad) {
     "scrollend",
     () => {
       if (bentoProgrammaticLock) {
+        if (bentoGlideRafId) return;
         if (
           bentoPendingTarget &&
           Math.abs(viewport.scrollLeft - bentoPendingTarget.targetLeft) > 1
@@ -1988,6 +2140,7 @@ function initBentoShowcase(realCount, clonePad) {
         flushPendingBentoTarget();
         return;
       }
+      if (!bentoDragging && performance.now() < bentoIgnoreScrollUntil) return;
       if (!bentoDragging) {
         const nearest = findNearestDomIndex();
         syncBentoIndicators(nearest, { manual: true });
@@ -2002,6 +2155,7 @@ function initBentoShowcase(realCount, clonePad) {
     "scroll",
     () => {
       if (bentoProgrammaticLock) {
+        if (bentoGlideRafId) return;
         if (
           bentoPendingTarget &&
           Math.abs(viewport.scrollLeft - bentoPendingTarget.targetLeft) <= 1.5
@@ -2010,6 +2164,7 @@ function initBentoShowcase(realCount, clonePad) {
         }
         return;
       }
+      if (!bentoDragging && performance.now() < bentoIgnoreScrollUntil) return;
       if (bentoDragging) return;
       if (bentoScrollDebounceId) clearTimeout(bentoScrollDebounceId);
       bentoScrollDebounceId = setTimeout(() => {
@@ -2030,10 +2185,17 @@ function initBentoShowcase(realCount, clonePad) {
     "resize",
     () => {
       if (!bentoViewportEl || !bentoViewportEl.isConnected) return;
+      if (bentoGlideRafId) {
+        cancelBentoGlide();
+        flushPendingBentoTarget();
+      }
       const activeSlide = bentoSlides[bentoActiveDomIdx];
       if (activeSlide) {
+        const centeredLeft = getSlideCenteredScrollLeft(activeSlide);
+        bentoIgnoreScrollUntil = performance.now() + 260;
+        bentoCurrentLeft = centeredLeft;
         bentoViewportEl.scrollTo({
-          left: getSlideCenteredScrollLeft(activeSlide),
+          left: centeredLeft,
           behavior: "instant",
         });
       }
@@ -2056,13 +2218,16 @@ function initBentoShowcase(realCount, clonePad) {
   // Start cleanly centered on Real Slide 0 (DOM index = clonePad)
   const startDom = clonePad;
   const startSlide = slides[startDom];
+  bentoIgnoreScrollUntil = performance.now() + 300;
   viewport.classList.add("is-teleporting");
   if (startSlide) {
-    viewport.scrollTo({ left: getSlideCenteredScrollLeft(startSlide), behavior: "instant" });
+    const startLeft = getSlideCenteredScrollLeft(startSlide);
+    bentoCurrentLeft = startLeft;
+    viewport.scrollTo({ left: startLeft, behavior: "instant" });
   }
   syncBentoIndicators(startDom, { manual: false });
-  void viewport.offsetWidth;
-  requestAnimationFrame(() => viewport.classList.remove("is-teleporting"));
+  void viewport.offsetHeight;
+  viewport.classList.remove("is-teleporting");
   updateBentoPauseUI();
   scheduleBentoAutoAdvance(BENTO_DWELL_MS);
 }
@@ -2157,11 +2322,9 @@ function renderProjects() {
 
   projectsShowcase.innerHTML = `
     <div class="bento-stage-wrap">
-      <button type="button" class="bento-nav-btn bento-nav-btn--prev" data-bento-prev aria-label="Previous project" title="Previous project (←)">‹</button>
       <div class="bento-snap-viewport" role="region" aria-roledescription="carousel" aria-label="Selected projects">
         ${slidesMarkup}
       </div>
-      <button type="button" class="bento-nav-btn bento-nav-btn--next" data-bento-next aria-label="Next project" title="Next project (→)">›</button>
     </div>
     <div class="bento-pagination">
       <div class="bento-dots" role="group" aria-label="Project slides">
@@ -2411,10 +2574,145 @@ function mountAboutPage() {
   }
 }
 
+function mountHomePage() {
+  if (!mainEl) return;
+  const { signal } = pageAbortController;
+
+  const portraitCard = mainEl.querySelector(".hero-portrait-card");
+  if (portraitCard) {
+    const state = { rx: 0, ry: 0, trx: 0, try: 0, gx: 50, gy: 25 };
+    let pRaf = null;
+
+    const tickPortrait = () => {
+      if (!portraitCard.isConnected) {
+        pRaf = null;
+        return;
+      }
+      state.rx += (state.trx - state.rx) * 0.14;
+      state.ry += (state.try - state.ry) * 0.14;
+      portraitCard.style.setProperty("--p-rx", `${state.rx.toFixed(2)}deg`);
+      portraitCard.style.setProperty("--p-ry", `${state.ry.toFixed(2)}deg`);
+      portraitCard.style.setProperty("--p-bg-x", `${(-state.ry * 1.1).toFixed(1)}px`);
+      portraitCard.style.setProperty("--p-bg-y", `${(state.rx * 1.1).toFixed(1)}px`);
+      portraitCard.style.setProperty("--p-fg-x", `${(state.ry * 0.65).toFixed(1)}px`);
+      portraitCard.style.setProperty("--p-fg-y", `${(-state.rx * 0.55).toFixed(1)}px`);
+      portraitCard.style.setProperty("--p-sh-x", `${(-state.ry * 1.4).toFixed(1)}px`);
+      portraitCard.style.setProperty("--gx", `${state.gx.toFixed(1)}%`);
+      portraitCard.style.setProperty("--gy", `${state.gy.toFixed(1)}%`);
+
+      if (Math.abs(state.trx - state.rx) > 0.03 || Math.abs(state.try - state.ry) > 0.03) {
+        pRaf = requestAnimationFrame(tickPortrait);
+      } else {
+        pRaf = null;
+      }
+    };
+
+    portraitCard.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch" || !isBgMotionRunning()) return;
+        const r = portraitCard.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        state.trx = -ny * 15;
+        state.try = nx * 16;
+        state.gx = (nx + 0.5) * 100;
+        state.gy = (ny + 0.5) * 100;
+        if (!pRaf) pRaf = requestAnimationFrame(tickPortrait);
+      },
+      { passive: true, signal }
+    );
+
+    portraitCard.addEventListener(
+      "pointerleave",
+      () => {
+        state.trx = 0;
+        state.try = 0;
+        state.gx = 50;
+        state.gy = 25;
+        if (!pRaf) pRaf = requestAnimationFrame(tickPortrait);
+      },
+      { passive: true, signal }
+    );
+  }
+
+  const factsStrip = mainEl.querySelector(".facts-strip");
+  if (factsStrip) {
+    factsStrip.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch" || !isBgMotionRunning()) return;
+        const r = factsStrip.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        factsStrip.style.setProperty("--f-rx", `${(-ny * 4.2).toFixed(2)}deg`);
+        factsStrip.style.setProperty("--f-ry", `${(nx * 4.5).toFixed(2)}deg`);
+      },
+      { passive: true, signal }
+    );
+    factsStrip.addEventListener(
+      "pointerleave",
+      () => {
+        factsStrip.style.setProperty("--f-rx", "0deg");
+        factsStrip.style.setProperty("--f-ry", "0deg");
+      },
+      { passive: true, signal }
+    );
+  }
+
+  mainEl.querySelectorAll(".doorway-card").forEach((card) => {
+    card.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch" || !isBgMotionRunning()) return;
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--d-rx", `${(-ny * 10).toFixed(2)}deg`);
+        card.style.setProperty("--d-ry", `${(nx * 12).toFixed(2)}deg`);
+      },
+      { passive: true, signal }
+    );
+    card.addEventListener(
+      "pointerleave",
+      () => {
+        card.style.setProperty("--d-rx", "0deg");
+        card.style.setProperty("--d-ry", "0deg");
+      },
+      { passive: true, signal }
+    );
+  });
+
+  mainEl.querySelectorAll(".hero-actions .btn-primary, .hero-actions .btn-outline").forEach((btn) => {
+    btn.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch" || !isBgMotionRunning()) return;
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 9;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 7;
+        btn.style.setProperty("--mag-x", `${dx.toFixed(1)}px`);
+        btn.style.setProperty("--mag-y", `${dy.toFixed(1)}px`);
+      },
+      { passive: true, signal }
+    );
+    btn.addEventListener(
+      "pointerleave",
+      () => {
+        btn.style.setProperty("--mag-x", "0px");
+        btn.style.setProperty("--mag-y", "0px");
+      },
+      { passive: true, signal }
+    );
+  });
+}
+
 function mountPage(pageId, url) {
   pageAbortController = new AbortController();
 
-  if (pageId === "work") {
+  if (pageId === "home") {
+    mountHomePage();
+  } else if (pageId === "work") {
     mountWorkPage(url);
   } else if (pageId === "about") {
     mountAboutPage();
@@ -2695,7 +2993,7 @@ async function navigateTo(
     metaDesc.setAttribute("content", payload.description);
   }
 
-  setActiveDockRoute(targetPageId, targetUrl.hash, { instant: skipAnimation });
+  setActiveDockRoute(targetPageId, targetUrl.hash, { instant: Boolean(instant) });
   mountPage(targetPageId, targetUrl);
 
   if (typeof restoreScrollY === "number") {
@@ -3104,7 +3402,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
       </div>
     `
     : project.preview?.drawerIframe
-      ? `<div class="project-preview project-preview--iframe"><iframe src="${project.preview.drawerIframe}" title="${escapeAttr(project.preview.alt)}" loading="lazy" tabindex="-1"></iframe></div>`
+      ? `<div class="project-preview project-preview--iframe"><iframe src="${project.preview.drawerIframe}" title="${escapeAttr(project.preview.alt)}" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy" tabindex="-1"></iframe></div>`
       : project.preview?.type === "image"
         ? `<div class="drawer-preview"><img src="${project.preview.src}" alt="${escapeAttr(project.preview.alt)}" /></div>`
         : "";
@@ -3457,6 +3755,11 @@ document.addEventListener("click", async (e) => {
     if (!targetPageId) return;
 
     e.preventDefault();
+    if (anchor.closest("nav.apple-dock")) {
+      const clickedKey = resolveActiveNavKey(targetPageId, targetUrl.hash);
+      scrollSpyLockUntil = performance.now() + 750;
+      setActiveDockKey(clickedKey, { instant: false });
+    }
     navigateTo(targetUrl.href);
     return;
   }
@@ -3556,7 +3859,6 @@ reducedMotionQuery.addEventListener?.("change", () => {
   syncBgMotionButton();
   if (prefersReducedMotion()) {
     destroyLenis();
-    clearBentoAutoTimer();
   } else {
     initLenis();
     if (currentPageId === "work" && !shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
@@ -3568,6 +3870,55 @@ reducedMotionQuery.addEventListener?.("change", () => {
 /* ==========================================================================
    12. Boot Sequence
    ========================================================================== */
+
+function initPcb3DParallax() {
+  const bgTree = document.getElementById("bg-tech-tree");
+  const halo = document.querySelector(".pcb-cursor-halo");
+  if (!bgTree) return;
+
+  let targetNx = 0;
+  let targetNy = 0;
+  let curNx = 0;
+  let curNy = 0;
+  let pcbRaf = null;
+
+  const tickPcb = () => {
+    curNx += (targetNx - curNx) * 0.08;
+    curNy += (targetNy - curNy) * 0.08;
+    bgTree.style.setProperty("--pcb-rx", `${(2.0 - curNy * 3.0).toFixed(2)}deg`);
+    bgTree.style.setProperty("--pcb-ry", `${(curNx * 3.4).toFixed(2)}deg`);
+    bgTree.style.setProperty("--pcb-gx", `${(-curNx * 8).toFixed(1)}px`);
+    bgTree.style.setProperty("--pcb-gy", `${(-curNy * 6).toFixed(1)}px`);
+    bgTree.style.setProperty("--pcb-wx", `${(-curNx * 16).toFixed(1)}px`);
+    bgTree.style.setProperty("--pcb-wy", `${(-curNy * 11).toFixed(1)}px`);
+    if (Math.abs(targetNx - curNx) > 0.002 || Math.abs(targetNy - curNy) > 0.002) {
+      pcbRaf = requestAnimationFrame(tickPcb);
+    } else {
+      pcbRaf = null;
+    }
+  };
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "touch" || !isBgMotionRunning()) return;
+      const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+      const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+      targetNx = nx;
+      targetNy = ny;
+      if (halo) {
+        halo.style.setProperty("--cx", `${e.clientX.toFixed(0)}px`);
+        halo.style.setProperty("--cy", `${e.clientY.toFixed(0)}px`);
+      }
+      const heroTitle = mainEl?.querySelector(".hero-title");
+      if (heroTitle) {
+        heroTitle.style.setProperty("--sheen-pos", `${((nx + 0.5) * 100).toFixed(1)}%`);
+      }
+      if (!pcbRaf) pcbRaf = requestAnimationFrame(tickPcb);
+    },
+    { passive: true }
+  );
+}
 
 function boot() {
   if (!history.state || typeof history.state !== "object") {
@@ -3582,12 +3933,17 @@ function boot() {
 
   seedInitialPageCache();
   initBgMotionControl();
+  initPcb3DParallax();
   initLenis();
   initAppleDock();
   setActiveDockRoute(currentPageId, window.location.hash, { instant: true });
 
   if (checkLegacyHashRedirect({ instant: true })) {
     return;
+  }
+
+  if (window.location.hash && !window.location.hash.startsWith("#project=")) {
+    scrollSpyLockUntil = performance.now() + 750;
   }
 
   mountPage(currentPageId, new URL(window.location.href));
