@@ -618,7 +618,7 @@ function applyTheme(theme) {
     if (metaThemeColor) metaThemeColor.setAttribute("content", "#161614");
   } else {
     document.documentElement.removeAttribute("data-theme");
-    if (metaThemeColor) metaThemeColor.setAttribute("content", "#f4f1ea");
+    if (metaThemeColor) metaThemeColor.setAttribute("content", "#dce5df");
   }
   themeToggleBtn?.setAttribute("aria-pressed", String(isDark));
   try {
@@ -629,7 +629,7 @@ function applyTheme(theme) {
 {
   const initialDark = getCurrentTheme() === "dark";
   if (metaThemeColor) {
-    metaThemeColor.setAttribute("content", initialDark ? "#161614" : "#f4f1ea");
+    metaThemeColor.setAttribute("content", initialDark ? "#161614" : "#dce5df");
   }
   themeToggleBtn?.setAttribute("aria-pressed", String(initialDark));
 }

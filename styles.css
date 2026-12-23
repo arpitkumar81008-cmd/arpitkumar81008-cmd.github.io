@@ -5,22 +5,22 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f4f1ea;
-  --bg-surface: rgba(255, 254, 251, 0.92);
-  --bg-surface-hover: #ffffff;
-  --bg-surface-solid: #ffffff;
+  --bg-canvas: #dce5df;
+  --bg-surface: rgba(248, 246, 240, 0.91);
+  --bg-surface-hover: #fbfaf6;
+  --bg-surface-solid: #f7f5ef;
 
-  --border-hairline: rgba(18, 17, 15, 0.16);
-  --border-strong: rgba(18, 17, 15, 0.32);
+  --border-hairline: rgba(19, 44, 36, 0.15);
+  --border-strong: rgba(19, 44, 36, 0.30);
 
-  --ink-primary: #12110f;
-  --ink-secondary: #2c2924;
-  --ink-muted: #4d483f;
+  --ink-primary: #111b17;
+  --ink-secondary: #283630;
+  --ink-muted: #4b5a53;
 
-  --accent: #194235;
-  --accent-soft: rgba(25, 66, 53, 0.11);
-  --accent-warm: #8a3619;
-  --accent-warm-soft: rgba(138, 54, 25, 0.11);
+  --accent: #144334;
+  --accent-soft: rgba(20, 67, 52, 0.12);
+  --accent-warm: #943b1a;
+  --accent-warm-soft: rgba(148, 59, 26, 0.12);
 
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -28,51 +28,51 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Translucent Frosted-Glass Surfaces & Elevation */
-  --hero-bar-bg: rgba(255, 254, 251, 0.66);
-  --glass-border: rgba(18, 17, 15, 0.16);
-  --glass-highlight: rgba(255, 255, 255, 0.78);
-  --spotlight-glow: rgba(25, 66, 53, 0.07);
-  --tag-bg: #f1ede4;
-  --shadow-card: 0 12px 30px -22px rgba(18, 17, 15, 0.16);
-  --shadow-card-hover: 0 22px 46px -24px rgba(18, 17, 15, 0.24);
-  --modal-scrim: rgba(18, 17, 15, 0.44);
-  --bento-card-bg: rgba(253, 251, 247, 0.96);
-  --bento-card-bg-hover: #ffffff;
+  --hero-bar-bg: rgba(248, 246, 240, 0.87);
+  --glass-border: rgba(19, 44, 36, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.86);
+  --spotlight-glow: rgba(20, 67, 52, 0.08);
+  --tag-bg: #e5eee8;
+  --shadow-card: 0 12px 30px -20px rgba(16, 40, 32, 0.20), 0 2px 6px -2px rgba(16, 40, 32, 0.06);
+  --shadow-card-hover: 0 22px 46px -22px rgba(16, 40, 32, 0.28), 0 4px 12px -4px rgba(16, 40, 32, 0.08);
+  --modal-scrim: rgba(14, 24, 20, 0.46);
+  --bento-card-bg: rgba(248, 246, 240, 0.96);
+  --bento-card-bg-hover: #fbfaf6;
 
   /* Floating Dock-Shaped Navigation Bar (Light) */
-  --dock-bg: rgba(252, 250, 246, 0.76);
-  --dock-bg-scrolled: rgba(252, 250, 246, 0.9);
-  --dock-bg-solid: rgba(252, 250, 246, 0.97);
-  --dock-border: rgba(18, 17, 15, 0.13);
-  --dock-btn-bg: rgba(255, 255, 255, 0.88);
-  --dock-btn-border: rgba(18, 17, 15, 0.17);
+  --dock-bg: rgba(246, 244, 238, 0.82);
+  --dock-bg-scrolled: rgba(246, 244, 238, 0.93);
+  --dock-bg-solid: rgba(246, 244, 238, 0.98);
+  --dock-border: rgba(19, 44, 36, 0.15);
+  --dock-btn-bg: rgba(252, 251, 247, 0.92);
+  --dock-btn-border: rgba(19, 44, 36, 0.18);
   --dock-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    0 12px 32px -12px rgba(18, 17, 15, 0.16),
-    0 2px 8px -2px rgba(18, 17, 15, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px -12px rgba(16, 40, 32, 0.18),
+    0 2px 8px -2px rgba(16, 40, 32, 0.08);
   --dock-shadow-scrolled:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 16px 38px -12px rgba(18, 17, 15, 0.22),
-    0 3px 10px -2px rgba(18, 17, 15, 0.1);
-  --dock-pill-bg: rgba(25, 66, 53, 0.11);
-  --dock-pill-border: rgba(25, 66, 53, 0.22);
-  --dock-hover-bg: rgba(18, 17, 15, 0.055);
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 16px 38px -12px rgba(16, 40, 32, 0.24),
+    0 3px 10px -2px rgba(16, 40, 32, 0.1);
+  --dock-pill-bg: rgba(20, 67, 52, 0.12);
+  --dock-pill-border: rgba(20, 67, 52, 0.24);
+  --dock-hover-bg: rgba(19, 44, 36, 0.06);
   --dock-clearance: 92px;
 
   /* Upgraded Orthogonal PCB Branch-Only Tech-Tree Tokens (Light) */
-  --ot-trunk: #154033;
-  --ot-b1: #194c3d;
-  --ot-b2: #2a6352;
-  --ot-b3: #397563;
-  --ot-ghost: #194235;
-  --ot-accent: #a64320;
-  --ot-op-trunk: 0.42;
-  --ot-op-b1: 0.34;
-  --ot-op-b2: 0.27;
+  --ot-trunk: #144334;
+  --ot-b1: #1b5442;
+  --ot-b2: #2c6b58;
+  --ot-b3: #3d7d69;
+  --ot-ghost: #144334;
+  --ot-accent: #a84420;
+  --ot-op-trunk: 0.44;
+  --ot-op-b1: 0.35;
+  --ot-op-b2: 0.28;
   --ot-op-b3: 0.22;
-  --ot-op-ghost: 0.11;
-  --ot-op-node: 0.62;
-  --ot-mask-center: rgba(0, 0, 0, 0.36);
+  --ot-op-ghost: 0.12;
+  --ot-op-node: 0.66;
+  --ot-mask-center: rgba(0, 0, 0, 0.32);
   --ot-glow: none;
   --ot-T: 9s;
 
@@ -81,29 +81,29 @@
   --bento-card-w: 580px;
 
   /* Hackathons Pinboard & Sticky Notes (Light) */
-  --pinboard-bg: #ebe6da;
-  --pinboard-dot: rgba(25, 66, 53, 0.14);
-  --pinboard-border: rgba(25, 66, 53, 0.22);
+  --pinboard-bg: #cddbd3;
+  --pinboard-dot: rgba(20, 67, 52, 0.16);
+  --pinboard-border: rgba(20, 67, 52, 0.24);
   --pinboard-inner-shadow: inset 0 2px 18px rgba(18, 17, 15, 0.08);
   --tape-bg: rgba(255, 250, 232, 0.72);
   --tape-border: rgba(138, 118, 82, 0.26);
-  --note-1-bg: #fbf5df;
-  --note-1-border: #ddd2ac;
-  --note-2-bg: #e8f1eb;
-  --note-2-border: #bcd3c5;
-  --note-3-bg: #f7eae1;
-  --note-3-border: #ddc1ae;
-  --note-4-bg: #e9eff4;
-  --note-4-border: #becfdd;
+  --note-1-bg: #f6eed4;
+  --note-1-border: #d8cba2;
+  --note-2-bg: #e0efe6;
+  --note-2-border: #b2cebd;
+  --note-3-bg: #f4e3d7;
+  --note-3-border: #d7b7a2;
+  --note-4-bg: #dfe9f2;
+  --note-4-border: #b3c8db;
   --note-shadow:
     0 18px 40px -18px rgba(18, 17, 15, 0.24),
     0 3px 10px -4px rgba(18, 17, 15, 0.12);
 
-  /* Resume Sheet Tokens (Light Screen & Default Print) */
-  --resume-stage-bg: #ffffff;
-  --resume-sheet-bg: #ffffff;
-  --resume-stage-border: rgba(28, 27, 24, 0.14);
-  --resume-stage-shadow: 0 24px 64px -24px rgba(18, 17, 15, 0.22);
+  /* Resume Sheet Tokens (Light Screen — Print locks to #ffffff) */
+  --resume-stage-bg: #f8f6f0;
+  --resume-sheet-bg: #f8f6f0;
+  --resume-stage-border: rgba(19, 44, 36, 0.16);
+  --resume-stage-shadow: 0 24px 64px -24px rgba(16, 40, 32, 0.26);
   --resume-ink: #1c1b18;
   --resume-ink-body: #3a3731;
   --resume-ink-sub: #534f47;
@@ -114,17 +114,17 @@
   --resume-accent-bar: linear-gradient(90deg, #194235 0%, #2d6654 60%, #8a3619 100%);
   --resume-border: rgba(28, 27, 24, 0.14);
   --resume-divider: rgba(28, 27, 24, 0.1);
-  --resume-chip-bg: #f3f1eb;
+  --resume-chip-bg: #e7efe9;
   --resume-chip-border: rgba(28, 27, 24, 0.1);
   --resume-chip-ink: #1c1b18;
 
   /* Live Activity SVG Heatmap Palettes (Light) */
-  --hm-gh-0: rgba(18, 17, 15, 0.07);
+  --hm-gh-0: rgba(19, 44, 36, 0.08);
   --hm-gh-1: #cbe0d6;
   --hm-gh-2: #8abaa6;
   --hm-gh-3: #3e7d67;
   --hm-gh-4: #194235;
-  --hm-lc-0: rgba(18, 17, 15, 0.07);
+  --hm-lc-0: rgba(19, 44, 36, 0.08);
   --hm-lc-1: #edd4c5;
   --hm-lc-2: #d8a082;
   --hm-lc-3: #b86743;
@@ -137,8 +137,8 @@
   --lc-hard-bg: rgba(138, 54, 25, 0.11);
 
   /* Studio Portrait Cutout Backdrops (Light) */
-  --avatar-bg: #e7e3d8;
-  --hero-portrait-bg: radial-gradient(circle at 50% 35%, #f9f7f2 0%, #eae5d8 72%, #e0eadf 100%);
+  --avatar-bg: #d5e2da;
+  --hero-portrait-bg: radial-gradient(circle at 50% 34%, #eef3ef 0%, #d3e0d8 70%, #c4d5cb 100%);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -296,6 +296,14 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+html:not([data-theme="dark"]) body {
+  background-image:
+    radial-gradient(ellipse 72% 58% at 12% 8%, rgba(154, 194, 174, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 54% at 88% 12%, rgba(169, 196, 220, 0.30) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 52% at 52% 94%, rgba(218, 194, 174, 0.26) 0%, transparent 64%);
+  background-attachment: fixed;
 }
 
 :focus-visible {
@@ -1128,14 +1136,24 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
    Hero, Studio Portrait Card & Frosted-Glass Hero Bar
    ========================================================================== */
 .hero {
-  padding: 2.5rem 0 1.75rem;
+  padding: 1.35rem 0 1.35rem;
+}
+
+@media (min-width: 861px) {
+  .hero {
+    min-height: min(calc(100svh - var(--dock-clearance, 92px)), 740px);
+    padding: clamp(0.6rem, 2vh, 1.5rem) 0 clamp(0.85rem, 2.2vh, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 27vw, 310px);
+  grid-template-columns: minmax(0, 1fr) clamp(256px, 23vw, 282px);
   align-items: center;
-  gap: clamp(2rem, 4.5vw, 3.5rem);
+  gap: clamp(1.75rem, 4vw, 3.2rem);
 }
 
 .hero-content {
@@ -1150,7 +1168,7 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
 .hero-portrait-card {
   position: relative;
   margin: 0;
-  padding: 0.65rem;
+  padding: 0.55rem;
   border-radius: 22px;
   background: var(--hero-bar-bg);
   backdrop-filter: blur(18px) saturate(150%);
@@ -1227,7 +1245,7 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
 }
 
 .hero-portrait-caption {
-  margin-top: 0.65rem;
+  margin-top: 0.5rem;
   padding: 0 0.3rem 0.1rem;
   display: flex;
   align-items: center;
@@ -1260,8 +1278,8 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.85rem, 5.8vw, 4.4rem);
-  line-height: 1.04;
+  font-size: clamp(2.35rem, 4.1vw, 3.55rem);
+  line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
@@ -1272,15 +1290,15 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
 }
 
 .hero-bio {
-  margin: 1.45rem 0 0;
+  margin: 1.05rem 0 0;
   max-width: 56ch;
-  font-size: 1.02rem;
-  line-height: 1.72;
+  font-size: clamp(0.95rem, 1.15vw, 1rem);
+  line-height: 1.64;
   color: var(--ink-secondary);
 }
 
 .hero-actions {
-  margin-top: 2.1rem;
+  margin-top: 1.45rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1350,8 +1368,8 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
 
 /* Translucent Frosted-Glass Hero Architectural Bar */
 .facts-strip {
-  margin: 3rem 0 0;
-  padding: 1.35rem 1.65rem;
+  margin: clamp(1.35rem, 3.2vh, 2.15rem) 0 0;
+  padding: 1.05rem 1.45rem;
   border-radius: 18px;
   background: var(--hero-bar-bg);
   backdrop-filter: blur(22px) saturate(160%);
@@ -4347,6 +4365,43 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
   }
 }
 
+/* Short-height Desktop / Laptop (1080p @ 125%-150% scaling: 600-780px vh) */
+@media (min-width: 861px) and (max-height: 780px) {
+  body[data-active-page="home"] .page-shell {
+    padding-top: calc(82px + env(safe-area-inset-top, 0px));
+  }
+
+  .hero {
+    min-height: calc(100svh - 82px);
+    padding: 0.45rem 0 0.75rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 20vw, 248px);
+    gap: clamp(1.5rem, 3.2vw, 2.5rem);
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 3.55vw, 3.05rem);
+    line-height: 1.05;
+  }
+
+  .hero-bio {
+    margin-top: 0.85rem;
+    font-size: 0.94rem;
+    line-height: 1.58;
+  }
+
+  .hero-actions {
+    margin-top: 1.15rem;
+  }
+
+  .facts-strip {
+    margin-top: clamp(1rem, 2.4vh, 1.5rem);
+    padding: 0.9rem 1.35rem;
+  }
+}
+
 /* 3. Mobile Navigation Drawer Mode (<= 767px) */
 @media (max-width: 767px) {
   :root {
@@ -4683,6 +4738,7 @@ html[data-bg-motion="paused"] .ot-layer--wave-a .ot-tip {
   html,
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #1c1b18 !important;
     overflow: visible !important;
     height: auto !important;
