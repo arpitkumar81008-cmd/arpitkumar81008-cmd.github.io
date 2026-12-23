@@ -67,7 +67,7 @@ const PROJECTS = [
         {
           src: "./assets/unprompted-stage.jpg",
           label: "Unprompted Stage",
-          caption: "Unprompted Hackathon main stage at Galgotias University (IEEE GUSB TEMS).",
+          caption: "Unprompted Hackathon main stage (IEEE GUSB TEMS).",
         },
       ],
     },
@@ -171,12 +171,12 @@ const PROJECTS = [
         {
           src: "./assets/problem-protocol-award.jpg",
           label: "1st Place Award Ceremony",
-          caption: "Arpit receiving the 1st Place Certificate from faculty judges at The Problem Protocol Hackathon (IEEE Student Branch, Galgotias University).",
+          caption: "Arpit receiving the 1st Place Certificate from faculty judges at The Problem Protocol Hackathon (IEEE Student Branch).",
         },
         {
           src: "./assets/problem-protocol-stage.jpg",
           label: "The Problem Protocol",
-          caption: "The Problem Protocol Hackathon at Galgotias University (IEEE Student Branch & WIE).",
+          caption: "The Problem Protocol Hackathon (IEEE Student Branch & WIE).",
         },
       ],
     },
@@ -380,7 +380,7 @@ const PROJECTS = [
       "         Structured Streamlit Report (MD / JSON)",
     ].join("\n"),
     highlights: [
-      "Shipped solo during a ~1-hour online sprint hosted by Galgotias University's TechnoJam Club.",
+      "Shipped solo during a ~1-hour online sprint hosted by TechnoJam Club.",
       "Orchestrated web discovery, content extraction, Gemini rate-limit fallback, and schema-validated output using Pydantic.",
       "Packaged into a Streamlit interface with one-click Markdown and JSON report exports.",
     ],
@@ -425,7 +425,7 @@ const SUPPLEMENTAL_SKILL_PROJECTS = [
     ].join("\n"),
     highlights: [
       "Authored 40+ standalone Java programs spanning 2D matrix transposition and rotation, anagram generators, number theory, and custom OOP classes.",
-      "Built as core programming practice from Little Flower School (CISCE/ISC) into B.Tech CSE at Galgotias University.",
+      "Built as core programming practice from Little Flower School (CISCE/ISC) into B.Tech CSE.",
     ],
   },
 ];
@@ -471,7 +471,7 @@ const HACKATHONS = [
     rank: "6th Place",
     secondary: true,
     title: "ESP32-S3 Edge AI Voice Assistant",
-    event: "Smart India Hackathon (SIH) 2026 · Internal · Galgotias University",
+    event: "Smart India Hackathon (SIH) 2026 · Internal Round",
     role: "Hardware Soldering, Flashing & Live Pitch",
     summary:
       "Soldered the ESP32-S3 + INMP441 I2S microphone rig, flashed team firmware onto the microcontroller, and led the live ~1.5s latency jury demo.",
@@ -2218,9 +2218,30 @@ function syncWorkStateFromUrl(url) {
    8. Page Lifecycle: unmountPage() & mountPage(pageId, url)
    ========================================================================== */
 
+let skillsPulseTimerId = null;
+let skillsHighlightTimerId = null;
+let skillsPulseCursor = 0;
+let skillsGridHovered = false;
+
+function stopSkillsPulse() {
+  if (skillsPulseTimerId) {
+    clearInterval(skillsPulseTimerId);
+    skillsPulseTimerId = null;
+  }
+  if (skillsHighlightTimerId) {
+    clearTimeout(skillsHighlightTimerId);
+    skillsHighlightTimerId = null;
+  }
+  skillsGridHovered = false;
+  skillsGrid?.querySelectorAll(".skill-pill.is-pulsing").forEach((el) => {
+    el.classList.remove("is-pulsing");
+  });
+}
+
 function unmountPage() {
   closeAllOverlays({ restoreFocus: false, updateHistory: false });
   stopBentoShowcase();
+  stopSkillsPulse();
 
   if (stickyTuckRafId) {
     cancelAnimationFrame(stickyTuckRafId);
@@ -2284,19 +2305,21 @@ function mountAboutPage() {
   skillStatus = mainEl.querySelector("#skill-status");
 
   if (skillsGrid) {
+    let pillCounter = 0;
     skillsGrid.innerHTML = SKILL_GROUPS.map(
-      (group) => `
-        <div>
+      (group, gIdx) => `
+        <div class="skill-group" style="--group-idx: ${gIdx}">
           <h3 class="skill-group-title">${group.title}</h3>
           <div class="skill-pills">
             ${group.skills
-              .map(
-                (skill) => `
-                  <button type="button" class="skill-pill" data-skill="${escapeAttr(skill)}">
+              .map((skill) => {
+                const idx = pillCounter++;
+                return `
+                  <button type="button" class="skill-pill" style="--pill-idx: ${idx}" data-skill="${escapeAttr(skill)}">
                     ${skill}
                   </button>
-                `
-              )
+                `;
+              })
               .join("")}
           </div>
         </div>
@@ -2305,6 +2328,44 @@ function mountAboutPage() {
 
     if (skillStatus) skillStatus.textContent = "All skills";
 
+    const allPills = Array.from(skillsGrid.querySelectorAll(".skill-pill"));
+    const stepPulse = () => {
+      if (!skillsGrid || !skillsGrid.isConnected || skillsGridHovered || prefersReducedMotion()) return;
+      allPills.forEach((p) => p.classList.remove("is-pulsing"));
+      if (allPills.length > 0) {
+        allPills[skillsPulseCursor % allPills.length].classList.add("is-pulsing");
+        allPills[(skillsPulseCursor + Math.floor(allPills.length / 2)) % allPills.length].classList.add("is-pulsing");
+        skillsPulseCursor = (skillsPulseCursor + 1) % allPills.length;
+      }
+    };
+
+    if (!prefersReducedMotion() && allPills.length > 0) {
+      stepPulse();
+      skillsPulseTimerId = setInterval(stepPulse, 1650);
+    }
+
+    skillsGrid.addEventListener(
+      "pointerenter",
+      () => {
+        skillsGridHovered = true;
+        allPills.forEach((p) => p.classList.remove("is-pulsing"));
+      },
+      { signal }
+    );
+    skillsGrid.addEventListener(
+      "pointerleave",
+      () => {
+        skillsGridHovered = false;
+      },
+      { signal }
+    );
+
+    const CERT_ONLY_SKILLS = new Set([
+      "google cloud",
+      "cloud security (iam)",
+      "microservices",
+    ]);
+
     skillsGrid.addEventListener(
       "click",
       (e) => {
@@ -2312,6 +2373,27 @@ function mountAboutPage() {
         if (!btn) return;
         const skill = btn.getAttribute("data-skill");
         if (!skill) return;
+
+        const hasMatch = ALL_LOOKUP_PROJECTS.some((proj) =>
+          proj.stack.some((s) => s.toLowerCase() === skill.toLowerCase())
+        );
+        if (!hasMatch && CERT_ONLY_SKILLS.has(skill.toLowerCase())) {
+          const certsEl = document.getElementById("certifications");
+          if (certsEl) {
+            scrollToHashTarget("#certifications");
+            certsEl.classList.remove("is-highlighted");
+            void certsEl.offsetWidth;
+            certsEl.classList.add("is-highlighted");
+            if (skillsHighlightTimerId) clearTimeout(skillsHighlightTimerId);
+            skillsHighlightTimerId = setTimeout(() => {
+              certsEl.classList.remove("is-highlighted");
+              skillsHighlightTimerId = null;
+            }, 2200);
+          }
+          showToast(`Certified in ${skill} — see Certifications`);
+          return;
+        }
+
         navigateTo(`./work.html?skill=${encodeURIComponent(skill)}`);
       },
       { signal }
