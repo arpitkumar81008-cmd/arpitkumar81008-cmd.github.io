@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Arpit Kumar Gupta — Multi-Page Portfolio Router, Apple Floating Top Dock,
-   Center-Snapping Single-Card Bento Showcase, Orthogonal Tech-Tree Motion
-   Control, Cursor Spotlight & Persistent Drawer/Lightbox Overlays
+   Arpit Kumar Gupta — Multi-Page Portfolio Router, Floating Dock Pill,
+   3D Angled Center-Snap Bento Showcase, Sticky-Note Pinboard & Grid Modal,
+   Live GitHub & LeetCode Activity Heatmaps, and Persistent Overlays
    ========================================================================== */
 
 const EMAIL = "arpitkumar81008@gmail.com";
@@ -13,20 +13,19 @@ const PROJECTS = [
     category: "web",
     bentoSize: "wide",
     badge: "1st Place · Unprompted",
-    aiPill: "✦ Made with AI in Antigravity",
     warmBadge: true,
     year: "2026",
-    role: "Meridian Burnout Concept & HTML · Made with AI in Antigravity",
+    role: "Meridian Burnout Concept & HTML Interface",
     summary:
-      "Dual-product remote collaboration web app—built using HTML fundamentals and AI-assisted coding in Antigravity—pairing Meridian (overtime & late-night meeting burnout tracker) with Proxy (async meeting summaries).",
+      "Dual-product remote collaboration web app pairing Meridian (overtime and late-night meeting burnout tracker) with Proxy (async meeting summaries).",
     preview: {
       type: "image",
       src: "./assets/meridian-preview.png",
       drawerIframe: "./assets/meridian-demo/dashboard.html",
       alt: "Meridian Timezone Equity & Burnout Tracker Dashboard",
     },
-    leadMetric: "1st Place · Burnout Tracker · Made with AI in Antigravity",
-    stack: ["HTML", "Antigravity (AI)", "CSS", "Tailwind CSS", "JavaScript", "Python", "Git & GitHub"],
+    leadMetric: "1st Place · Unprompted Hackathon · IEEE GUSB TEMS",
+    stack: ["HTML", "CSS", "Tailwind CSS", "JavaScript", "Python", "Antigravity", "Git & GitHub"],
     links: [
       {
         label: "Burnout Dashboard Demo",
@@ -41,22 +40,22 @@ const PROJECTS = [
     ],
     metrics: [
       { label: "Result", value: "1st Place" },
-      { label: "My Module", value: "Meridian Tracker" },
-      { label: "Built With", value: "HTML + Antigravity" },
+      { label: "Module", value: "Meridian Tracker" },
+      { label: "Stack", value: "HTML · JS · Python" },
     ],
     architecture: [
-      "Team Calendar Logs ──▶ Meridian Burnout Tracker (My Concept)",
-      "                                 │ (Flags Overtime & Late-Night Load)",
-      "                                 ▼",
-      "             Fair Rotation Scheduler   OR  Proxy Async Attendance",
-      "                                                 │",
-      "                                                 ▼",
-      "                              Sunrise Decision & Action Summary",
+      "Team Calendar Logs ──▶ Meridian Burnout Tracker",
+      "                         │ (Flags Overtime & Late-Night Load)",
+      "                         ▼",
+      "       Fair Rotation Scheduler  OR  Proxy Async Attendance",
+      "                                       │",
+      "                                       ▼",
+      "                      Sunrise Decision & Action Summary",
     ].join("\n"),
     highlights: [
-      "Designed the Meridian burnout-tracking concept to monitor how many overtime and late-night meetings a person attends and reduce individual burnout.",
-      "Built the multi-screen web interface using my HTML foundation paired with AI-assisted development in Antigravity for CSS, Tailwind, and JavaScript logic.",
-      "Collaborated with teammates to connect Meridian with Proxy and pitched our prototype live to win 1st Place at the Unprompted Hackathon.",
+      "Designed the Meridian burnout-tracking concept to monitor overtime and late-night meeting load per teammate and rotate global schedules fairly.",
+      "Built the multi-screen web dashboard interface in HTML, CSS, Tailwind, and JavaScript.",
+      "Integrated Meridian with Proxy and pitched the working prototype live to win 1st Place at the Unprompted Hackathon.",
     ],
     mediaGallery: {
       photos: [
@@ -78,20 +77,19 @@ const PROJECTS = [
     title: "VanshVriksha (वंश वृक्ष)",
     category: "web",
     bentoSize: "wide",
-    badge: "Live Production App",
-    aiPill: "✦ Made with AI in Antigravity",
+    badge: "Live App",
     warmBadge: false,
     year: "2026",
-    role: "Solo Product Direction & Kinship UX · Made with AI in Antigravity",
+    role: "Product Direction, Kinship UX & Deployment",
     summary:
-      "Bilingual (English & हिन्दी) multi-generational family tree web platform—made with AI in Antigravity—featuring Indian kinship resolution, non-overlapping tree layouts, and private cloud sync.",
+      "Bilingual (English & हिन्दी) multi-generational family tree web platform with Indian kinship resolution, non-overlapping tree layouts, and private Firebase sync.",
     preview: {
       type: "image",
       src: "./assets/vanshvriksha.jpg",
       alt: "VanshVriksha Bilingual Family Tree Platform",
     },
-    leadMetric: "Live Web App · EN ↔ हिन्दी · Made with AI in Antigravity",
-    stack: ["Antigravity (AI)", "HTML", "React", "Vite", "Firebase", "JavaScript", "CSS", "Git & GitHub"],
+    leadMetric: "Live Web App · EN ↔ हिन्दी · Firebase Cloud",
+    stack: ["HTML", "React", "Vite", "Firebase", "JavaScript", "CSS", "Web Hosting", "Antigravity", "Git & GitHub"],
     links: [
       {
         label: "Live App",
@@ -105,23 +103,23 @@ const PROJECTS = [
       },
     ],
     metrics: [
-      { label: "Workflow", value: "AI in Antigravity" },
+      { label: "Status", value: "Live" },
       { label: "Language", value: "EN ↔ हिन्दी" },
       { label: "Sync", value: "Firebase Cloud" },
     ],
     architecture: [
-      "Product & Kinship Prompts ──▶ AI-Assisted Build in Antigravity",
-      "                                      │",
-      "                                      ▼",
-      "       Bilingual (EN / हिन्दी) Tree Layout & Indian Kinship Solver",
-      "                                      │",
-      "                                      ▼",
-      "          Private Firebase Sync + Poster & Backup Exports",
+      "Family Graph Data ──▶ Indian Kinship Relation Solver",
+      "                         │",
+      "                         ▼",
+      "     Bilingual (EN / हिन्दी) Non-Overlapping Tree Layout",
+      "                         │",
+      "                         ▼",
+      "        Private Firebase Sync + Poster & Backup Exports",
     ].join("\n"),
     highlights: [
-      "Directed the entire product vision, authentic Indian kinship rules (Tauji, Chacha, Bua, Mama, Mausi, etc.), and bilingual English ↔ हिन्दी experience using Antigravity.",
-      "Used AI-assisted coding in Antigravity to build and ship a full React, Vite, and Firebase application beyond my classroom languages (C, C++, Java, HTML).",
-      "Iteratively tested, refined, and deployed private family sharing, Hindi name transliteration, and high-res poster exports live at vanshvriksha.web.app.",
+      "Defined the product architecture, authentic Indian kinship resolution (Tauji, Chacha, Bua, Mama, Mausi, and more), and bilingual English ↔ हिन्दी experience.",
+      "Built with React, Vite, and Firebase supporting multi-generational graphs and clean branch geometry.",
+      "Deployed private family sharing, Hindi name transliteration, and high-resolution poster exports at vanshvriksha.web.app.",
     ],
   },
   {
@@ -130,19 +128,18 @@ const PROJECTS = [
     category: "web",
     bentoSize: "compact",
     badge: "1st Place · Problem Protocol",
-    aiPill: "✦ Made with AI in Antigravity",
     warmBadge: true,
     year: "2026",
-    role: "Leak Website & Maps Flow (HTML + AI in Antigravity)",
+    role: "Leak Reporting Web App & Maps Pinning",
     summary:
-      "Campus water leak reporting website—built with HTML and AI in Antigravity—where people click photos of leaks, upload them with their Google Maps API address, and route reports to a repair team.",
+      "Campus water leak reporting web portal where visitors capture leak photos, pin exact locations with Google Maps API, and dispatch tickets to repair crews.",
     preview: {
       type: "image",
       src: "./assets/campus-water-preview.png",
       alt: "Campus Water Leak Photo Upload & Google Maps API Dispatch Portal",
     },
-    leadMetric: "1st Place · Photo + Maps API · Made with AI in Antigravity",
-    stack: ["HTML", "Antigravity (AI)", "CSS", "JavaScript", "Google Maps API", "Git & GitHub"],
+    leadMetric: "1st Place · The Problem Protocol Hackathon",
+    stack: ["HTML", "CSS", "JavaScript", "Google Maps API", "Antigravity", "Git & GitHub"],
     links: [
       {
         label: "GitHub Profile",
@@ -152,22 +149,22 @@ const PROJECTS = [
     ],
     metrics: [
       { label: "Result", value: "1st Place" },
-      { label: "Built With", value: "HTML + Antigravity" },
-      { label: "Routing", value: "Maintenance Crew" },
+      { label: "Maps", value: "Google Maps API" },
+      { label: "Routing", value: "Repair Crew" },
     ],
     architecture: [
-      "Campus Visitor ──▶ Click & Upload Leak Photo on Website",
-      "                                │",
-      "                                ▼",
-      "           Google Maps API Address & Location Pinning",
-      "                                │",
-      "                                ▼",
-      "         Forwarded to Separate Maintenance Team to Fix Leak",
+      "Campus Visitor ──▶ Capture & Upload Leak Photo",
+      "                         │",
+      "                         ▼",
+      "        Google Maps API Address & Location Pinning",
+      "                         │",
+      "                         ▼",
+      "       Structured Ticket Dispatched to Repair Team",
     ].join("\n"),
     highlights: [
-      "Worked on the website flow where people on campus click photos of active water leaks and upload them directly through the browser.",
-      "Used HTML alongside AI-assisted coding in Antigravity to set up Google Maps API address pinning on each report.",
-      "Configured submissions to route directly to a dedicated repair team workflow, winning 1st Place at The Problem Protocol Hackathon.",
+      "Implemented the browser-based reporting flow allowing campus visitors to capture and upload active water leak photos.",
+      "Integrated Google Maps API location pinning to attach accurate building coordinates to every report.",
+      "Structured submissions for direct maintenance-crew routing, winning 1st Place at The Problem Protocol Hackathon.",
     ],
     mediaGallery: {
       photos: [
@@ -190,29 +187,28 @@ const PROJECTS = [
     category: "hardware",
     bentoSize: "wide",
     badge: "6th Place · SIH 2026",
-    aiPill: "✦ Soldering + AI in Antigravity",
     warmBadge: false,
     year: "2026",
-    role: "Hardware Soldering, Compiling onto ESP32 & Pitch · AI in Antigravity",
+    role: "Hardware Soldering, ESP32-S3 Flashing & Jury Pitch",
     summary:
-      "Group SIH 2026 ESP32-S3 voice assistant where I soldered the hardware prototype, compiled and flashed teammates' code onto the ESP32-S3 (with backend/tooling built via Antigravity), and pitched live.",
+      "ESP32-S3 voice assistant built for Smart India Hackathon (SIH) 2026 internal round. Soldered the INMP441 I2S microphone rig, flashed C/C++ firmware, and ran the live ~1.5s latency demo.",
     preview: {
       type: "image",
       src: "./assets/sih-voice-assistant.png",
       alt: "ESP32-S3 and INMP441 hardware schematic",
     },
-    leadMetric: "6th Place · Hand-Soldered Rig + Live Pitch · AI-Assisted",
+    leadMetric: "6th Place · SIH 2026 Internal · ~1.5s Demo",
     stack: [
       "C",
       "C++",
       "ESP32-S3",
       "INMP441 I2S",
       "Hardware Soldering",
-      "Antigravity (AI)",
       "Python",
       "FastAPI",
       "Faster-Whisper",
       "Silero VAD",
+      "Antigravity",
     ],
     links: [
       {
@@ -227,29 +223,29 @@ const PROJECTS = [
       },
     ],
     metrics: [
-      { label: "My Focus", value: "Hardware & Pitch" },
+      { label: "Focus", value: "Hardware & Pitch" },
       { label: "Latency", value: "~1.5s Demo" },
       { label: "SIH 2026", value: "6th Place" },
     ],
     architecture: [
-      "Hand-Soldered INMP441 Mic ──▶ Wired ESP32-S3 Breadboard Prototype",
-      "                                        │ (Compiled & Flashed C/C++ Code)",
-      "                                        ▼",
-      "                   AI-Assisted Python / Whisper Server Pipeline",
-      "                                        │",
-      "                                        ▼",
-      "                     Live Jury Stage Pitch & Wake-Word Demo",
+      "Soldered INMP441 Mic ──▶ ESP32-S3 Breadboard Rig",
+      "                            │ (Compiled & Flashed C/C++ Firmware)",
+      "                            ▼",
+      "         Python / FastAPI / Faster-Whisper Pipeline",
+      "                            │",
+      "                            ▼",
+      "          Live Jury Pitch & Wake-Word Hardware Demo",
     ].join("\n"),
     highlights: [
-      "Worked hands-on on the hardware side: soldering the INMP441 microphone headers and assembling the physical ESP32-S3 breadboard prototype.",
-      "Compiled teammates' modules using my C/C++ foundation and AI assistance in Antigravity, flashing the integrated build directly onto the ESP32-S3.",
-      "Delivered the live stage pitch and working wake-word hardware demonstration before the SIH 2026 internal jury, placing 6th.",
+      "Soldered the 6-pin INMP441 digital I2S MEMS microphone headers and wired the physical ESP32-S3 breadboard prototype.",
+      "Compiled and flashed integrated team firmware onto the ESP32-S3-N16R8 microcontroller.",
+      "Delivered the live stage pitch and working wake-word demo before the SIH 2026 internal jury, placing 6th.",
     ],
     mediaGallery: {
       video: {
         src: "./assets/sih-demo.mp4",
         poster: "./assets/sih-jury-pitch.jpg",
-        caption: "Live bench demo: Arpit testing wake-word LED flash & low-latency (~1.5s) voice detection on the ESP32-S3 + INMP441 rig.",
+        caption: "Live bench demo: wake-word LED trigger and low-latency (~1.5s) voice detection on the ESP32-S3 + INMP441 rig.",
       },
       photos: [
         {
@@ -281,12 +277,11 @@ const PROJECTS = [
     category: "hardware",
     bentoSize: "compact",
     badge: "Techfest IITB Zonals",
-    aiPill: "Hardware & Embedded C/C++",
     warmBadge: false,
     year: "2026",
-    role: "Robotics Team Build · Techfest IIT Bombay Zonals (SAU Delhi)",
+    role: "Robotics Build · Techfest IIT Bombay Zonals (SAU Delhi)",
     summary:
-      "Autonomous line-following robot built for the Mesmerize category at Techfest IIT Bombay Zonals (South Asian University, Delhi), featuring a 5-channel IR sensor array, Arduino Nano, L298N motor driver, and 3D-printed chassis.",
+      "Autonomous line-following robot built for the Mesmerize category at Techfest IIT Bombay Zonals (South Asian University, Delhi) with a 5-channel IR array, Arduino Nano, and L298N driver.",
     preview: {
       type: "image",
       src: "./assets/techfest-bot-top.jpg",
@@ -302,30 +297,30 @@ const PROJECTS = [
       },
     ],
     metrics: [
-      { label: "Competition", value: "Techfest IITB" },
+      { label: "Event", value: "Techfest IITB" },
       { label: "Category", value: "Mesmerize" },
       { label: "Venue", value: "SAU, Delhi" },
     ],
     architecture: [
-      "5-Channel Front IR Sensor Array ──▶ Arduino Nano (Embedded C/C++)",
-      "                                          │ (Line & Turn Tracking)",
-      "                                          ▼",
-      "                 L298N Dual H-Bridge Motor Driver (3× 18650 Pack)",
-      "                                          │",
-      "                                          ▼",
-      "                  Differential-Drive Line Follower on Competition Track",
+      "5-Channel IR Sensor Array ──▶ Arduino Nano (C/C++)",
+      "                                 │ (Line & Turn Tracking)",
+      "                                 ▼",
+      "          L298N Dual H-Bridge Driver (3× 18650 Pack)",
+      "                                 │",
+      "                                 ▼",
+      "           Differential-Drive Line Follower Chassis",
     ].join("\n"),
     highlights: [
-      "Competed in the Mesmerize line-follower category at the Techfest IIT Bombay Zonals hosted at South Asian University (SAU), Delhi.",
-      "Built and wired a custom 3D-printed chassis integrating a 5-sensor front IR array, Arduino Nano on breadboard, L298N motor driver, and 3× 18650 Li-ion power supply.",
-      "Handled hands-on bench debugging—testing power continuity with dual multimeters, tuning IR sensor thresholds, and calibrating differential-drive turns with teammates.",
+      "Competed in the Mesmerize line-follower category at Techfest IIT Bombay Zonals hosted at South Asian University (SAU), Delhi.",
+      "Assembled a custom 3D-printed chassis integrating a 5-sensor front IR array, Arduino Nano on breadboard, L298N motor driver, and 3× 18650 Li-ion power supply.",
+      "Debugged power continuity with dual multimeters and calibrated IR sensor thresholds and differential-drive turns on site.",
     ],
     mediaGallery: {
       photos: [
         {
           src: "./assets/techfest-team-bot.jpg",
           label: "Team with Line Follower",
-          caption: "Arpit and teammates holding our Mesmerize line follower robot at Techfest IIT Bombay Zonals (South Asian University, Delhi).",
+          caption: "Arpit and teammates holding the Mesmerize line follower robot at Techfest IIT Bombay Zonals (South Asian University, Delhi).",
         },
         {
           src: "./assets/techfest-bot-top.jpg",
@@ -350,20 +345,19 @@ const PROJECTS = [
     title: "ResearchMesh",
     category: "ai",
     bentoSize: "compact",
-    badge: "Solo ~1-Hr Sprint · TechnoJam",
-    aiPill: "✦ Made with AI in Antigravity",
+    badge: "Solo Sprint · TechnoJam",
     warmBadge: false,
     year: "2026",
-    role: "Solo ~1-Hour Sprint Build · Made with AI in Antigravity",
+    role: "Solo ~1-Hour Sprint · TechnoJam Club",
     summary:
-      "Autonomous web research agent built solo in a ~1-hour online sprint with TechnoJam Club—made with AI in Antigravity to orchestrate web search, extraction, and Gemini report synthesis.",
+      "Automated web research pipeline built solo during a ~1-hour online sprint with TechnoJam Club, chaining search, page extraction, Gemini synthesis, and Markdown/JSON export.",
     preview: {
       type: "image",
       src: "./assets/researchmesh.png",
       alt: "ResearchMesh web application interface",
     },
-    leadMetric: "Solo 1-Hr Sprint · Made with AI in Antigravity",
-    stack: ["Antigravity (AI)", "Python", "Google Gemini", "TinyFish SDK", "Pydantic", "Streamlit", "Git & GitHub"],
+    leadMetric: "Solo ~1-Hr Sprint · MD & JSON Exports",
+    stack: ["Python", "Google Gemini", "TinyFish SDK", "Pydantic", "Streamlit", "Antigravity", "Git & GitHub"],
     links: [
       {
         label: "GitHub Repository",
@@ -373,40 +367,39 @@ const PROJECTS = [
     ],
     metrics: [
       { label: "Sprint", value: "Solo (~1 Hr)" },
-      { label: "Built With", value: "Antigravity AI" },
+      { label: "Pipeline", value: "4-Stage Agent" },
       { label: "Export", value: "JSON & MD" },
     ],
     architecture: [
-      "User Research Prompt ──▶ AI-Built 4-Stage Pipeline (Antigravity)",
-      "                                        │",
-      "                                        ▼",
-      "             TinyFish Web Search & Extraction ──▶ Gemini Synthesis",
-      "                                        │",
-      "                                        ▼",
-      "                       Structured Streamlit Report (MD / JSON)",
+      "Research Prompt ──▶ TinyFish Web Search & Extraction",
+      "                         │",
+      "                         ▼",
+      "           Gemini Synthesis & Rate-Limit Fallback",
+      "                         │",
+      "                         ▼",
+      "         Structured Streamlit Report (MD / JSON)",
     ].join("\n"),
     highlights: [
-      "Built solo during a ~1-hour online hackathon-style sprint with Galgotias University's TechnoJam Club using AI-assisted coding in Antigravity.",
-      "Directed the research workflow—combining web discovery, page extraction, Gemini rate-limit fallback, and structured report export.",
-      "Tested and shipped the complete repository within the 1-hour sprint window using Antigravity.",
+      "Shipped solo during a ~1-hour online sprint hosted by Galgotias University's TechnoJam Club.",
+      "Orchestrated web discovery, content extraction, Gemini rate-limit fallback, and schema-validated output using Pydantic.",
+      "Packaged into a Streamlit interface with one-click Markdown and JSON report exports.",
     ],
   },
 ];
 
-/* Handwritten Core CS Repository shown when filtering by Java */
+/* Core Java repository shown when filtering by ?skill=Java */
 const SUPPLEMENTAL_SKILL_PROJECTS = [
   {
     id: "java-dsa-suite",
     title: "Java Algorithms & OOP Suite",
     category: "cs",
     bentoSize: "wide",
-    badge: "40+ Programs · Handwritten Java",
-    aiPill: "Handwritten Core CS",
+    badge: "40+ Programs · Java",
     warmBadge: false,
     year: "2025 — 2026",
-    role: "Handwritten by Me — Java OOP, Matrices, Recursion & Algorithms",
+    role: "Java OOP, Matrices, Recursion & Algorithms",
     summary:
-      "My personal repository of 40+ handwritten Java programs covering 2D matrices, recursion, string algorithms, sorting, and object-oriented programming across ICSE/ISC and B.Tech CSE.",
+      "Collection of 40+ standalone Java programs covering 2D matrices, recursion, string algorithms, sorting, and object-oriented design from ISC through B.Tech CSE.",
     leadMetric: "40+ Handwritten Java Programs · Core CS Foundation",
     stack: ["Java", "Git & GitHub"],
     links: [
@@ -417,43 +410,126 @@ const SUPPLEMENTAL_SKILL_PROJECTS = [
       },
     ],
     metrics: [
-      { label: "Programs", value: "40+ Handwritten" },
-      { label: "Language", value: "Pure Java" },
-      { label: "Foundation", value: "ISC → B.Tech" },
+      { label: "Programs", value: "40+" },
+      { label: "Language", value: "Java" },
+      { label: "Scope", value: "ISC → B.Tech" },
     ],
     architecture: [
-      "Problem Specification ──▶ Handwritten Java OOP Class Design",
-      "                                      │",
-      "                                      ▼",
-      "        Matrix / String / Recursive Algorithm Implementation",
-      "                                      │",
-      "                                      ▼",
-      "               CLI & Swing GUI Verification Suites",
+      "Problem Specification ──▶ Java OOP Class Design",
+      "                            │",
+      "                            ▼",
+      "     Matrix / String / Recursive Algorithm Logic",
+      "                            │",
+      "                            ▼",
+      "            CLI & Swing Verification Suites",
     ].join("\n"),
     highlights: [
-      "Hand-coded 40+ standalone Java programs covering 2D matrix transposition/rotation, anagram generators, number theory, and custom OOP classes.",
-      "Built without AI code generation as my core programming foundation from Little Flower School (ICSE/ISC) into B.Tech CSE.",
+      "Authored 40+ standalone Java programs spanning 2D matrix transposition and rotation, anagram generators, number theory, and custom OOP classes.",
+      "Built as core programming practice from Little Flower School (CISCE/ISC) into B.Tech CSE at Galgotias University.",
     ],
   },
 ];
 
 const ALL_LOOKUP_PROJECTS = [...PROJECTS, ...SUPPLEMENTAL_SKILL_PROJECTS];
 
+/* Strictly ONLY Arpit's 4 real hackathons & competitions */
+const HACKATHONS = [
+  {
+    id: "meridian-proxy",
+    rank: "1st Place",
+    secondary: false,
+    title: "Meridian × Proxy",
+    event: "Unprompted Hackathon · IEEE GUSB TEMS · 2026",
+    role: "Meridian Burnout Module & Pitch",
+    summary:
+      "Designed the Meridian burnout tracker to flag overtime and late-night meetings per teammate and rotate schedules fairly alongside Proxy async summaries.",
+    demoUrl: "./assets/meridian-demo/dashboard.html",
+    demoLabel: "Burnout Dashboard Demo ↗",
+    proofs: [
+      { src: "./assets/unprompted-team.jpg", alt: "Arpit and team at Unprompted Hackathon", label: "Team at Venue" },
+      { src: "./assets/unprompted-stage.jpg", alt: "Unprompted Hackathon main screen", label: "Unprompted" },
+    ],
+  },
+  {
+    id: "campus-water-conservation",
+    rank: "1st Place",
+    secondary: false,
+    title: "Campus Water Leak Portal",
+    event: "The Problem Protocol · IEEE Student Branch · 2026",
+    role: "Reporting Web App & Maps Flow",
+    summary:
+      "Built the campus leak-reporting site where users upload leak photos with Google Maps API coordinates, routing tickets straight to maintenance crews.",
+    demoUrl: "https://github.com/arpitkumar81008-cmd",
+    demoLabel: "GitHub ↗",
+    proofs: [
+      { src: "./assets/problem-protocol-award.jpg", alt: "1st Place certificate at The Problem Protocol", label: "1st Place Award" },
+      { src: "./assets/problem-protocol-stage.jpg", alt: "The Problem Protocol stage screen", label: "Event Stage" },
+    ],
+  },
+  {
+    id: "sih-voice-assistant",
+    rank: "6th Place",
+    secondary: true,
+    title: "ESP32-S3 Edge AI Voice Assistant",
+    event: "Smart India Hackathon (SIH) 2026 · Internal · Galgotias University",
+    role: "Hardware Soldering, Flashing & Live Pitch",
+    summary:
+      "Soldered the ESP32-S3 + INMP441 I2S microphone rig, flashed team firmware onto the microcontroller, and led the live ~1.5s latency jury demo.",
+    demoUrl: "./assets/sih-voice-assistant.png",
+    demoLabel: "EDA Schematic ↗",
+    proofs: [
+      { src: "./assets/sih-jury-pitch.jpg", alt: "Presenting prototype to SIH 2026 jury", label: "Jury Pitch" },
+      { src: "./assets/sih-esp32-bench.jpg", alt: "Soldered ESP32-S3-N16R8 on breadboard", label: "ESP32-S3" },
+      { src: "./assets/sih-inmp441-mic.jpg", alt: "Soldered INMP441 I2S MEMS microphone", label: "INMP441 Mic" },
+    ],
+  },
+  {
+    id: "techfest-mesmerize",
+    rank: "Zonals",
+    secondary: true,
+    title: "Mesmerize — Autonomous Line Follower",
+    event: "Techfest IIT Bombay Zonals · South Asian University, Delhi · 2026",
+    role: "Hardware Assembly & Track Debugging",
+    summary:
+      "Built and bench-tested a 3D-printed line follower featuring a 5-channel IR array, Arduino Nano, L298N motor driver, and 3× 18650 power pack.",
+    demoUrl: "",
+    demoLabel: "",
+    proofs: [
+      { src: "./assets/techfest-team-bot.jpg", alt: "Team with Mesmerize line follower robot", label: "Team & Bot" },
+      { src: "./assets/techfest-bot-top.jpg", alt: "Top-down robot hardware layout", label: "Hardware Rig" },
+      { src: "./assets/techfest-bot-front.jpg", alt: "Front 5-channel IR sensor array", label: "5-Ch IR Array" },
+      { src: "./assets/techfest-team-bench.jpg", alt: "SAU Delhi workbench debugging", label: "SAU Workbench" },
+    ],
+  },
+];
+
 const SKILL_GROUPS = [
   {
-    title: "Languages I Know (Hands-On)",
+    title: "Languages",
     skills: ["C", "C++", "Java", "HTML"],
   },
   {
-    title: "AI Workflow & Hardware",
-    skills: ["Antigravity (AI)", "ESP32-S3", "Arduino Nano", "INMP441 I2S", "Hardware Soldering", "Git & GitHub"],
+    title: "Hardware & Tools",
+    skills: ["ESP32-S3", "Arduino Nano", "INMP441 I2S", "Hardware Soldering", "Antigravity", "Git & GitHub"],
   },
   {
-    title: "Web Stacks (Made with Antigravity)",
-    skills: ["CSS", "Tailwind CSS", "JavaScript", "React", "Vite", "Firebase", "Google Maps API"],
+    title: "Cloud & Web",
+    skills: [
+      "Google Cloud",
+      "Cloud Security (IAM)",
+      "Web Hosting",
+      "Microservices",
+      "CSS",
+      "Tailwind CSS",
+      "JavaScript",
+      "React",
+      "Vite",
+      "Firebase",
+      "Google Maps API",
+    ],
   },
   {
-    title: "AI & Backend (Made with Antigravity)",
+    title: "Python & ML Tooling",
     skills: ["Python", "FastAPI", "Google Gemini", "Faster-Whisper", "Silero VAD", "Pydantic", "TinyFish SDK", "Streamlit"],
   },
 ];
@@ -463,14 +539,15 @@ const SKILL_GROUPS = [
    ========================================================================== */
 
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+const desktopDockQuery = window.matchMedia("(min-width: 768px)");
+const mobileBentoQuery = window.matchMedia("(max-width: 640px)");
 
 function prefersReducedMotion() {
   return reducedMotionQuery.matches;
 }
 
 function escapeAttr(value) {
-  return String(value)
+  return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
@@ -487,10 +564,16 @@ const themeToggleBtn = document.getElementById("theme-toggle-btn");
 const metaThemeColor = document.getElementById("meta-theme-color");
 const toggleMotionBtn = document.getElementById("toggle-motion-btn");
 
-const dockEl = document.querySelector(".apple-dock");
 const dockTrack = document.querySelector(".dock-track");
 const dockPill = document.querySelector(".dock-active-pill");
 const dockItems = Array.from(document.querySelectorAll(".dock-track .dock-item"));
+const dockResumeBtn = document.querySelector(".dock-resume-btn");
+const dockMenuBtn = document.getElementById("dock-menu-btn");
+const dockMobileDrawer = document.getElementById("dock-mobile-drawer");
+const dockMobileLinks = Array.from(document.querySelectorAll(".dock-mobile-link"));
+
+const hackathonsGridModal = document.getElementById("hackathons-grid-modal");
+const hackathonsGridList = document.getElementById("hackathons-grid-list");
 
 const projectDrawer = document.getElementById("project-drawer");
 const drawerKicker = document.getElementById("drawer-kicker");
@@ -507,21 +590,21 @@ const lightboxCounter = document.getElementById("lightbox-counter");
 const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
 const lightboxNextBtn = document.getElementById("lightbox-next-btn");
 
-let toastTimer = null;
+let toastTimerId = null;
 
 function showToast(message) {
   if (!toastEl) return;
-  if (toastTimer) clearTimeout(toastTimer);
   toastEl.textContent = message;
   toastEl.hidden = false;
-  toastTimer = setTimeout(() => {
+  if (toastTimerId) clearTimeout(toastTimerId);
+  toastTimerId = setTimeout(() => {
     toastEl.hidden = true;
-    toastTimer = null;
+    toastTimerId = null;
   }, 2400);
 }
 
 /* ==========================================================================
-   2. Editorial Theme Switcher & Orthogonal Tech-Tree Motion Control
+   2. Theme & Orthogonal Background Motion Controls
    ========================================================================== */
 
 function getCurrentTheme() {
@@ -529,21 +612,26 @@ function getCurrentTheme() {
 }
 
 function applyTheme(theme) {
-  if (theme === "dark") {
+  const isDark = theme === "dark";
+  if (isDark) {
     document.documentElement.setAttribute("data-theme", "dark");
     if (metaThemeColor) metaThemeColor.setAttribute("content", "#161614");
   } else {
     document.documentElement.removeAttribute("data-theme");
     if (metaThemeColor) metaThemeColor.setAttribute("content", "#f4f1ea");
   }
+  themeToggleBtn?.setAttribute("aria-pressed", String(isDark));
   try {
     localStorage.setItem("arpit-theme", theme);
   } catch {}
 }
 
-// Sync meta theme-color immediately with pre-paint <head> script state
-if (metaThemeColor) {
-  metaThemeColor.setAttribute("content", getCurrentTheme() === "dark" ? "#161614" : "#f4f1ea");
+{
+  const initialDark = getCurrentTheme() === "dark";
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute("content", initialDark ? "#161614" : "#f4f1ea");
+  }
+  themeToggleBtn?.setAttribute("aria-pressed", String(initialDark));
 }
 
 themeToggleBtn?.addEventListener("click", () => {
@@ -597,7 +685,7 @@ function initBgMotionControl() {
 }
 
 /* ==========================================================================
-   3. Lenis Smooth Scroll (Verified Horizontal Trackpad Wheel Pass-Through)
+   3. Lenis Smooth Scroll
    ========================================================================== */
 
 let lenisInstance = null;
@@ -609,7 +697,7 @@ function initLenis() {
   }
 
   lenisInstance = new window.Lenis({
-    duration: 1.05,
+    duration: 1.0,
     smoothWheel: true,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     virtualScroll: ({ deltaX, deltaY, event }) => {
@@ -653,17 +741,22 @@ backToTopBtn?.addEventListener("click", () => {
 });
 
 /* ==========================================================================
-   4. Apple-Style Top Navigation Dock (Sliding Pill + Proximity Magnification)
+   4. Floating Dock Pill Navigation, Hash Active State & Mobile Drawer
    ========================================================================== */
 
-let dockMagnifyRaf = null;
-let dockPointerX = 0;
+function resolveActiveNavKey(pageId, hash = "") {
+  const h = (hash || "").toLowerCase();
+  if (pageId === "resume") return "resume";
+  if (pageId === "contact") return "contact";
+  if (pageId === "work") return h === "#hackathons" ? "hackathons" : "work";
+  if (pageId === "about") return h === "#education" ? "education" : "skills";
+  return null;
+}
 
 function updateDockPill({ instant = false } = {}) {
   if (!dockTrack || !dockPill) return;
   const activeItem = dockTrack.querySelector('.dock-item[aria-current="page"]');
-
-  if (!activeItem) {
+  if (!activeItem || dockTrack.offsetWidth === 0) {
     dockPill.classList.add("is-hidden");
     dockPill.style.width = "0px";
     return;
@@ -673,7 +766,8 @@ function updateDockPill({ instant = false } = {}) {
   const w = activeItem.offsetWidth;
   if (w <= 0) return;
 
-  const shouldSnap = instant || !dockTrack.classList.contains("has-pill-ready") || prefersReducedMotion();
+  const shouldSnap =
+    instant || !dockTrack.classList.contains("has-pill-ready") || prefersReducedMotion();
 
   if (shouldSnap) {
     dockPill.style.transition = "none";
@@ -690,58 +784,43 @@ function updateDockPill({ instant = false } = {}) {
   }
 }
 
-function setActiveDockRoute(pageId, { instant = false } = {}) {
+function setActiveDockRoute(pageId, hash = "", { instant = false } = {}) {
+  const activeKey = resolveActiveNavKey(pageId, hash);
+
   dockItems.forEach((item) => {
-    const isMatch = item.getAttribute("data-route") === pageId;
+    const isMatch = activeKey !== null && item.getAttribute("data-nav-key") === activeKey;
     item.classList.toggle("is-active", isMatch);
-    if (isMatch) {
-      item.setAttribute("aria-current", "page");
-    } else {
-      item.removeAttribute("aria-current");
-    }
+    if (isMatch) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
   });
+
+  if (dockResumeBtn) {
+    const isResume = activeKey === "resume";
+    dockResumeBtn.classList.toggle("is-active", isResume);
+    if (isResume) dockResumeBtn.setAttribute("aria-current", "page");
+    else dockResumeBtn.removeAttribute("aria-current");
+  }
+
+  const mobileKey = pageId === "home" ? "home" : activeKey;
+  dockMobileLinks.forEach((link) => {
+    const isMatch = mobileKey !== null && link.getAttribute("data-nav-key") === mobileKey;
+    link.classList.toggle("is-active", isMatch);
+    if (isMatch) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
   updateDockPill({ instant });
 }
 
-function resetDockMagnification() {
-  if (dockMagnifyRaf) {
-    cancelAnimationFrame(dockMagnifyRaf);
-    dockMagnifyRaf = null;
-  }
-  dockItems.forEach((item) => {
-    const inner = item.querySelector(".dock-item__inner");
-    if (!inner) return;
-    inner.style.setProperty("--dock-scale", "1");
-    inner.style.setProperty("--dock-lift", "0px");
-  });
+function setMobileDrawerOpen(open) {
+  if (!dockMenuBtn || !dockMobileDrawer) return;
+  dockMobileDrawer.hidden = !open;
+  dockMenuBtn.setAttribute("aria-expanded", String(open));
+  dockMenuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
 }
 
-function applyDockMagnificationFrame() {
-  dockMagnifyRaf = null;
-  if (!finePointerQuery.matches || prefersReducedMotion()) {
-    resetDockMagnification();
-    return;
-  }
-
-  const radius = 115;
-  dockItems.forEach((item) => {
-    const inner = item.querySelector(".dock-item__inner");
-    if (!inner) return;
-    const rect = item.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const dist = Math.abs(dockPointerX - centerX);
-
-    if (dist < radius) {
-      const influence = Math.cos((Math.PI / 2) * (dist / radius));
-      const scale = 1 + 0.12 * influence;
-      const lift = -2 * influence;
-      inner.style.setProperty("--dock-scale", scale.toFixed(4));
-      inner.style.setProperty("--dock-lift", `${lift.toFixed(2)}px`);
-    } else {
-      inner.style.setProperty("--dock-scale", "1");
-      inner.style.setProperty("--dock-lift", "0px");
-    }
-  });
+function closeMobileDrawer() {
+  setMobileDrawerOpen(false);
 }
 
 function initAppleDock() {
@@ -749,37 +828,34 @@ function initAppleDock() {
   requestAnimationFrame(() => updateDockPill({ instant: true }));
 
   if (dockTrack && typeof ResizeObserver === "function") {
-    const dockRo = new ResizeObserver(() => {
-      updateDockPill({ instant: true });
-    });
+    const dockRo = new ResizeObserver(() => updateDockPill({ instant: true }));
     dockRo.observe(dockTrack);
   }
 
   window.addEventListener("resize", () => updateDockPill({ instant: true }), { passive: true });
   document.fonts?.ready?.then(() => updateDockPill({ instant: true }));
 
-  if (dockEl) {
-    dockEl.addEventListener(
-      "pointermove",
-      (e) => {
-        if (e.pointerType === "touch" || !finePointerQuery.matches || prefersReducedMotion()) {
-          return;
-        }
-        dockPointerX = e.clientX;
-        if (!dockMagnifyRaf) {
-          dockMagnifyRaf = requestAnimationFrame(applyDockMagnificationFrame);
-        }
-      },
-      { passive: true }
-    );
+  dockMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = dockMenuBtn.getAttribute("aria-expanded") === "true";
+    setMobileDrawerOpen(!isOpen);
+  });
 
-    dockEl.addEventListener("pointerleave", resetDockMagnification);
-    dockEl.addEventListener("pointercancel", resetDockMagnification);
-  }
+  desktopDockQuery.addEventListener?.("change", (e) => {
+    if (e.matches) closeMobileDrawer();
+    updateDockPill({ instant: true });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!dockMobileDrawer || dockMobileDrawer.hidden) return;
+    if (e.target instanceof Element && !siteHeader?.contains(e.target)) {
+      closeMobileDrawer();
+    }
+  });
 }
 
 /* ==========================================================================
-   5. Route Normalization, Page State & Scroll Progress / Reveal Choreography
+   5. Route Normalization, Page State, Scroll Progress & Sticky-Note Tuck
    ========================================================================== */
 
 const ROUTE_MAP = {
@@ -835,7 +911,6 @@ function safeHistoryState(overrides = {}) {
   };
 }
 
-// Page-scoped DOM references (re-bound per mountPage, cleared on unmountPage)
 let pageAbortController = null;
 let revealObserver = null;
 let projectsShowcase = null;
@@ -844,8 +919,44 @@ let activeFilterText = null;
 let clearFilterBtn = null;
 let skillsGrid = null;
 let skillStatus = null;
-let ledgerWrap = null;
-let ledgerRailFill = null;
+let stickyNotes = [];
+let stickyTuckRafId = null;
+
+function updateStickyNoteTuckFrame() {
+  stickyTuckRafId = null;
+  if (!stickyNotes.length) return;
+  for (let i = 0; i < stickyNotes.length; i++) {
+    const note = stickyNotes[i];
+    const next = stickyNotes[i + 1];
+    if (!next) {
+      note.style.setProperty("--note-tuck", "0");
+      continue;
+    }
+    const r = note.getBoundingClientRect();
+    const nr = next.getBoundingClientRect();
+    const overlap = Math.max(0, r.bottom - nr.top);
+    const ratio = Math.min(1, overlap / Math.max(120, r.height * 0.72));
+    note.style.setProperty("--note-tuck", ratio.toFixed(3));
+  }
+}
+
+function scheduleStickyNoteTuck() {
+  if (!stickyNotes.length || stickyTuckRafId) return;
+  stickyTuckRafId = requestAnimationFrame(updateStickyNoteTuckFrame);
+}
+
+function revealVisibleNodes() {
+  if (!mainEl) return;
+  const pending = mainEl.querySelectorAll(".reveal:not(.is-visible)");
+  if (!pending.length) return;
+  const cutoff = window.innerHeight + 24;
+  pending.forEach((el) => {
+    if (el.getBoundingClientRect().top <= cutoff) {
+      el.classList.add("is-visible");
+      revealObserver?.unobserve(el);
+    }
+  });
+}
 
 function onScroll() {
   const scrollTop = window.scrollY;
@@ -856,15 +967,10 @@ function onScroll() {
   if (siteHeader) siteHeader.classList.toggle("is-scrolled", scrollTop > 18);
   if (backToTopBtn) backToTopBtn.classList.toggle("is-visible", scrollTop > 520);
 
-  if (ledgerWrap && ledgerRailFill) {
-    const rect = ledgerWrap.getBoundingClientRect();
-    const viewH = window.innerHeight;
-    const fill = Math.min(
-      1,
-      Math.max(0, (viewH * 0.72 - rect.top) / Math.max(1, rect.height))
-    );
-    ledgerRailFill.style.height = `${(fill * 100).toFixed(1)}%`;
+  if (stickyNotes.length) {
+    scheduleStickyNoteTuck();
   }
+  revealVisibleNodes();
 }
 
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -887,16 +993,17 @@ function initReveals() {
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 24) {
           entry.target.classList.add("is-visible");
           revealObserver?.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.01, rootMargin: "0px 0px 24px 0px" }
   );
 
   nodes.forEach((el) => revealObserver.observe(el));
+  revealVisibleNodes();
 }
 
 function scrollToHashTarget(hash, { instant = false } = {}) {
@@ -909,7 +1016,8 @@ function scrollToHashTarget(hash, { instant = false } = {}) {
   }
   if (!targetEl) return false;
 
-  const offset = -96;
+  const headerH = siteHeader?.getBoundingClientRect?.().height || 68;
+  const offset = -(Math.round(headerH) + 28);
   const immediate = instant || prefersReducedMotion();
   if (lenisInstance) {
     lenisInstance.resize();
@@ -929,30 +1037,340 @@ function scrollToHashTarget(hash, { instant = false } = {}) {
 }
 
 /* ==========================================================================
-   6. Center-Snapping Single-Card Selected Work Bento Showcase (No Grid Toggle)
+   6. Live GitHub & LeetCode Stats + Inline 26-Week SVG Heatmaps
+   ========================================================================== */
+
+const LIVE_STATS_CACHE_KEY = "arpit-live-stats-v1";
+const LIVE_STATS_TTL_MS = 15 * 60 * 1000;
+const LIVE_FETCH_TIMEOUT_MS = 6000;
+
+const GH_USER_URL = "https://api.github.com/users/arpitkumar81008-cmd";
+const GH_CONTRIBS_URL = "https://github-contributions-api.jogruber.de/v4/arpitkumar81008-cmd?y=last";
+const LC_ALFA_SOLVED_URL = "https://alfa-leetcode-api.onrender.com/ArpitKumarGupta/solved";
+const LC_ALFA_CAL_URL = "https://alfa-leetcode-api.onrender.com/ArpitKumarGupta/calendar";
+const LC_FAISAL_FALLBACK_URL = "https://leetcode-api-faisalshohag.vercel.app/ArpitKumarGupta";
+
+function buildDeterministicCells(seedCount, activeDaysTarget, totalCountTarget) {
+  const days = 182;
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const cells = [];
+  let remaining = totalCountTarget;
+  let activeLeft = activeDaysTarget;
+
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(todayUtc - i * 86400000);
+    const iso = d.toISOString().slice(0, 10);
+    const h = ((i * 37 + seedCount * 13) % 97);
+    let count = 0;
+    if (activeLeft > 0 && (i <= activeLeft * 2 || h < activeDaysTarget * 0.9)) {
+      if (i % 4 === 0 || i < 4 || h % 5 === 0) {
+        count = i === 0 ? Math.min(3, remaining) : Math.max(1, (h % 4) + 1);
+        count = Math.min(count, Math.max(1, remaining));
+        remaining = Math.max(0, remaining - count);
+        activeLeft -= 1;
+      }
+    }
+    const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+    cells.push({ date: iso, count, level });
+  }
+  return cells;
+}
+
+const DEFAULT_LIVE_STATS = {
+  fetchedAt: 0,
+  source: "snapshot",
+  gh: {
+    contribs: 126,
+    repos: 7,
+    cells: buildDeterministicCells(126, 44, 126),
+  },
+  lc: {
+    total: 18,
+    easy: 12,
+    med: 5,
+    hard: 1,
+    streak: 5,
+    activeDays: 16,
+    cells: buildDeterministicCells(18, 16, 26),
+  },
+};
+
+let currentLiveStats = DEFAULT_LIVE_STATS;
+let liveFetchInFlight = null;
+
+function readCachedLiveStats() {
+  try {
+    const raw = localStorage.getItem(LIVE_STATS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.gh || !parsed.lc) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedLiveStats(data) {
+  try {
+    localStorage.setItem(LIVE_STATS_CACHE_KEY, JSON.stringify(data));
+  } catch {}
+}
+
+function buildCellsFromDateMap(countByIso) {
+  const days = 182;
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const counts = [];
+  let maxCount = 0;
+
+  for (let i = days - 1; i >= 0; i--) {
+    const iso = new Date(todayUtc - i * 86400000).toISOString().slice(0, 10);
+    const count = Math.max(0, Number(countByIso.get(iso) || 0));
+    if (count > maxCount) maxCount = count;
+    counts.push({ date: iso, count });
+  }
+
+  return counts.map(({ date, count }) => {
+    let level = 0;
+    if (count > 0) {
+      if (maxCount <= 1) level = 2;
+      else {
+        const ratio = count / maxCount;
+        level = ratio >= 0.75 ? 4 : ratio >= 0.45 ? 3 : ratio >= 0.2 ? 2 : 1;
+      }
+    }
+    return { date, count, level };
+  });
+}
+
+function parseUnixCalendarMap(rawCalendar) {
+  const map = new Map();
+  if (!rawCalendar) return map;
+  let obj = rawCalendar;
+  if (typeof rawCalendar === "string") {
+    try {
+      obj = JSON.parse(rawCalendar);
+    } catch {
+      return map;
+    }
+  }
+  if (!obj || typeof obj !== "object") return map;
+  for (const [tsKey, val] of Object.entries(obj)) {
+    const sec = Number(tsKey);
+    const count = Number(val);
+    if (!Number.isFinite(sec) || !Number.isFinite(count)) continue;
+    const iso = new Date(sec * 1000).toISOString().slice(0, 10);
+    map.set(iso, (map.get(iso) || 0) + Math.max(0, count));
+  }
+  return map;
+}
+
+function renderHeatmapSvg(cells, kindLabel) {
+  const safeCells = Array.isArray(cells) && cells.length === 182
+    ? cells
+    : DEFAULT_LIVE_STATS[kindLabel === "GitHub" ? "gh" : "lc"].cells;
+
+  const cellSize = 11;
+  const gap = 3;
+  const cols = 26;
+  const rows = 7;
+  const width = cols * (cellSize + gap) - gap;
+  const height = rows * (cellSize + gap) - gap;
+
+  const rects = safeCells
+    .map((cell, idx) => {
+      const col = Math.floor(idx / 7);
+      const row = idx % 7;
+      const x = col * (cellSize + gap);
+      const y = row * (cellSize + gap);
+      const lvl = Math.max(0, Math.min(4, Number(cell.level) || 0));
+      const tip = `${escapeAttr(cell.date)}: ${Number(cell.count) || 0} ${kindLabel === "GitHub" ? "contributions" : "submissions"}`;
+      return `<rect class="hm-cell" data-level="${lvl}" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.5" ry="2.5"><title>${tip}</title></rect>`;
+    })
+    .join("");
+
+  return `<svg class="hm-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${kindLabel} activity grid for the last 26 weeks">${rects}</svg>`;
+}
+
+function applyLiveStatsToDOM(stats = currentLiveStats) {
+  const gh = stats?.gh || DEFAULT_LIVE_STATS.gh;
+  const lc = stats?.lc || DEFAULT_LIVE_STATS.lc;
+
+  document.querySelectorAll("[data-live-gh-contribs]").forEach((el) => {
+    el.textContent = String(gh.contribs);
+  });
+  document.querySelectorAll("[data-live-gh-repos]").forEach((el) => {
+    el.textContent = String(gh.repos);
+  });
+  document.querySelectorAll("[data-live-lc-total]").forEach((el) => {
+    el.textContent = String(lc.total);
+  });
+  document.querySelectorAll("[data-live-lc-easy]").forEach((el) => {
+    el.textContent = String(lc.easy);
+  });
+  document.querySelectorAll("[data-live-lc-med]").forEach((el) => {
+    el.textContent = String(lc.med);
+  });
+  document.querySelectorAll("[data-live-lc-hard]").forEach((el) => {
+    el.textContent = String(lc.hard);
+  });
+  document.querySelectorAll("[data-live-lc-streak]").forEach((el) => {
+    el.textContent = String(lc.streak);
+  });
+  document.querySelectorAll("[data-live-lc-active]").forEach((el) => {
+    el.textContent = String(lc.activeDays);
+  });
+  document.querySelectorAll("[data-live-sync-status]").forEach((el) => {
+    el.textContent = stats?.source === "live" ? "Live synced" : "Snapshot synced";
+  });
+
+  const ghSvg = renderHeatmapSvg(gh.cells, "GitHub");
+  const lcSvg = renderHeatmapSvg(lc.cells, "LeetCode");
+  document.querySelectorAll("[data-live-gh-heatmap]").forEach((el) => {
+    el.innerHTML = ghSvg;
+  });
+  document.querySelectorAll("[data-live-lc-heatmap]").forEach((el) => {
+    el.innerHTML = lcSvg;
+  });
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = LIVE_FETCH_TIMEOUT_MS) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function refreshLiveStats({ force = false } = {}) {
+  const cached = readCachedLiveStats();
+  if (cached) {
+    currentLiveStats = cached;
+    applyLiveStatsToDOM(currentLiveStats);
+    if (!force && Date.now() - Number(cached.fetchedAt || 0) < LIVE_STATS_TTL_MS) {
+      return;
+    }
+  } else {
+    applyLiveStatsToDOM(currentLiveStats);
+  }
+
+  if (liveFetchInFlight) return liveFetchInFlight;
+
+  liveFetchInFlight = (async () => {
+    const [ghUser, ghContribs, lcSolved, lcCal] = await Promise.all([
+      fetchJsonWithTimeout(GH_USER_URL),
+      fetchJsonWithTimeout(GH_CONTRIBS_URL),
+      fetchJsonWithTimeout(LC_ALFA_SOLVED_URL),
+      fetchJsonWithTimeout(LC_ALFA_CAL_URL),
+    ]);
+
+    let nextGh = { ...currentLiveStats.gh };
+    let nextLc = { ...currentLiveStats.lc };
+    let gotAnyLive = false;
+
+    if (ghUser && typeof ghUser.public_repos === "number") {
+      nextGh.repos = ghUser.public_repos;
+      gotAnyLive = true;
+    }
+
+    if (ghContribs && Array.isArray(ghContribs.contributions)) {
+      const ghMap = new Map();
+      for (const entry of ghContribs.contributions) {
+        if (entry?.date) ghMap.set(entry.date, Number(entry.count || 0));
+      }
+      nextGh.cells = buildCellsFromDateMap(ghMap);
+      if (typeof ghContribs.total?.lastYear === "number") {
+        nextGh.contribs = ghContribs.total.lastYear;
+      }
+      gotAnyLive = true;
+    }
+
+    if (lcSolved && typeof lcSolved.solvedProblem === "number") {
+      nextLc.total = lcSolved.solvedProblem;
+      nextLc.easy = Number(lcSolved.easySolved ?? nextLc.easy);
+      nextLc.med = Number(lcSolved.mediumSolved ?? nextLc.med);
+      nextLc.hard = Number(lcSolved.hardSolved ?? nextLc.hard);
+      gotAnyLive = true;
+    } else {
+      const faisal = await fetchJsonWithTimeout(LC_FAISAL_FALLBACK_URL);
+      if (faisal && typeof faisal.totalSolved === "number") {
+        nextLc.total = faisal.totalSolved;
+        nextLc.easy = Number(faisal.easySolved ?? nextLc.easy);
+        nextLc.med = Number(faisal.mediumSolved ?? nextLc.med);
+        nextLc.hard = Number(faisal.hardSolved ?? nextLc.hard);
+        if (faisal.submissionCalendar) {
+          const calMap = parseUnixCalendarMap(faisal.submissionCalendar);
+          if (calMap.size > 0) {
+            nextLc.cells = buildCellsFromDateMap(calMap);
+            nextLc.activeDays = calMap.size;
+          }
+        }
+        gotAnyLive = true;
+      }
+    }
+
+    if (lcCal && typeof lcCal === "object") {
+      if (typeof lcCal.streak === "number") nextLc.streak = lcCal.streak;
+      if (typeof lcCal.totalActiveDays === "number") nextLc.activeDays = lcCal.totalActiveDays;
+      const calMap = parseUnixCalendarMap(lcCal.submissionCalendar);
+      if (calMap.size > 0) {
+        nextLc.cells = buildCellsFromDateMap(calMap);
+      }
+      gotAnyLive = true;
+    }
+
+    if (gotAnyLive) {
+      currentLiveStats = {
+        fetchedAt: Date.now(),
+        source: "live",
+        gh: nextGh,
+        lc: nextLc,
+      };
+      writeCachedLiveStats(currentLiveStats);
+      applyLiveStatsToDOM(currentLiveStats);
+    }
+  })()
+    .catch(() => {})
+    .finally(() => {
+      liveFetchInFlight = null;
+    });
+
+  return liveFetchInFlight;
+}
+
+/* ==========================================================================
+   7. 3D Angled Side-Preview Center-Snap Bento Carousel (CLONE_PAD = 2)
    ========================================================================== */
 
 const BENTO_DWELL_MS = 4800;
 const BENTO_MANUAL_GRACE_MS = 4000;
-const mobilePauseQuery = window.matchMedia("(max-width: 480px)");
+const BENTO_CLONE_PAD = 2;
 
 let activeFilter = "all";
 let activeSkill = null;
 
 let bentoAbortController = null;
-let bentoSlideObserver = null;
 let bentoAutoTimerId = null;
 let bentoResumeTimeoutId = null;
 let bentoProgrammaticTimeoutId = null;
 let bentoScrollDebounceId = null;
-let bentoActiveIndex = 0;
-let bentoSlideCount = 0;
+let bentoActiveRealIdx = 0;
+let bentoActiveDomIdx = 0;
+let bentoRealCount = 0;
+let bentoClonePad = 0;
 let bentoHovered = false;
 let bentoFocusInside = false;
 let bentoDragging = false;
 let bentoManualPaused = false;
 let bentoProgrammaticLock = false;
-let bentoPendingCounterTarget = null;
+let bentoPendingTarget = null;
 let bentoViewportEl = null;
 let bentoSlides = [];
 let bentoDots = [];
@@ -961,6 +1379,7 @@ let suppressCardClickUntil = 0;
 
 function isAnyOverlayOpen() {
   return Boolean(
+    (hackathonsGridModal && !hackathonsGridModal.hidden) ||
     (projectDrawer && !projectDrawer.hidden) ||
     (mediaLightbox && !mediaLightbox.hidden)
   );
@@ -991,10 +1410,6 @@ function stopBentoShowcase() {
     clearTimeout(bentoScrollDebounceId);
     bentoScrollDebounceId = null;
   }
-  if (bentoSlideObserver) {
-    bentoSlideObserver.disconnect();
-    bentoSlideObserver = null;
-  }
   if (bentoAbortController) {
     bentoAbortController.abort();
     bentoAbortController = null;
@@ -1003,18 +1418,20 @@ function stopBentoShowcase() {
   bentoFocusInside = false;
   bentoDragging = false;
   bentoProgrammaticLock = false;
-  bentoPendingCounterTarget = null;
+  bentoPendingTarget = null;
   bentoViewportEl = null;
   bentoSlides = [];
   bentoDots = [];
   bentoCounterEl = null;
-  bentoActiveIndex = 0;
-  bentoSlideCount = 0;
+  bentoActiveRealIdx = 0;
+  bentoActiveDomIdx = 0;
+  bentoRealCount = 0;
+  bentoClonePad = 0;
 }
 
 function shouldPauseBentoAuto() {
   return (
-    bentoSlideCount <= 1 ||
+    bentoRealCount <= 1 ||
     !bentoViewportEl ||
     !bentoViewportEl.isConnected ||
     bentoHovered ||
@@ -1033,7 +1450,7 @@ function scheduleBentoAutoAdvance(delayMs = BENTO_DWELL_MS) {
   bentoAutoTimerId = setTimeout(() => {
     bentoAutoTimerId = null;
     if (shouldPauseBentoAuto()) return;
-    goToSlide(bentoActiveIndex + 1, { manual: false, instant: false });
+    stepBentoBy(1, { manual: false });
     scheduleBentoAutoAdvance(BENTO_DWELL_MS);
   }, delayMs);
 }
@@ -1055,58 +1472,23 @@ function updateBentoPauseUI() {
   if (!pauseBtn) return;
   pauseBtn.classList.toggle("is-paused", bentoManualPaused);
   pauseBtn.setAttribute("aria-pressed", String(bentoManualPaused));
-
-  if (mobilePauseQuery.matches) {
-    pauseBtn.textContent = bentoManualPaused ? "▶ Resume" : "⏸ Pause";
-  } else {
-    pauseBtn.textContent = bentoManualPaused
-      ? "▶ Paused · Click to resume"
-      : "⏸ Auto-advancing · Click to pause";
-  }
+  pauseBtn.textContent = bentoManualPaused ? "▶ Resume" : "⏸ Pause";
 }
 
-function syncBentoIndicators(index, { manual = false, updateCounter = true } = {}) {
-  bentoActiveIndex = index;
-  bentoDots.forEach((dot, i) => {
-    const isCurrent = i === index;
-    dot.classList.toggle("is-active", isCurrent);
-    dot.setAttribute("aria-current", isCurrent ? "true" : "false");
-  });
-  if (updateCounter && bentoCounterEl) {
-    bentoCounterEl.setAttribute(
-      "aria-live",
-      manual || bentoManualPaused ? "polite" : "off"
-    );
-    bentoCounterEl.textContent = `${index + 1} / ${bentoSlideCount}`;
-  }
+function getSlideCenteredScrollLeft(slide) {
+  if (!bentoViewportEl || !slide) return 0;
+  return slide.offsetLeft - (bentoViewportEl.clientWidth - slide.offsetWidth) / 2;
 }
 
-function flushPendingBentoCounter() {
-  if (bentoProgrammaticTimeoutId) {
-    clearTimeout(bentoProgrammaticTimeoutId);
-    bentoProgrammaticTimeoutId = null;
-  }
-  bentoProgrammaticLock = false;
-  if (bentoPendingCounterTarget) {
-    const { index, manual } = bentoPendingCounterTarget;
-    bentoPendingCounterTarget = null;
-    if (bentoCounterEl) {
-      bentoCounterEl.setAttribute(
-        "aria-live",
-        manual || bentoManualPaused ? "polite" : "off"
-      );
-      bentoCounterEl.textContent = `${index + 1} / ${bentoSlideCount}`;
-    }
-  }
-}
-
-function findNearestSlideIndex() {
+function findNearestDomIndex() {
   if (!bentoViewportEl || !bentoSlides.length) return 0;
-  const scrollLeft = bentoViewportEl.scrollLeft;
+  const vpCenter = bentoViewportEl.scrollLeft + bentoViewportEl.clientWidth / 2;
   let bestIdx = 0;
   let bestDist = Infinity;
   for (let i = 0; i < bentoSlides.length; i++) {
-    const dist = Math.abs(bentoSlides[i].offsetLeft - scrollLeft);
+    const s = bentoSlides[i];
+    const center = s.offsetLeft + s.offsetWidth / 2;
+    const dist = Math.abs(center - vpCenter);
     if (dist < bestDist) {
       bestDist = dist;
       bestIdx = i;
@@ -1115,13 +1497,93 @@ function findNearestSlideIndex() {
   return bestIdx;
 }
 
-function goToSlide(targetIdx, { manual = false, instant = false } = {}) {
-  if (!bentoViewportEl || !bentoViewportEl.isConnected || bentoSlideCount <= 1) return;
-  const nextIdx = ((targetIdx % bentoSlideCount) + bentoSlideCount) % bentoSlideCount;
-  const targetSlide = bentoSlides[nextIdx];
+function applySlideDepthClasses(activeDomIdx) {
+  bentoSlides.forEach((slide, idx) => {
+    const diff = idx - activeDomIdx;
+    slide.classList.toggle("is-active", diff === 0);
+    slide.classList.toggle("is-prev", diff === -1);
+    slide.classList.toggle("is-next", diff === 1);
+    slide.classList.toggle("is-far-left", diff <= -2);
+    slide.classList.toggle("is-far-right", diff >= 2);
+  });
+}
+
+function syncBentoIndicators(domIdx, { manual = false, updateCounter = true } = {}) {
+  const slide = bentoSlides[domIdx];
+  const realIdx = slide
+    ? Number(slide.getAttribute("data-slide-index") || 0)
+    : ((domIdx - bentoClonePad) % Math.max(1, bentoRealCount) + Math.max(1, bentoRealCount)) % Math.max(1, bentoRealCount);
+
+  bentoActiveDomIdx = domIdx;
+  bentoActiveRealIdx = realIdx;
+  applySlideDepthClasses(domIdx);
+
+  bentoDots.forEach((dot, i) => {
+    const isCurrent = i === realIdx;
+    dot.classList.toggle("is-active", isCurrent);
+    dot.setAttribute("aria-current", isCurrent ? "true" : "false");
+  });
+
+  if (updateCounter && bentoCounterEl) {
+    bentoCounterEl.setAttribute(
+      "aria-live",
+      manual || bentoManualPaused ? "polite" : "off"
+    );
+    bentoCounterEl.textContent = `${realIdx + 1} / ${bentoRealCount}`;
+  }
+}
+
+function teleportIfClone(domIdx) {
+  if (!bentoViewportEl || bentoClonePad <= 0 || bentoRealCount <= 1) return domIdx;
+  let canonical = domIdx;
+  if (domIdx < bentoClonePad) {
+    canonical = domIdx + bentoRealCount;
+  } else if (domIdx >= bentoClonePad + bentoRealCount) {
+    canonical = domIdx - bentoRealCount;
+  }
+  if (canonical === domIdx) return domIdx;
+
+  const targetSlide = bentoSlides[canonical];
+  if (!targetSlide) return domIdx;
+
+  bentoViewportEl.classList.add("is-teleporting");
+  bentoViewportEl.scrollLeft = getSlideCenteredScrollLeft(targetSlide);
+  syncBentoIndicators(canonical, { manual: false, updateCounter: false });
+  void bentoViewportEl.offsetWidth;
+  requestAnimationFrame(() => {
+    bentoViewportEl?.classList.remove("is-teleporting");
+  });
+  return canonical;
+}
+
+function flushPendingBentoTarget() {
+  if (bentoProgrammaticTimeoutId) {
+    clearTimeout(bentoProgrammaticTimeoutId);
+    bentoProgrammaticTimeoutId = null;
+  }
+  bentoProgrammaticLock = false;
+  if (bentoPendingTarget) {
+    const { domIdx, realIdx, manual } = bentoPendingTarget;
+    bentoPendingTarget = null;
+    if (bentoCounterEl) {
+      bentoCounterEl.setAttribute(
+        "aria-live",
+        manual || bentoManualPaused ? "polite" : "off"
+      );
+      bentoCounterEl.textContent = `${realIdx + 1} / ${bentoRealCount}`;
+    }
+    teleportIfClone(domIdx);
+  }
+}
+
+function goToDomSlide(targetDomIdx, { manual = false, instant = false } = {}) {
+  if (!bentoViewportEl || !bentoViewportEl.isConnected || bentoRealCount <= 1) return;
+  const clampedDom = Math.max(0, Math.min(bentoSlides.length - 1, targetDomIdx));
+  const targetSlide = bentoSlides[clampedDom];
   if (!targetSlide) return;
 
-  const targetLeft = targetSlide.offsetLeft;
+  const realIdx = Number(targetSlide.getAttribute("data-slide-index") || 0);
+  const targetLeft = getSlideCenteredScrollLeft(targetSlide);
   const useInstant = instant || prefersReducedMotion();
   const alreadySettled = Math.abs(bentoViewportEl.scrollLeft - targetLeft) <= 1.5;
 
@@ -1129,40 +1591,43 @@ function goToSlide(targetIdx, { manual = false, instant = false } = {}) {
     clearTimeout(bentoProgrammaticTimeoutId);
     bentoProgrammaticTimeoutId = null;
   }
-  bentoPendingCounterTarget = null;
+  bentoPendingTarget = null;
 
   if (useInstant || alreadySettled) {
     bentoProgrammaticLock = false;
-    syncBentoIndicators(nextIdx, { manual, updateCounter: true });
-    bentoViewportEl.scrollTo({
-      left: targetLeft,
-      behavior: useInstant ? "instant" : "smooth",
-    });
+    bentoViewportEl.scrollTo({ left: targetLeft, behavior: "instant" });
+    syncBentoIndicators(clampedDom, { manual, updateCounter: true });
+    teleportIfClone(clampedDom);
   } else {
     bentoProgrammaticLock = true;
-    syncBentoIndicators(nextIdx, { manual, updateCounter: false });
-    bentoPendingCounterTarget = { index: nextIdx, manual, targetLeft };
-
-    bentoViewportEl.scrollTo({
-      left: targetLeft,
-      behavior: "smooth",
-    });
+    syncBentoIndicators(clampedDom, { manual, updateCounter: false });
+    bentoPendingTarget = { domIdx: clampedDom, realIdx, manual, targetLeft };
+    bentoViewportEl.scrollTo({ left: targetLeft, behavior: "smooth" });
 
     bentoProgrammaticTimeoutId = setTimeout(() => {
       bentoProgrammaticTimeoutId = null;
       if (
         bentoViewportEl?.isConnected &&
-        Math.abs(bentoViewportEl.scrollLeft - targetLeft) > 1
+        Math.abs(bentoViewportEl.scrollLeft - targetLeft) > 1.5
       ) {
         bentoViewportEl.scrollTo({ left: targetLeft, behavior: "instant" });
       }
-      flushPendingBentoCounter();
-    }, 950);
+      flushPendingBentoTarget();
+    }, 900);
   }
 
   if (manual) {
     pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
   }
+}
+
+function stepBentoBy(delta, { manual = false } = {}) {
+  goToDomSlide(bentoActiveDomIdx + delta, { manual, instant: false });
+}
+
+function goToRealSlide(realIdx, { manual = false, instant = false } = {}) {
+  const normalized = ((realIdx % bentoRealCount) + bentoRealCount) % bentoRealCount;
+  goToDomSlide(bentoClonePad + normalized, { manual, instant });
 }
 
 function getFilteredProjects() {
@@ -1184,27 +1649,25 @@ function getFilteredProjects() {
   return PROJECTS;
 }
 
-function buildCardHTML(project, { cardIdx = 0 } = {}) {
+function buildCardHTML(project, { cardIdx = 0, isClone = false } = {}) {
   const primaryLink = project.links[0];
   const badgeClass = project.warmBadge ? "project-badge is-warm" : "project-badge";
   const sizeClass =
     project.bentoSize === "wide" ? "project-card--wide" : "project-card--compact";
+  const tabIdx = isClone ? "-1" : "0";
+  const linkTabAttr = isClone ? ' tabindex="-1"' : "";
 
   const previewMarkup =
     project.preview?.type === "image"
       ? `<div class="project-preview"><img src="${project.preview.src}" alt="${escapeAttr(project.preview.alt)}" loading="eager" decoding="async" draggable="false" /></div>`
       : "";
 
-  const aiPillMarkup = project.aiPill
-    ? `<span class="ai-origin-pill">${project.aiPill}</span>`
-    : "";
-
   return `
     <article
       class="project-card ${sizeClass}"
       style="--card-idx: ${cardIdx}"
       data-open-project="${escapeAttr(project.id)}"
-      tabindex="0"
+      tabindex="${tabIdx}"
       role="button"
       aria-label="Open ${escapeAttr(project.title)} details"
     >
@@ -1213,7 +1676,6 @@ function buildCardHTML(project, { cardIdx = 0 } = {}) {
         <div class="project-top">
           <div class="project-badges-left">
             <span class="${badgeClass}">${project.badge}</span>
-            ${aiPillMarkup}
           </div>
           <span class="project-year">${project.year}</span>
         </div>
@@ -1233,10 +1695,10 @@ function buildCardHTML(project, { cardIdx = 0 } = {}) {
       </div>
 
       <div class="project-footer">
-        <a href="${primaryLink.url}" target="_blank" rel="noopener noreferrer" class="text-link">
+        <a href="${primaryLink.url}" target="_blank" rel="noopener noreferrer" class="text-link"${linkTabAttr}>
           ${primaryLink.label}
         </a>
-        <span class="text-link text-link-muted">Inspect role &amp; flow →</span>
+        <span class="text-link text-link-muted">Details →</span>
       </div>
     </article>
   `;
@@ -1247,11 +1709,11 @@ function updateFilterUI(filteredCount) {
 
   if (activeSkill) {
     activeFilterBar.hidden = false;
-    activeFilterText.textContent = `Strictly showing ${filteredCount} project${filteredCount === 1 ? "" : "s"} built with ${activeSkill}`;
+    activeFilterText.textContent = `Showing ${filteredCount} project${filteredCount === 1 ? "" : "s"} using ${activeSkill}`;
   } else if (activeFilter !== "all") {
     const labelMap = { web: "Web", hardware: "Hardware", ai: "AI Systems" };
     activeFilterBar.hidden = false;
-    activeFilterText.textContent = `Category: ${labelMap[activeFilter] || activeFilter} — ${filteredCount} project${filteredCount === 1 ? "" : "s"}`;
+    activeFilterText.textContent = `${labelMap[activeFilter] || activeFilter} — ${filteredCount} project${filteredCount === 1 ? "" : "s"}`;
   } else {
     activeFilterBar.hidden = true;
   }
@@ -1266,26 +1728,25 @@ function updateFilterTabs() {
   });
 }
 
-function initBentoShowcase() {
+function initBentoShowcase(realCount, clonePad) {
   stopBentoShowcase();
   if (!projectsShowcase) return;
 
   const stageWrap = projectsShowcase.querySelector(".bento-stage-wrap");
   const viewport = projectsShowcase.querySelector(".bento-snap-viewport");
   const slides = Array.from(viewport?.querySelectorAll(":scope > .bento-slide") || []);
-  if (!stageWrap || !viewport || slides.length <= 1) return;
+  if (!stageWrap || !viewport || realCount <= 1 || slides.length <= 1) return;
 
   bentoViewportEl = viewport;
   bentoSlides = slides;
-  bentoSlideCount = slides.length;
-  bentoActiveIndex = 0;
+  bentoRealCount = realCount;
+  bentoClonePad = clonePad;
   bentoDots = Array.from(projectsShowcase.querySelectorAll(".bento-dot"));
   bentoCounterEl = projectsShowcase.querySelector(".bento-counter");
 
   bentoAbortController = new AbortController();
   const { signal } = bentoAbortController;
 
-  // Hover & focus pause triggers
   let lastControlPointerDownTs = 0;
 
   projectsShowcase.addEventListener(
@@ -1352,13 +1813,12 @@ function initBentoShowcase() {
     { signal }
   );
 
-  // Prev / Next buttons (desktop flanking + mobile controls row)
   projectsShowcase.querySelectorAll("[data-bento-prev]").forEach((btn) => {
     btn.addEventListener(
       "click",
       (e) => {
         e.stopPropagation();
-        goToSlide(bentoActiveIndex - 1, { manual: true });
+        stepBentoBy(-1, { manual: true });
       },
       { signal }
     );
@@ -1369,26 +1829,24 @@ function initBentoShowcase() {
       "click",
       (e) => {
         e.stopPropagation();
-        goToSlide(bentoActiveIndex + 1, { manual: true });
+        stepBentoBy(1, { manual: true });
       },
       { signal }
     );
   });
 
-  // Pagination dots
   bentoDots.forEach((dot) => {
     dot.addEventListener(
       "click",
       (e) => {
         e.stopPropagation();
         const idx = Number(dot.getAttribute("data-slide-index") || 0);
-        goToSlide(idx, { manual: true });
+        goToRealSlide(idx, { manual: true });
       },
       { signal }
     );
   });
 
-  // Pause / Resume pill
   const pauseBtn = projectsShowcase.querySelector("[data-bento-pause]");
   pauseBtn?.addEventListener(
     "click",
@@ -1407,7 +1865,29 @@ function initBentoShowcase() {
     { signal }
   );
 
-  // Native touch swipe pause & grace resume (never preventDefault)
+  // Clicking an angled side preview centers it WITHOUT opening the drawer
+  viewport.addEventListener(
+    "click",
+    (e) => {
+      if (performance.now() < suppressCardClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      const clickedSlide =
+        e.target instanceof Element ? e.target.closest(".bento-slide") : null;
+      if (clickedSlide && !clickedSlide.classList.contains("is-active")) {
+        e.preventDefault();
+        e.stopPropagation();
+        const domIdx = Number(clickedSlide.getAttribute("data-dom-index"));
+        if (!Number.isNaN(domIdx)) {
+          goToDomSlide(domIdx, { manual: true });
+        }
+      }
+    },
+    { capture: true, signal }
+  );
+
   viewport.addEventListener(
     "touchstart",
     () => {
@@ -1423,28 +1903,13 @@ function initBentoShowcase() {
   };
   viewport.addEventListener("touchend", onTouchRelease, { passive: true, signal });
   viewport.addEventListener("touchcancel", onTouchRelease, { passive: true, signal });
-
-  // Prevent browser ghost-dragging images or links inside the viewport
   viewport.addEventListener("dragstart", (e) => e.preventDefault(), { signal });
 
-  // Suppress accidental clicks right after a mouse drag
-  viewport.addEventListener(
-    "click",
-    (e) => {
-      if (performance.now() < suppressCardClickUntil) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    },
-    { capture: true, signal }
-  );
-
-  // Desktop mouse drag scrubbing (strictly mouse primary button only)
   let isMouseDown = false;
   let hasDragged = false;
   let dragStartX = 0;
   let dragStartScrollLeft = 0;
-  let dragStartIndex = 0;
+  let dragStartDomIdx = 0;
 
   viewport.addEventListener(
     "pointerdown",
@@ -1455,7 +1920,7 @@ function initBentoShowcase() {
       hasDragged = false;
       dragStartX = e.clientX;
       dragStartScrollLeft = viewport.scrollLeft;
-      dragStartIndex = bentoActiveIndex;
+      dragStartDomIdx = bentoActiveDomIdx;
       clearBentoAutoTimer();
     },
     { signal }
@@ -1474,10 +1939,7 @@ function initBentoShowcase() {
       }
       if (hasDragged) {
         const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-        viewport.scrollLeft = Math.max(
-          0,
-          Math.min(maxScroll, dragStartScrollLeft - dx)
-        );
+        viewport.scrollLeft = Math.max(0, Math.min(maxScroll, dragStartScrollLeft - dx));
       }
     },
     { passive: true, signal }
@@ -1500,61 +1962,37 @@ function initBentoShowcase() {
     suppressCardClickUntil = performance.now() + 280;
 
     const totalDx = (typeof e.clientX === "number" ? e.clientX : dragStartX) - dragStartX;
-    const slideWidth = Math.max(1, viewport.clientWidth);
-    let targetIdx = findNearestSlideIndex();
+    const activeW = Math.max(1, bentoSlides[dragStartDomIdx]?.offsetWidth || viewport.clientWidth);
+    let targetDom = findNearestDomIndex();
 
-    if (targetIdx === dragStartIndex && Math.abs(totalDx) > slideWidth * 0.25) {
-      targetIdx = Math.max(
-        0,
-        Math.min(bentoSlideCount - 1, dragStartIndex + (totalDx < 0 ? 1 : -1))
-      );
+    if (targetDom === dragStartDomIdx && Math.abs(totalDx) > activeW * 0.22) {
+      targetDom = dragStartDomIdx + (totalDx < 0 ? 1 : -1);
     }
 
-    goToSlide(targetIdx, { manual: true, instant: false });
+    goToDomSlide(targetDom, { manual: true, instant: false });
   }
 
   window.addEventListener("pointerup", finishMouseDrag, { signal });
   window.addEventListener("pointercancel", finishMouseDrag, { signal });
-
-  // Active slide sync: IntersectionObserver + scrollend + debounced scroll fallback
-  if (typeof IntersectionObserver === "function") {
-    bentoSlideObserver = new IntersectionObserver(
-      (entries) => {
-        if (bentoProgrammaticLock || bentoDragging) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-            const idx = Number(entry.target.getAttribute("data-slide-index"));
-            if (!Number.isNaN(idx) && idx !== bentoActiveIndex) {
-              syncBentoIndicators(idx, { manual: true });
-              pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
-            }
-          }
-        }
-      },
-      { root: viewport, threshold: 0.6 }
-    );
-    slides.forEach((slide) => bentoSlideObserver.observe(slide));
-  }
 
   viewport.addEventListener(
     "scrollend",
     () => {
       if (bentoProgrammaticLock) {
         if (
-          bentoPendingCounterTarget &&
-          Math.abs(viewport.scrollLeft - bentoPendingCounterTarget.targetLeft) > 0.5
+          bentoPendingTarget &&
+          Math.abs(viewport.scrollLeft - bentoPendingTarget.targetLeft) > 1
         ) {
-          viewport.scrollLeft = bentoPendingCounterTarget.targetLeft;
+          viewport.scrollLeft = bentoPendingTarget.targetLeft;
         }
-        flushPendingBentoCounter();
+        flushPendingBentoTarget();
         return;
       }
       if (!bentoDragging) {
-        const nearest = findNearestSlideIndex();
-        if (nearest !== bentoActiveIndex) {
-          syncBentoIndicators(nearest, { manual: true });
-          pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
-        }
+        const nearest = findNearestDomIndex();
+        syncBentoIndicators(nearest, { manual: true });
+        teleportIfClone(nearest);
+        pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
       }
     },
     { signal }
@@ -1565,10 +2003,10 @@ function initBentoShowcase() {
     () => {
       if (bentoProgrammaticLock) {
         if (
-          bentoPendingCounterTarget &&
-          Math.abs(viewport.scrollLeft - bentoPendingCounterTarget.targetLeft) <= 1
+          bentoPendingTarget &&
+          Math.abs(viewport.scrollLeft - bentoPendingTarget.targetLeft) <= 1.5
         ) {
-          flushPendingBentoCounter();
+          flushPendingBentoTarget();
         }
         return;
       }
@@ -1577,9 +2015,10 @@ function initBentoShowcase() {
       bentoScrollDebounceId = setTimeout(() => {
         bentoScrollDebounceId = null;
         if (bentoProgrammaticLock || bentoDragging) return;
-        const nearest = findNearestSlideIndex();
-        if (nearest !== bentoActiveIndex) {
+        const nearest = findNearestDomIndex();
+        if (nearest !== bentoActiveDomIdx) {
           syncBentoIndicators(nearest, { manual: true });
+          teleportIfClone(nearest);
           pauseBentoWithGrace(BENTO_MANUAL_GRACE_MS);
         }
       }, 150);
@@ -1587,23 +2026,21 @@ function initBentoShowcase() {
     { passive: true, signal }
   );
 
-  mobilePauseQuery.addEventListener?.("change", updateBentoPauseUI, { signal });
-
-  // Instant re-centering and responsive Pause label sync on resize / orientation change
   window.addEventListener(
     "resize",
     () => {
-      updateBentoPauseUI();
       if (!bentoViewportEl || !bentoViewportEl.isConnected) return;
-      const activeSlide = bentoSlides[bentoActiveIndex];
+      const activeSlide = bentoSlides[bentoActiveDomIdx];
       if (activeSlide) {
-        bentoViewportEl.scrollTo({ left: activeSlide.offsetLeft, behavior: "instant" });
+        bentoViewportEl.scrollTo({
+          left: getSlideCenteredScrollLeft(activeSlide),
+          behavior: "instant",
+        });
       }
     },
     { passive: true, signal }
   );
 
-  // Pause when browser tab becomes hidden, resume cleanly when visible
   document.addEventListener(
     "visibilitychange",
     () => {
@@ -1616,9 +2053,16 @@ function initBentoShowcase() {
     { signal }
   );
 
-  // Initialize starting position, indicators, pause UI, and auto-advance dwell
-  viewport.scrollTo({ left: 0, behavior: "instant" });
-  syncBentoIndicators(0, { manual: false });
+  // Start cleanly centered on Real Slide 0 (DOM index = clonePad)
+  const startDom = clonePad;
+  const startSlide = slides[startDom];
+  viewport.classList.add("is-teleporting");
+  if (startSlide) {
+    viewport.scrollTo({ left: getSlideCenteredScrollLeft(startSlide), behavior: "instant" });
+  }
+  syncBentoIndicators(startDom, { manual: false });
+  void viewport.offsetWidth;
+  requestAnimationFrame(() => viewport.classList.remove("is-teleporting"));
   updateBentoPauseUI();
   scheduleBentoAutoAdvance(BENTO_DWELL_MS);
 }
@@ -1650,8 +2094,8 @@ function renderProjects() {
     projectsShowcase.innerHTML = `
       <div class="bento-stage-wrap is-single-project">
         <div class="bento-snap-viewport" role="region" aria-label="Selected project">
-          <div class="bento-slide" data-slide-index="0">
-            ${buildCardHTML(filtered[0], { cardIdx: 0 })}
+          <div class="bento-slide is-active" data-dom-index="0" data-slide-index="0">
+            ${buildCardHTML(filtered[0], { cardIdx: 0, isClone: false })}
           </div>
         </div>
       </div>
@@ -1660,14 +2104,41 @@ function renderProjects() {
     return;
   }
 
-  const slidesMarkup = filtered
-    .map(
-      (project, idx) => `
-        <div class="bento-slide" data-slide-index="${idx}">
-          ${buildCardHTML(project, { cardIdx: idx })}
+  const realCount = filtered.length;
+  const clonePad = BENTO_CLONE_PAD;
+  const domEntries = [];
+
+  for (let i = clonePad; i >= 1; i--) {
+    const rIdx = ((realCount - i) % realCount + realCount) % realCount;
+    domEntries.push({ project: filtered[rIdx], realIdx: rIdx, isClone: true });
+  }
+  filtered.forEach((project, rIdx) => {
+    domEntries.push({ project, realIdx: rIdx, isClone: false });
+  });
+  for (let i = 0; i < clonePad; i++) {
+    const rIdx = i % realCount;
+    domEntries.push({ project: filtered[rIdx], realIdx: rIdx, isClone: true });
+  }
+
+  const slidesMarkup = domEntries
+    .map(({ project, realIdx, isClone }, domIdx) => {
+      const cloneAttrs = isClone ? ' data-clone="true" aria-hidden="true"' : "";
+      const initCls =
+        domIdx === clonePad
+          ? "is-active"
+          : domIdx === clonePad - 1
+            ? "is-prev"
+            : domIdx === clonePad + 1
+              ? "is-next"
+              : domIdx < clonePad - 1
+                ? "is-far-left"
+                : "is-far-right";
+      return `
+        <div class="bento-slide ${initCls}" data-dom-index="${domIdx}" data-slide-index="${realIdx}"${cloneAttrs}>
+          ${buildCardHTML(project, { cardIdx: realIdx, isClone })}
         </div>
-      `
-    )
+      `;
+    })
     .join("");
 
   const dotsMarkup = filtered
@@ -1677,9 +2148,9 @@ function renderProjects() {
           type="button"
           class="bento-dot ${idx === 0 ? "is-active" : ""}"
           data-slide-index="${idx}"
-          aria-label="Show project ${idx + 1} of ${filtered.length}: ${escapeAttr(project.title)}"
+          aria-label="Show project ${idx + 1} of ${realCount}: ${escapeAttr(project.title)}"
           aria-current="${idx === 0 ? "true" : "false"}"
-        ><span class="bento-dot__pill" aria-hidden="true"></span></button>
+        ></button>
       `
     )
     .join("");
@@ -1696,16 +2167,16 @@ function renderProjects() {
       <div class="bento-dots" role="group" aria-label="Project slides">
         ${dotsMarkup}
       </div>
-      <span class="bento-counter" aria-live="off">1 / ${filtered.length}</span>
+      <span class="bento-counter" aria-live="off">1 / ${realCount}</span>
     </div>
     <div class="marquee-controls-row">
-      <button type="button" class="bento-mobile-nav-btn" data-bento-prev aria-label="Previous project" title="Previous project (←)">‹</button>
-      <button type="button" class="marquee-pause-pill" data-bento-pause aria-pressed="false"></button>
-      <button type="button" class="bento-mobile-nav-btn" data-bento-next aria-label="Next project" title="Next project (→)">›</button>
+      <button type="button" class="bento-mobile-nav-btn" data-bento-prev aria-label="Previous project">‹</button>
+      <button type="button" class="marquee-pause-pill" data-bento-pause aria-pressed="false">⏸ Pause</button>
+      <button type="button" class="bento-mobile-nav-btn" data-bento-next aria-label="Next project">›</button>
     </div>
   `;
 
-  initBentoShowcase();
+  initBentoShowcase(realCount, clonePad);
   lenisInstance?.resize();
 }
 
@@ -1744,12 +2215,18 @@ function syncWorkStateFromUrl(url) {
 }
 
 /* ==========================================================================
-   7. Page Lifecycle: unmountPage() & mountPage(pageId, url)
+   8. Page Lifecycle: unmountPage() & mountPage(pageId, url)
    ========================================================================== */
 
 function unmountPage() {
-  closeOverlays({ restoreFocus: false, updateHistory: false });
+  closeAllOverlays({ restoreFocus: false, updateHistory: false });
   stopBentoShowcase();
+
+  if (stickyTuckRafId) {
+    cancelAnimationFrame(stickyTuckRafId);
+    stickyTuckRafId = null;
+  }
+  stickyNotes = [];
 
   if (pageAbortController) {
     pageAbortController.abort();
@@ -1766,8 +2243,6 @@ function unmountPage() {
   clearFilterBtn = null;
   skillsGrid = null;
   skillStatus = null;
-  ledgerWrap = null;
-  ledgerRailFill = null;
 }
 
 function mountWorkPage(url) {
@@ -1778,8 +2253,7 @@ function mountWorkPage(url) {
   activeFilterBar = mainEl.querySelector("#active-filter-bar");
   activeFilterText = mainEl.querySelector("#active-filter-text");
   clearFilterBtn = mainEl.querySelector("#clear-filter-btn");
-  ledgerWrap = mainEl.querySelector("#ledger-wrap");
-  ledgerRailFill = mainEl.querySelector("#ledger-rail-fill");
+  stickyNotes = Array.from(mainEl.querySelectorAll("#hackathons .sticky-note"));
 
   bentoManualPaused = false;
 
@@ -1798,8 +2272,8 @@ function mountWorkPage(url) {
   });
 
   clearFilterBtn?.addEventListener("click", resetWorkFilters, { signal });
-
   syncWorkStateFromUrl(url);
+  scheduleStickyNoteTuck();
 }
 
 function mountAboutPage() {
@@ -1809,53 +2283,50 @@ function mountAboutPage() {
   skillsGrid = mainEl.querySelector("#skills-grid");
   skillStatus = mainEl.querySelector("#skill-status");
 
-  if (!skillsGrid) return;
-
-  skillsGrid.innerHTML = SKILL_GROUPS.map(
-    (group) => `
-      <div>
-        <h3 class="skill-group-title">${group.title}</h3>
-        <div class="skill-pills">
-          ${group.skills
-            .map(
-              (skill) => `
-                <button type="button" class="skill-pill" data-skill="${escapeAttr(skill)}">
-                  ${skill}
-                </button>
-              `
-            )
-            .join("")}
+  if (skillsGrid) {
+    skillsGrid.innerHTML = SKILL_GROUPS.map(
+      (group) => `
+        <div>
+          <h3 class="skill-group-title">${group.title}</h3>
+          <div class="skill-pills">
+            ${group.skills
+              .map(
+                (skill) => `
+                  <button type="button" class="skill-pill" data-skill="${escapeAttr(skill)}">
+                    ${skill}
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
         </div>
-      </div>
-    `
-  ).join("");
+      `
+    ).join("");
 
-  if (skillStatus) {
-    skillStatus.textContent = "All skills";
+    if (skillStatus) skillStatus.textContent = "All skills";
+
+    skillsGrid.addEventListener(
+      "click",
+      (e) => {
+        const btn = e.target instanceof Element ? e.target.closest("[data-skill]") : null;
+        if (!btn) return;
+        const skill = btn.getAttribute("data-skill");
+        if (!skill) return;
+        navigateTo(`./work.html?skill=${encodeURIComponent(skill)}`);
+      },
+      { signal }
+    );
+
+    skillsGrid.addEventListener("pointerover", () => prefetchUrl("./work.html"), {
+      once: true,
+      passive: true,
+      signal,
+    });
+    skillsGrid.addEventListener("focusin", () => prefetchUrl("./work.html"), {
+      once: true,
+      signal,
+    });
   }
-
-  skillsGrid.addEventListener(
-    "click",
-    (e) => {
-      const btn = e.target instanceof Element ? e.target.closest("[data-skill]") : null;
-      if (!btn) return;
-      const skill = btn.getAttribute("data-skill");
-      if (!skill) return;
-      navigateTo(`./work.html?skill=${encodeURIComponent(skill)}`);
-    },
-    { signal }
-  );
-
-  // Warm the work.html cache when user hovers or focuses skills
-  skillsGrid.addEventListener("pointerover", () => prefetchUrl("./work.html"), {
-    once: true,
-    passive: true,
-    signal,
-  });
-  skillsGrid.addEventListener("focusin", () => prefetchUrl("./work.html"), {
-    once: true,
-    signal,
-  });
 }
 
 function mountPage(pageId, url) {
@@ -1867,13 +2338,18 @@ function mountPage(pageId, url) {
     mountAboutPage();
   }
 
+  applyLiveStatsToDOM(currentLiveStats);
+  if (pageId === "home" || pageId === "about" || pageId === "resume") {
+    refreshLiveStats();
+  }
+
   initReveals();
   onScroll();
   lenisInstance?.resize();
 }
 
 /* ==========================================================================
-   8. Progressive-Enhancement Seamless <main> Swap Router
+   9. Seamless <main> Swap Router
    ========================================================================== */
 
 const pageCache = new Map();
@@ -1950,7 +2426,6 @@ function prefetchUrl(rawHref) {
     });
 }
 
-// Prefetch canonical internal links on pointer hover or keyboard focus
 document.addEventListener(
   "pointerover",
   (e) => {
@@ -1978,7 +2453,8 @@ async function navigateTo(
     return;
   }
 
-  // Fallback natively on file:// or non-canonical URLs
+  closeMobileDrawer();
+
   if (window.location.protocol === "file:") {
     if (!isPopState) {
       if (replaceHistory) window.location.replace(targetUrl.href);
@@ -1989,7 +2465,6 @@ async function navigateTo(
 
   let targetPageId = getPageIdForPathname(targetUrl.pathname);
 
-  // Resolve legacy single-page hashes targeting home
   if (targetPageId === "home" && targetUrl.hash) {
     const legacyTarget = LEGACY_HASH_REDIRECTS[targetUrl.hash.toLowerCase()];
     if (legacyTarget) {
@@ -2008,11 +2483,11 @@ async function navigateTo(
     return;
   }
 
-  // Same-page handling without redundant <main> unmount/fade
+  // Same-page navigation (never fades or swaps <main>)
   if (targetPageId === currentPageId) {
     if (targetUrl.search === currentSearch) {
       if (!targetUrl.hash.startsWith("#project=")) {
-        closeOverlays({ restoreFocus: false, updateHistory: false });
+        closeAllOverlays({ restoreFocus: false, updateHistory: false });
       }
       if (!isPopState && targetUrl.href !== window.location.href) {
         try {
@@ -2021,6 +2496,7 @@ async function navigateTo(
           else history.pushState(state, "", targetUrl.href);
         } catch {}
       }
+      setActiveDockRoute(targetPageId, targetUrl.hash);
       if (targetUrl.hash.startsWith("#project=")) {
         syncFromLocationHash();
       } else if (targetUrl.hash) {
@@ -2035,7 +2511,6 @@ async function navigateTo(
       return;
     }
 
-    // Same page with different search query (e.g., work.html?skill=Java -> work.html)
     if (!isPopState) {
       try {
         history.replaceState(safeHistoryState(), "", window.location.href);
@@ -2045,10 +2520,11 @@ async function navigateTo(
       } catch {}
     }
     currentSearch = targetUrl.search;
-    closeOverlays({ restoreFocus: false, updateHistory: false });
+    closeAllOverlays({ restoreFocus: false, updateHistory: false });
     if (targetPageId === "work") {
       syncWorkStateFromUrl(targetUrl);
     }
+    setActiveDockRoute(targetPageId, targetUrl.hash);
     if (typeof restoreScrollY === "number") {
       if (lenisInstance) {
         lenisInstance.scrollTo(restoreScrollY, { immediate: true });
@@ -2070,13 +2546,10 @@ async function navigateTo(
     return;
   }
 
-  // Full seamless <main> swap pipeline
   navToken += 1;
   const myToken = navToken;
 
-  if (navAbortController) {
-    navAbortController.abort();
-  }
+  if (navAbortController) navAbortController.abort();
   navAbortController = new AbortController();
   const { signal } = navAbortController;
 
@@ -2110,8 +2583,6 @@ async function navigateTo(
 
   if (myToken !== navToken) return;
 
-  // Update URL & history state BEFORE innerHTML swap so relative ./assets/...
-  // inside swapped HTML resolve cleanly even when recovering from nested /foo/bar 404.
   if (!isPopState) {
     try {
       history.replaceState(
@@ -2120,21 +2591,19 @@ async function navigateTo(
         window.location.href
       );
       const nextState = { pageId: targetPageId, scrollY: 0 };
-      if (replaceHistory) {
-        history.replaceState(nextState, "", targetUrl.href);
-      } else {
-        history.pushState(nextState, "", targetUrl.href);
-      }
+      if (replaceHistory) history.replaceState(nextState, "", targetUrl.href);
+      else history.pushState(nextState, "", targetUrl.href);
     } catch {}
   }
 
-  // Teardown outgoing page cleanly
   unmountPage();
 
-  // Swap <main> content & sync page metadata + dock state
   mainEl.innerHTML = payload.html;
-  mainEl.setAttribute("data-page", targetPageId);
-  document.body.setAttribute("data-active-page", targetPageId);
+  const deferRouteAttrs = Boolean(replaceHistory && instant);
+  if (!deferRouteAttrs) {
+    mainEl.setAttribute("data-page", targetPageId);
+    document.body.setAttribute("data-active-page", targetPageId);
+  }
   currentPageId = targetPageId;
   currentSearch = targetUrl.search;
 
@@ -2144,12 +2613,9 @@ async function navigateTo(
     metaDesc.setAttribute("content", payload.description);
   }
 
-  setActiveDockRoute(targetPageId, { instant: skipAnimation });
-
-  // Mount incoming page widgets BEFORE scroll measurement
+  setActiveDockRoute(targetPageId, targetUrl.hash, { instant: skipAnimation });
   mountPage(targetPageId, targetUrl);
 
-  // Scroll positioning
   if (typeof restoreScrollY === "number") {
     if (lenisInstance) {
       lenisInstance.scrollTo(restoreScrollY, { immediate: true });
@@ -2178,8 +2644,29 @@ async function navigateTo(
 
   onScroll();
 
-  // Entrance transition that strictly removes .is-settling afterward
-  // so settled #main-content has transform: none; filter: none; overflow: visible;
+  if (deferRouteAttrs) {
+    const pendingImgs = Array.from(mainEl.querySelectorAll("img")).filter(
+      (img) => !img.complete
+    );
+    if (pendingImgs.length > 0) {
+      await Promise.race([
+        Promise.all(
+          pendingImgs.map(
+            (img) =>
+              new Promise((resolve) => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+              })
+          )
+        ),
+        new Promise((resolve) => setTimeout(resolve, 800)),
+      ]);
+      if (myToken !== navToken) return;
+    }
+    mainEl.setAttribute("data-page", targetPageId);
+    document.body.setAttribute("data-active-page", targetPageId);
+  }
+
   if (skipAnimation) {
     mainEl.classList.remove("is-leaving", "is-entering", "is-settling");
   } else {
@@ -2216,7 +2703,6 @@ async function navigateTo(
     });
   }
 
-  // Focus & announce route change for assistive tech
   mainEl.focus({ preventScroll: true });
   if (routeAnnouncer) {
     routeAnnouncer.textContent = "";
@@ -2251,9 +2737,9 @@ window.addEventListener("popstate", (e) => {
   const targetUrl = new URL(window.location.href);
   const targetPageId = getPageIdForPathname(targetUrl.pathname);
 
-  // Guard: same pathname & same search -> hash-only back/forward (NO <main> swap or fade)
   if (targetPageId === currentPageId && targetUrl.search === currentSearch) {
     if (checkLegacyHashRedirect()) return;
+    setActiveDockRoute(currentPageId, targetUrl.hash);
     syncFromLocationHash();
     if (targetUrl.hash && !targetUrl.hash.startsWith("#project=")) {
       scrollToHashTarget(targetUrl.hash);
@@ -2276,7 +2762,7 @@ window.addEventListener("popstate", (e) => {
 });
 
 /* ==========================================================================
-   9. Persistent Project Drawer, Photo Lightbox & Accessible Tab Focus Trap
+   10. 3-Level Overlays: Grid Modal (75) < Project Drawer (80) < Lightbox (95)
    ========================================================================== */
 
 const FOCUSABLE_SELECTOR = [
@@ -2289,11 +2775,22 @@ const FOCUSABLE_SELECTOR = [
   "[tabindex]:not([tabindex='-1'])",
 ].join(", ");
 
+let gridModalReturnFocus = null;
 let lastFocusedElement = null;
 let lightboxReturnFocus = null;
 let currentDrawerProjectId = null;
 let currentLightboxPhotos = [];
 let currentLightboxIndex = 0;
+
+function syncScrollLock() {
+  if (isAnyOverlayOpen()) {
+    document.body.style.overflow = "hidden";
+    lenisInstance?.stop();
+  } else {
+    document.body.style.overflow = "";
+    lenisInstance?.start();
+  }
+}
 
 function getVisibleFocusables(container) {
   return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
@@ -2326,6 +2823,76 @@ function handleDialogFocusTrap(e, dialogEl) {
   }
 }
 
+/* --- Hackathons Grid Modal (z-index: 75) --- */
+function renderHackathonsGridCards() {
+  if (!hackathonsGridList) return;
+  hackathonsGridList.innerHTML = HACKATHONS.map(
+    (item) => `
+      <article class="hackathon-grid-card" data-open-project="${escapeAttr(item.id)}" tabindex="0" role="button" aria-label="Inspect ${escapeAttr(item.title)}">
+        <div>
+          <div class="hackathon-grid-card__top">
+            <span class="sticky-note__rank${item.secondary ? " is-secondary" : ""}">${item.rank}</span>
+            <span class="hackathon-grid-card__meta">${item.event}</span>
+          </div>
+          <h3 class="hackathon-grid-card__title">${item.title}</h3>
+          <p class="hackathon-grid-card__role">${item.role}</p>
+          <p class="hackathon-grid-card__summary">${item.summary}</p>
+          <div class="hackathon-grid-card__proofs">
+            ${item.proofs
+              .map(
+                (p, idx) => `
+                  <button type="button" class="proof-thumb" data-proof-project="${escapeAttr(item.id)}" data-proof-idx="${idx}" aria-label="Enlarge ${escapeAttr(p.label)}">
+                    <img src="${p.src}" alt="${escapeAttr(p.alt)}" loading="eager" decoding="async" />
+                    <span class="proof-caption">${p.label}</span>
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="hackathon-grid-card__actions">
+          ${
+            item.demoUrl
+              ? `<a href="${item.demoUrl}" target="_blank" rel="noopener noreferrer" class="text-link">${item.demoLabel}</a>`
+              : `<span class="text-link text-link-muted">Robotics record</span>`
+          }
+          <span class="text-link text-link-muted">Open details →</span>
+        </div>
+      </article>
+    `
+  ).join("");
+}
+
+function openHackathonsGridModal() {
+  if (!hackathonsGridModal) return;
+  closeMobileDrawer();
+  gridModalReturnFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  renderHackathonsGridCards();
+  hackathonsGridModal.hidden = false;
+  clearBentoAutoTimer();
+  syncScrollLock();
+  hackathonsGridModal.querySelector("[data-close-hackathons-grid]")?.focus({ preventScroll: true });
+}
+
+function closeHackathonsGridModal({ restoreFocus = true } = {}) {
+  if (!hackathonsGridModal) return;
+  const wasOpen = !hackathonsGridModal.hidden;
+  hackathonsGridModal.hidden = true;
+  syncScrollLock();
+
+  if (wasOpen && restoreFocus && gridModalReturnFocus?.isConnected) {
+    gridModalReturnFocus.focus({ preventScroll: true });
+  }
+  if (wasOpen || !restoreFocus) {
+    gridModalReturnFocus = null;
+  }
+  if (wasOpen && currentPageId === "work" && !shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
+    scheduleBentoAutoAdvance(BENTO_DWELL_MS);
+  }
+}
+
+/* --- Photo Lightbox (z-index: 95) --- */
 function renderLightboxSlide() {
   if (!mediaLightbox || !lightboxImg || currentLightboxPhotos.length === 0) return;
   const item = currentLightboxPhotos[currentLightboxIndex];
@@ -2352,6 +2919,7 @@ function openLightbox(photos, index = 0) {
   renderLightboxSlide();
   mediaLightbox.hidden = false;
   clearBentoAutoTimer();
+  syncScrollLock();
   mediaLightbox.querySelector("[data-close-lightbox]")?.focus({ preventScroll: true });
 }
 
@@ -2369,6 +2937,7 @@ function closeLightbox({ restoreFocus = true } = {}) {
   mediaLightbox.hidden = true;
   if (lightboxImg) lightboxImg.src = "";
   currentLightboxPhotos = [];
+  syncScrollLock();
 
   if (wasOpen && restoreFocus && lightboxReturnFocus?.isConnected) {
     lightboxReturnFocus.focus({ preventScroll: true });
@@ -2386,7 +2955,6 @@ lightboxNextBtn?.addEventListener("click", (e) => {
   stepLightbox(1);
 });
 
-// Touch swipe navigation inside Photo Lightbox
 let lbTouchStartX = 0;
 let lbTouchStartY = 0;
 mediaLightbox?.addEventListener(
@@ -2411,6 +2979,7 @@ mediaLightbox?.addEventListener(
   { passive: true }
 );
 
+/* --- Right-Side Project Drawer (z-index: 80) --- */
 function cycleDrawerProject(delta) {
   if (!currentDrawerProjectId) return;
   const pool = PROJECTS.some((p) => p.id === currentDrawerProjectId)
@@ -2438,9 +3007,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
   }
   currentDrawerProjectId = project.id;
 
-  drawerKicker.textContent = project.aiPill
-    ? `${project.badge} · ${project.aiPill} · ${project.year}`
-    : `${project.badge} · ${project.year}`;
+  drawerKicker.textContent = `${project.badge} · ${project.year}`;
   drawerTitle.textContent = project.title;
 
   const hasVideo = Boolean(project.mediaGallery?.video);
@@ -2463,7 +3030,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
   const galleryPhotosMarkup = project.mediaGallery?.photos?.length
     ? `
       <div>
-        <div class="drawer-label">Event, Award &amp; Prototype Gallery (Click to Enlarge)</div>
+        <div class="drawer-label">Gallery</div>
         <div class="drawer-photo-grid">
           ${project.mediaGallery.photos
             .map(
@@ -2489,7 +3056,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
     ${drawerPreviewMarkup}
 
     <div class="drawer-role-box">
-      <strong>My Role &amp; Ownership</strong>
+      <strong>Role</strong>
       <span>${project.role}</span>
     </div>
 
@@ -2516,7 +3083,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
     </div>
 
     <div>
-      <div class="drawer-label">What I Built &amp; Key Highlights</div>
+      <div class="drawer-label">Highlights</div>
       <ul class="drawer-list">
         ${project.highlights.map((h) => `<li>${h}</li>`).join("")}
       </ul>
@@ -2546,8 +3113,7 @@ function openProjectDrawer(projectId, updateHash = true, saveFocus = true) {
 
   projectDrawer.hidden = false;
   projectDrawer.querySelector(".drawer-panel")?.scrollTo({ top: 0 });
-  document.body.style.overflow = "hidden";
-  lenisInstance?.stop();
+  syncScrollLock();
 
   if (updateHash) {
     try {
@@ -2572,9 +3138,7 @@ function closeOverlays({ restoreFocus = true, updateHistory = true } = {}) {
   currentDrawerProjectId = null;
 
   closeLightbox({ restoreFocus: false });
-
-  document.body.style.overflow = "";
-  lenisInstance?.start();
+  syncScrollLock();
 
   if (updateHistory && window.location.hash.startsWith("#project=")) {
     try {
@@ -2598,6 +3162,11 @@ function closeOverlays({ restoreFocus = true, updateHistory = true } = {}) {
   }
 }
 
+function closeAllOverlays({ restoreFocus = false, updateHistory = false } = {}) {
+  closeOverlays({ restoreFocus, updateHistory });
+  closeHackathonsGridModal({ restoreFocus });
+}
+
 function syncFromLocationHash() {
   if (window.location.hash.startsWith("#project=")) {
     const targetId = decodeURIComponent(window.location.hash.replace("#project=", ""));
@@ -2611,14 +3180,14 @@ function syncFromLocationHash() {
 
 window.addEventListener("hashchange", () => {
   if (checkLegacyHashRedirect()) return;
+  setActiveDockRoute(currentPageId, window.location.hash);
   syncFromLocationHash();
 });
 
 /* ==========================================================================
-   10. Global Once-Bound Delegations (Router, Overlays, Utilities, Spotlight, Keys)
+   11. Global Event Delegations (Spotlight, Utilities, Router, Overlays, Keys)
    ========================================================================== */
 
-// Cursor-tracked specular glass spotlight
 document.addEventListener(
   "pointermove",
   (e) => {
@@ -2635,12 +3204,11 @@ document.addEventListener(
   { passive: true }
 );
 
-// Unified document click delegation (works cleanly across all <main> swaps)
 document.addEventListener("click", async (e) => {
   const target = e.target;
   if (!(target instanceof Element)) return;
 
-  // 1. Copy Email utility
+  // 1. Copy Email
   const copyBtn = target.closest("[data-copy-email]");
   if (copyBtn) {
     if (!copyBtn.dataset.originalLabel) {
@@ -2660,7 +3228,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // 2. Smart Email (mobile mailto: vs desktop Gmail compose + clipboard copy)
+  // 2. Smart Email (mobile mailto vs desktop Gmail compose + copy)
   const sendEmailLink = target.closest("[data-send-email]");
   if (sendEmailLink) {
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -2678,13 +3246,37 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // 3. Dedicated 1-Page A4 Resume print button
+  // 3. Resume Print
   if (target.closest("#print-resume-btn")) {
     window.print();
     return;
   }
 
-  // 4. Overlay internal actions
+  // 4. Open / Close Hackathons Grid Modal
+  if (target.closest("#open-hackathons-grid-btn")) {
+    openHackathonsGridModal();
+    return;
+  }
+  if (target.closest("[data-close-hackathons-grid]") || target === hackathonsGridModal) {
+    closeHackathonsGridModal();
+    return;
+  }
+
+  // 5. Proof thumb direct Lightbox (on sticky notes and grid modal)
+  const proofBtn = target.closest("[data-proof-project]");
+  if (proofBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const pId = proofBtn.getAttribute("data-proof-project");
+    const idx = Number(proofBtn.getAttribute("data-proof-idx") || 0);
+    const proj = ALL_LOOKUP_PROJECTS.find((p) => p.id === pId);
+    if (proj?.mediaGallery?.photos?.length) {
+      openLightbox(proj.mediaGallery.photos, idx);
+    }
+    return;
+  }
+
+  // 6. Drawer / Lightbox internal actions
   const drawerGoto = target.closest("[data-drawer-goto]");
   if (drawerGoto) {
     openProjectDrawer(drawerGoto.getAttribute("data-drawer-goto"), true, false);
@@ -2713,7 +3305,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // 5. Link handling & Seamless Swap Router eligibility filter
+  // 7. Links & Seamless Swap Router
   const anchor = target.closest("a[href]");
   if (anchor) {
     if (
@@ -2740,7 +3332,6 @@ document.addEventListener("click", async (e) => {
       return;
     }
 
-    // Local hash-only link (e.g., skip-link #main-content or legacy hash or section anchor)
     if (rawHref.startsWith("#")) {
       if (rawHref === "#main-content") {
         e.preventDefault();
@@ -2759,9 +3350,11 @@ document.addEventListener("click", async (e) => {
       }
       if (!rawHref.startsWith("#project=") && scrollToHashTarget(rawHref)) {
         e.preventDefault();
+        closeMobileDrawer();
         try {
           history.pushState(safeHistoryState(), "", rawHref);
         } catch {}
+        setActiveDockRoute(currentPageId, rawHref);
       }
       return;
     }
@@ -2781,25 +3374,12 @@ document.addEventListener("click", async (e) => {
     const targetPageId = getPageIdForPathname(targetUrl.pathname);
     if (!targetPageId) return;
 
-    // Skip router on same-pathname + same-search + hash-only links
-    if (
-      normalizePathname(targetUrl.pathname) === normalizePathname(window.location.pathname) &&
-      targetUrl.search === window.location.search &&
-      targetUrl.hash
-    ) {
-      if (currentPageId === "home" && LEGACY_HASH_REDIRECTS[targetUrl.hash.toLowerCase()]) {
-        e.preventDefault();
-        navigateTo(LEGACY_HASH_REDIRECTS[targetUrl.hash.toLowerCase()]);
-      }
-      return;
-    }
-
     e.preventDefault();
     navigateTo(targetUrl.href);
     return;
   }
 
-  // 6. Project Card / Hackathon Ledger Row opening the Project Drawer
+  // 8. Project Card / Sticky Note / Grid Card opening the Project Drawer
   const projectTrigger = target.closest("[data-open-project]");
   if (projectTrigger) {
     if (performance.now() < suppressCardClickUntil) return;
@@ -2807,7 +3387,6 @@ document.addEventListener("click", async (e) => {
   }
 });
 
-// Unified keyboard navigation, overlay focus trap & theme shortcut
 document.addEventListener("keydown", (e) => {
   if (e.key === "Tab") {
     if (mediaLightbox && !mediaLightbox.hidden) {
@@ -2818,6 +3397,10 @@ document.addEventListener("keydown", (e) => {
       handleDialogFocusTrap(e, projectDrawer);
       return;
     }
+    if (hackathonsGridModal && !hackathonsGridModal.hidden) {
+      handleDialogFocusTrap(e, hackathonsGridModal);
+      return;
+    }
   }
 
   if (e.key === "Escape") {
@@ -2825,6 +3408,11 @@ document.addEventListener("keydown", (e) => {
       closeLightbox();
     } else if (projectDrawer && !projectDrawer.hidden) {
       closeOverlays();
+    } else if (hackathonsGridModal && !hackathonsGridModal.hidden) {
+      closeHackathonsGridModal();
+    } else if (dockMobileDrawer && !dockMobileDrawer.hidden) {
+      closeMobileDrawer();
+      dockMenuBtn?.focus({ preventScroll: true });
     }
     return;
   }
@@ -2843,13 +3431,13 @@ document.addEventListener("keydown", (e) => {
     }
     if (
       currentPageId === "work" &&
-      bentoSlideCount > 1 &&
+      bentoRealCount > 1 &&
       bentoViewportEl &&
       bentoViewportEl.isConnected &&
       (bentoHovered || document.activeElement?.closest("#work"))
     ) {
       e.preventDefault();
-      goToSlide(bentoActiveIndex + delta, { manual: true });
+      stepBentoBy(delta, { manual: true });
       return;
     }
   }
@@ -2882,13 +3470,11 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// React cleanly if OS reduced-motion preference changes dynamically
 reducedMotionQuery.addEventListener?.("change", () => {
   syncBgMotionButton();
   if (prefersReducedMotion()) {
     destroyLenis();
     clearBentoAutoTimer();
-    resetDockMagnification();
   } else {
     initLenis();
     if (currentPageId === "work" && !shouldPauseBentoAuto() && !bentoResumeTimeoutId) {
@@ -2898,11 +3484,10 @@ reducedMotionQuery.addEventListener?.("change", () => {
 });
 
 /* ==========================================================================
-   11. Boot Sequence
+   12. Boot Sequence
    ========================================================================== */
 
 function boot() {
-  // Ensure history.state starts as a non-null structured object
   if (!history.state || typeof history.state !== "object") {
     try {
       history.replaceState(
@@ -2913,15 +3498,12 @@ function boot() {
     } catch {}
   }
 
-  // Capture pristine initial <main> HTML into cache before hydrating dynamic widgets
   seedInitialPageCache();
-
   initBgMotionControl();
   initLenis();
   initAppleDock();
-  setActiveDockRoute(currentPageId, { instant: true });
+  setActiveDockRoute(currentPageId, window.location.hash, { instant: true });
 
-  // Handle legacy single-page hash redirects cleanly on initial load
   if (checkLegacyHashRedirect({ instant: true })) {
     return;
   }
