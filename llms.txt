@@ -7,6 +7,7 @@
 - Selected Work & Hackathons: https://arpitkumar81008-cmd.github.io/work.html
 - About, Skills & Certifications: https://arpitkumar81008-cmd.github.io/about.html
 - One-Page Resume & PDF: https://arpitkumar81008-cmd.github.io/resume.html
+- Direct Resume PDF: https://arpitkumar81008-cmd.github.io/assets/Arpit_Kumar_Gupta_Resume.pdf
 - Contact: https://arpitkumar81008-cmd.github.io/contact.html
 
 ## Selected Projects
