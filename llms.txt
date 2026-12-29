@@ -1,0 +1,31 @@
+# Arpit Kumar Gupta — Portfolio
+
+> B.Tech Computer Science & Engineering candidate focused on C, C++, Java, embedded hardware (ESP32-S3, Arduino Nano), cloud fundamentals, and full-stack web prototypes.
+
+## Pages
+- Home: https://arpitkumar81008-cmd.github.io/
+- Selected Work & Hackathons: https://arpitkumar81008-cmd.github.io/work.html
+- About, Skills & Certifications: https://arpitkumar81008-cmd.github.io/about.html
+- One-Page Resume & PDF: https://arpitkumar81008-cmd.github.io/resume.html
+- Contact: https://arpitkumar81008-cmd.github.io/contact.html
+
+## Selected Projects
+- Meridian x Proxy: Timezone equity burnout tracker and async meeting summaries (1st Place, Unprompted Hackathon — IEEE GUSB TEMS, 2026).
+- VanshVriksha: Bilingual (English & Hindi) multi-generational family tree platform with Indian kinship resolution and Firebase sync (https://vanshvriksha.web.app).
+- Campus Water Leak Portal: Browser photo capture with Google Maps API location pinning and maintenance dispatch (1st Place, The Problem Protocol Hackathon — IEEE Student Branch, 2026).
+- ESP32-S3 Voice Assistant: Soldered INMP441 I2S microphone rig, flashed C/C++ firmware, and FastAPI/Faster-Whisper pipeline with ~1.5s latency (6th Place, Smart India Hackathon 2026 Internal).
+- Mesmerize Line Follower Bot: 3D-printed autonomous line follower with 5-channel IR array, Arduino Nano, and L298N driver (Techfest IIT Bombay Zonals, South Asian University, Delhi, 2026).
+- ResearchMesh: Python research pipeline combining web extraction, Gemini synthesis, Pydantic validation, and Streamlit MD/JSON exports (TechnoJam Club solo sprint).
+- Java Algorithms & OOP Suite: 40+ standalone Java programs covering 2D matrices, recursion, strings, sorting, and OOP.
+
+## Core Skills
+- Languages: C, C++, Java, HTML, Python, JavaScript, CSS
+- Hardware & Tools: ESP32-S3, Arduino Nano, INMP441 I2S, Hardware Soldering, Antigravity, Git & GitHub
+- Cloud & Web: Google Cloud, Cloud Security (IAM), Web Hosting, Microservices, React, Vite, Firebase, FastAPI, Google Maps API
+
+## Profiles
+- GitHub: https://github.com/arpitkumar81008-cmd
+- LinkedIn: https://www.linkedin.com/in/arpit-kumar-gupta-0320a4335/
+- LeetCode: https://leetcode.com/u/ArpitKumarGupta/
+- X: https://x.com/Arpit_omil
+- Email: arpitkumar81008@gmail.com

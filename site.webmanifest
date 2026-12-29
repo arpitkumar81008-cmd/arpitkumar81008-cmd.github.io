@@ -1,0 +1,21 @@
+{
+  "name": "Arpit Kumar Gupta — Portfolio",
+  "short_name": "Arpit Gupta",
+  "description": "B.Tech CSE candidate building across C, C++, Java, embedded hardware, and full-stack web applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#dce5df",
+  "theme_color": "#dce5df",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
